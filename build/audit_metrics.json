@@ -106,7 +106,7 @@
   },
   "gf_fb_restricted": {
    "pdf_page": 16,
-   "v": 181857.0
+   "v": 0.0
   },
   "gf_fb_total": {
    "pdf_page": 16,
@@ -268,7 +268,7 @@
   },
   "gf_fb_restricted": {
    "pdf_page": 16,
-   "v": 216489.0
+   "v": 0.0
   },
   "gf_fb_total": {
    "pdf_page": 16,
@@ -438,7 +438,7 @@
   },
   "gf_fb_restricted": {
    "pdf_page": 16,
-   "v": 164406.0
+   "v": 0.0
   },
   "gf_fb_total": {
    "pdf_page": 16,
@@ -1227,6 +1227,208 @@
   "tuition_revenue": {
    "pdf_page": 15,
    "v": 3454490.0
+  }
+ },
+ "2025": {
+  "bonds_current": {
+   "pdf_page": 33,
+   "v": 2589765.0
+  },
+  "bonds_noncurrent": {
+   "pdf_page": 33,
+   "v": 47815652.0
+  },
+  "bonds_principal": {
+   "pdf_page": 33,
+   "v": 43930000.0
+  },
+  "capital_assets": {
+   "pdf_page": 18,
+   "v": 78990446.0
+  },
+  "cash": {
+   "pdf_page": 18,
+   "v": 7436406.0
+  },
+  "change_net_position": {
+   "pdf_page": 19,
+   "v": -241079.0
+  },
+  "charges_for_services": {
+   "pdf_page": 19,
+   "v": 4432315.0
+  },
+  "comp_absences": {
+   "pdf_page": 34,
+   "v": 10614504.0
+  },
+  "exp_instruction": {
+   "pdf_page": 19,
+   "v": 31700017.0
+  },
+  "expenses_total": {
+   "pdf_page": 19,
+   "v": 56787845.0
+  },
+  "f_capital_outlay": {
+   "pdf_page": 22,
+   "v": 429057.0
+  },
+  "f_debt_interest": {
+   "pdf_page": 22,
+   "v": 1379175.0
+  },
+  "f_debt_principal": {
+   "pdf_page": 22,
+   "v": 1428950.0
+  },
+  "f_exp_business": {
+   "pdf_page": 22,
+   "v": 731698.0
+  },
+  "f_exp_gen_admin": {
+   "pdf_page": 22,
+   "v": 2282130.0
+  },
+  "f_exp_instr_staff": {
+   "pdf_page": 22,
+   "v": 1214892.0
+  },
+  "f_exp_instruction": {
+   "pdf_page": 22,
+   "v": 32217774.0
+  },
+  "f_exp_operations": {
+   "pdf_page": 22,
+   "v": 5186342.0
+  },
+  "f_exp_school_admin": {
+   "pdf_page": 22,
+   "v": 2211812.0
+  },
+  "f_exp_student": {
+   "pdf_page": 22,
+   "v": 5508997.0
+  },
+  "f_exp_transport": {
+   "pdf_page": 22,
+   "v": 2247752.0
+  },
+  "f_expenditures_total": {
+   "pdf_page": 22,
+   "v": 57998290.0
+  },
+  "f_federal_revenue": {
+   "pdf_page": 22,
+   "v": 1071994.0
+  },
+  "f_property_taxes": {
+   "pdf_page": 22,
+   "v": 39773193.0
+  },
+  "f_revenues_total": {
+   "pdf_page": 22,
+   "v": 56546766.0
+  },
+  "f_state_revenue": {
+   "pdf_page": 22,
+   "v": 10031519.0
+  },
+  "gf_capital_outlay": {
+   "pdf_page": 22,
+   "v": 429057.0
+  },
+  "gf_debt_service": {
+   "pdf_page": 22,
+   "v": 2808125.0
+  },
+  "gf_expenditures_total": {
+   "pdf_page": 22,
+   "v": 55138070.0
+  },
+  "gf_fb_assigned": {
+   "pdf_page": 20,
+   "v": 1100000.0
+  },
+  "gf_fb_beginning_restated": {
+   "pdf_page": 42,
+   "v": 3439960.0
+  },
+  "gf_fb_committed": {
+   "pdf_page": 20,
+   "v": 1873659.0
+  },
+  "gf_fb_nonspendable": {
+   "pdf_page": 20,
+   "v": 153457.0
+  },
+  "gf_fb_restricted": {
+   "pdf_page": 20,
+   "v": 0.0
+  },
+  "gf_fb_total": {
+   "pdf_page": 20,
+   "v": 3185181.0
+  },
+  "gf_fb_unassigned": {
+   "pdf_page": 20,
+   "v": 58065.0
+  },
+  "gf_net_change": {
+   "pdf_page": 22,
+   "v": -254779.0
+  },
+  "gf_revenues_total": {
+   "pdf_page": 22,
+   "v": 53890065.0
+  },
+  "govfunds_fb_total": {
+   "pdf_page": 20,
+   "v": 3637452.0
+  },
+  "interest_expense": {
+   "pdf_page": 19,
+   "v": 1159828.0
+  },
+  "investment_income": {
+   "pdf_page": 19,
+   "v": 167904.0
+  },
+  "net_inv_capital": {
+   "pdf_page": 18,
+   "v": 28585029.0
+  },
+  "net_opeb": {
+   "pdf_page": 34,
+   "v": 5427579.0
+  },
+  "net_pension": {
+   "pdf_page": 34,
+   "v": 34886575.0
+  },
+  "net_position": {
+   "pdf_page": 18,
+   "v": -18128070.0
+  },
+  "net_position_beginning_restated": {
+   "pdf_page": 42,
+   "v": -17886991.0
+  },
+  "net_position_gasb101": {
+   "pdf_page": 42,
+   "v": -9032187.0
+  },
+  "net_unrestricted": {
+   "pdf_page": 18,
+   "v": -46743700.0
+  },
+  "operating_grants": {
+   "pdf_page": 19,
+   "v": 1058280.0
+  },
+  "property_taxes": {
+   "pdf_page": 19,
+   "v": 39773193.0
   }
  }
 }

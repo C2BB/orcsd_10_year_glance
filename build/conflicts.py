@@ -121,7 +121,7 @@ for fy in range(2016, 2026):
         if a and b: add("state-vs-state", ind.replace(" ($)", "") + ", district", fy, b, a, tol=1, **kw)
 
 # ---------------------------------------------------------------- 3. audited statements vs state (DOE-25) ---------------------------------------------------
-for fy in range(2018, 2025):
+for fy in range(2018, 2026):
     a, b = AUs("f_expenditures_total", fy), PG("actual_total", fy, "NH DOE DOE-25, Total Expenditures")
     if a and b: add("district-vs-state", "Total expenditures, governmental funds (audit) vs DOE-25 total expenditures", fy, a, b, tol=1, verdict_if_diff="different basis")
     a, b = AUs("f_revenues_total", fy), PG("rev_tot", fy, "NH DOE DOE-25, Total Revenues")
@@ -332,7 +332,7 @@ for fy in (2023, 2024, 2025):
 
 # ---------------------------------------------------------------- 9. General Fund: audited statements vs the DOE-25 Statement of Analysis of Change in Fund Equity -----------------------------
 DOEFE = lambda fy: "raw/nh-doe25 DOE25_id%d.xlsx, DOE25 sheet, Statement of Analysis of Change in Fund Equity" % {2018: 131, 2019: 306, 2020: 484, 2021: 544, 2022: 946, 2023: 1131, 2024: 2221, 2025: 2414}[fy]
-for fy in range(2018, 2025):
+for fy in range(2018, 2026):
     for au, pg, topic in (("gf_fb_total", "fe_gen_end", "General Fund balance at June 30: audit vs DOE-25 fund equity"),
                           ("gf_revenues_total", "fe_gen_rev", "General Fund revenue: audit vs DOE-25 (revenue and other additions)"),
                           ("gf_expenditures_total", "fe_gen_exp", "General Fund expenditures: audit vs DOE-25 (expenditures and other deletions)")):
@@ -344,23 +344,28 @@ for fy in range(2018, 2025):
             ("NH DOE DOE-25, General Fund equity plus trust-fund equity", round(PAGE[fy]["fe_gen_end"] + PAGE[fy]["fb_trust"], 2), DOEFE(fy)), tol=1, verdict_if_diff="different basis")
     pa, pb = AU.get(fy - 1, {}).get("gf_fb_total"), AU.get(fy, {}).get("gf_fb_total")
     if pa and pb:
-        d_au = pb["v"] - pa["v"]
+        nc = AU.get(fy, {}).get("gf_net_change")   # FY2025 restates the opening balance, so the audit's own net change is used where it is extracted
+        d_au = nc["v"] if nc else pb["v"] - pa["v"]
         d_doe = PAGE[fy]["fe_gen_end"] - PAGE[fy]["fe_gen_beg"]
         add("district-vs-state", "Change in General Fund balance during the year: audit (year over year) vs DOE-25 fund equity", fy,
-            ("ORCSD audits FY%d and FY%d, General Fund balance difference" % (fy - 1, fy), d_au, "Audit_Reports__%d_ORCSD_Audit_Report.pdf p.%d" % (fy, pb["pdf_page"])),
+            (("ORCSD audit FY%d, net change in General Fund balance as printed" % fy) if nc else ("ORCSD audits FY%d and FY%d, General Fund balance difference" % (fy - 1, fy)), d_au, "Audit_Reports__%d_ORCSD_Audit_Report.pdf p.%d" % (fy, pb["pdf_page"])),
             ("NH DOE DOE-25, General Fund equity June 30 less July 1", round(d_doe, 2), DOEFE(fy)), tol=1000, verdict_if_diff="CONFLICT")
 
 # ---------------------------------------------------------------- 10. NH Retirement System (state) vs the audited statements: pension and retiree health ---------------------------------------------
 NHRSW = lambda fy: "raw/nhrs gasb68_%d__*.pdf, line Oyster River Coop SD" % (fy - 1)
 NHRSO = lambda fy: "raw/nhrs gasb75_%d__*.pdf, line Oyster River Coop SD" % (fy - 1)
-for fy in range(2018, 2025):
+for fy in range(2018, 2026):
     a, b = AUs("net_pension", fy), PG("nhrs_npl", fy, "NH Retirement System GASB 68, net pension liability (measured June 30 of the prior year)")
     if a and b: add("district-vs-state", "Net pension liability: audit vs NH Retirement System GASB 68 schedule", fy, a, (b[0], b[1], NHRSW(fy)), tol=1, verdict_if_diff="CONFLICT")
     a, b = AUs("net_opeb", fy), PG("nhrs_onl", fy, "NH Retirement System GASB 75, net OPEB liability for the medical subsidy only")
     if a and b: add("district-vs-state", "Net OPEB liability: audit total vs NH Retirement System medical subsidy share", fy, a, (b[0], b[1], NHRSO(fy)), tol=1, verdict_if_diff="different basis")
 
 # ---------------------------------------------------------------- notes, size, de-duplication, output ----------------------------------------------------------------------
+a, b = AUs("bonds_principal", 2025), PG("bond_prin", 2025, "NH DOE DOE-25 debt schedule, remaining principal at June 30")
+if a and b: add("district-vs-state", "Bond principal outstanding at June 30: audit Note 10 vs DOE-25 debt schedule", 2025, a, b, tol=1, verdict_if_diff="CONFLICT")
+
 NOTES = [  # (topic prefix, note) - applied to rows that differ and have no note yet
+ ("Bond principal outstanding at June 30: audit Note 10 vs DOE-25 debt schedule", "The audit lists $300,000 outstanding on the $1.5M track and field bond; the DOE-25 schedule lists $150,000. The DOE-25 filing is also inconsistent with itself: its FY2025 opening principal for that bond ($300,000) is $150,000 below its FY2024 closing balance ($450,000), which suggests the DOE-25 counts a second annual payment the audit does not show."),
  ("Net OPEB liability: audit total vs NH Retirement System medical subsidy share", "Different scope, not an error. The audit's net OPEB liability adds the district's own retiree health plan to its share of the NHRS medical subsidy; the NHRS schedule covers only the subsidy (about $2M to $4M of a $5.7M to $11.2M total). The page shows the NHRS subsidy as a separate series in the retirement-system row and keeps the audited total in the long-term obligations row."),
  ("General Fund balance at June 30: audit vs DOE-25 fund equity", "Not reconciled. The audit's General Fund balance is $0.6M to $1.8M higher than the DOE-25's General Fund equity every year. Most of the gap is the trust funds: the DOE-25 reports the district's expendable (capital reserve) trusts separately ($1.3M to $1.9M), and the audit folds them into the General Fund; the next table adds them back and leaves $0.1M to $0.8M unexplained. The page's fund balance row uses the DOE-25 (state first)."),
  ("General Fund balance at June 30: audit vs DOE-25 General Fund plus trust funds", "Not reconciled; $0.1M-$0.8M apart after adding the trust funds back (FY2019 is the widest). Neither document says what else differs."),
@@ -423,7 +428,7 @@ FIELDS = ["cls", "verdict", "size", "page_uses", "topic", "fy", "a_source", "a_v
 def md():
     C = [o for o in OUT if o["verdict"] == "CONFLICT"]; B = [o for o in OUT if o["verdict"] == "different basis"]; PJ = [o for o in OUT if o["verdict"] == "projection"]; A = [o for o in OUT if o["verdict"] == "agree"]
     L = ["# Conflicts between district-printed and state-reported figures", "",
-         "Generated by `build/conflicts.py` from `build/annual_report_tables.json` (the Report Card tables of the nine ORCSD annual reports, 2018-2026), `build/audit_metrics.json` (the audited statements, FY2018-FY2024), "
+         "Generated by `build/conflicts.py` from `build/annual_report_tables.json` (the Report Card tables of the nine ORCSD annual reports, 2018-2026), `build/audit_metrics.json` (the audited statements, FY2018-FY2025), "
          "the NH DOE iExplore export in `raw/nh-doe/dashboard-exports-2026-11-22/`, and the DOE files the page already holds. Every comparison made, agreements included, is in `data/conflicts.csv` with the file and page of both numbers. "
          "Year key is the fiscal year (2017-18 = FY2018).", "",
          "**%d comparisons: %d agree, %d conflict, %d differ by basis, %d are the district's projection set against what happened.** A *conflict* means two sources print different numbers for the same measure and year and nothing about definitions explains it. "
@@ -445,8 +450,10 @@ def md():
          "12. **MS-26 (the NH DRA budget form, reprinted as images in the 2025 and 2026 reports; OCR'd, every subtotal re-added) vs DOE-25:** for FY2024 and FY2025 regular programs, vocational, student support, school administration, business, transportation and debt interest tie to the dollar, but special programs ($312K and $500K), other instruction, instructional staff services and (FY2025) plant operations differ, DOE-25 mostly higher. The 2025 report's MS-26 prints FY2024 plant operations as $0 against $4.36M in DOE-25, so its total actual spending is $4.3M low. The MS-26's FY2026 'appropriated' column includes the $1.67M of union-contract warrant articles that the page's operating budget leaves out.",
          "13. **NH SAT averages:** the district's printed State column does not match the College Board's New Hampshire report (the DOE hosts it) in any year but 2018, by up to 27 points; the page now uses the College Board's figures for all graduates (class of 2018-2025).",
          "14. **Special education spending, three amounts for one year:** for FY2025 special programs are $8,419,644 in the district's RSA 32:11-a table, $7,970,563 in the DOE-25 and $7,470,356 in the MS-26 (FY2024: $8,023,162, $7,694,329, $8,006,444). The state aid and Medicaid lines of the RSA table tie to the MS-26 revenue lines to the dollar, so the disagreement is in expenditure classification. The page shows the district's table in its own row, labeled as the district's.",
-         "15. **General Fund: the audit and the DOE-25 disagree about the balance and about the direction of change.** The audit's General Fund balance is $0.6M to $1.8M above the DOE-25's General Fund equity every year FY2018-FY2024. Most of that is the capital reserve trust funds, which the DOE-25 reports separately and the audit folds into the General Fund; adding them back leaves $0.1M-$0.8M unexplained. In FY2019, FY2022 and FY2024 the two also disagree on whether the General Fund gained or lost money during the year (FY2024: audit +$286K, DOE-25 -$139K). The page uses the DOE-25 (state first).",
-         "16. **Pension liability: the audit and the NH Retirement System agree to the dollar.** The audited net pension liability for FY2018-FY2024 is exactly the figure NHRS measured at the previous June 30 for \"Oyster River Coop SD\" (one-year lag). The page uses NHRS (state first), which also supplies FY2025 and FY2026 before those audits are posted. The audit's net OPEB liability is larger than NHRS's medical-subsidy share because it also includes the district's own retiree health plan (a difference of scope, listed under Differences of basis).",
+         "15. **General Fund: the audit and the DOE-25 disagree about the balance and about the direction of change.** The audit's General Fund balance is $0.6M to $1.8M above the DOE-25's General Fund equity every year FY2018-FY2025. Most of that is the capital reserve trust funds, which the DOE-25 reports separately and the audit folds into the General Fund; adding them back leaves $0.1M-$0.8M unexplained. In FY2019, FY2022 and FY2024 the two also disagree on whether the General Fund gained or lost money during the year (FY2024: audit +$286K, DOE-25 -$139K). The page uses the DOE-25 (state first).",
+         "16. **Pension liability: the audit and the NH Retirement System agree to the dollar.** The audited net pension liability for FY2018-FY2025 is exactly the figure NHRS measured at the previous June 30 for \"Oyster River Coop SD\" (one-year lag). The page uses NHRS (state first), which also supplies FY2026 before that audit is posted. The audit's net OPEB liability is larger than NHRS's medical-subsidy share because it also includes the district's own retiree health plan (a difference of scope, listed under Differences of basis).",
+         "17. **The FY2025 audit restates its opening balances and changes its layout.** Note 16 restates July 1, 2024: net position by -$9,969,388 (GASB 101 accrued vacation and sick leave -$9,032,187, unspent local grants -$114,651, library trust funds and scholarships removed from the General Fund -$189,243, previously unrecorded notes payable -$633,307) and the General Fund balance from $3,629,203 to $3,439,960. Net position at June 30, 2025 is -$18,128,070 against -$7,917,603 a year earlier, but the year itself changed it by only -$241,079. The statements are also condensed: bonds, pension and retiree health appear only in Note 10, and state and federal aid are their own revenue lines instead of being credited against the school district assessment, so the audit's property taxes fall from $47.15M (FY2024, which included $9.73M of state aid) to $39.77M (FY2025, equal to the DOE-25 local property tax) with no change in taxes. The page's long-term obligations total leaves out the new $10.6M accrued-leave liability so the years stay comparable.",
+         "18. **Bond principal, audit vs DOE-25 (FY2025):** the audit's Note 10 shows $43,930,000 of bond principal (the two middle school bonds $43,630,000 and the track and field bond $300,000); the DOE-25 schedule shows $43,780,000 because it lists $150,000 outstanding on the track and field bond. The DOE-25 is also inconsistent with itself on that bond (see build/verify_doe25_more.py). The page shows the DOE-25 figure and the audit figure in the same hover.",
          "", "## Where the Report Card matches the state", "",
          "Enrollment by level, average teacher salary (district), cost per pupil by level, student-to-teacher ratio (district), dropout counts against iExplore's dropout rate (count divided by grade 9-12 enrollment), and iExplore totals of expenditures, revenues, cost per pupil and salary against the DOE-25 and DOE files the page holds all agree wherever both exist (counts in the CSV). "
          "The Report Card is tied to the DOE for these measures; the differences above are where it is not.", ""]

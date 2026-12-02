@@ -179,7 +179,7 @@ dash.calc('headline', {
     if (text != null) d.textContent = text;
     return d;
   }
-  function money(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  function money(v) { var n = Math.round(v); return (n < 0 ? '\u2212' : '') + '$' + Math.abs(n).toLocaleString('en-US'); }
   function moneyM(v, d) { return '$' + (v / 1e6).toFixed(d == null ? 1 : d) + 'M'; }
   function num(v) { return Math.round(v).toLocaleString('en-US'); }
   function signPct(v) { return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%'; }
@@ -1176,7 +1176,7 @@ dash.calc('headline', {
       if (r.fe_gen_end == null) return { lines: [['Fund balance', 'DOE-25 not yet filed']], note: 'The DOE-25 for this year has not been published.' };
       var L = [['General Fund balance', money(r.fe_gen_end)], ['Reserved for prepaid expenses', money(r.fb_prep)], ['Reserved for amounts voted', money(r.fb_vote)], ['Reserved for encumbrances', money(r.fb_enc)], ['Unassigned fund balance retained', money(r.fb_ret)], ['Unassigned fund balance', money(r.fb_una)], ['Trust funds (capital reserves)', money(r.fb_trust)]];
       if (r.actual_recurring != null) L.push(['General Fund balance ÷ operating spending', p1(r.fe_gen_end / r.actual_recurring * 100)]);
-      return { lines: L, note: 'NH DOE DOE-25 balance sheet at June 30, the General Fund column, with the trust-fund column shown separately. The audited statements fold the trust funds into the General Fund, which is why the audit’s “general fund balance” is higher (FY2024: audit $3.63M; DOE-25 General Fund $1.84M plus trust funds $1.93M = $3.77M); the audit and the DOE-25 also differ on the direction of change in some years (see CONFLICTS.md). The lines are labeled as the DOE-25 labels them.' };
+      return { lines: L, note: 'NH DOE DOE-25 balance sheet at June 30, the General Fund column, with the trust-fund column shown separately. The audited statements fold the trust funds into the General Fund, which is why the audit’s “general fund balance” is higher ' + (r.fb_audit != null ? '(this year: audit ' + moneyM(r.fb_audit, 2) + '; DOE-25 General Fund ' + moneyM(r.fe_gen_end, 2) + ' plus trust funds ' + moneyM(r.fb_trust, 2) + ' = ' + moneyM(r.fe_gen_end + r.fb_trust, 2) + ')' : '(the audit for this year is not posted)') + '; the audit and the DOE-25 also differ on the direction of change in some years (see CONFLICTS.md). The lines are labeled as the DOE-25 labels them.' };
     }
   };
   ROWS.debt = {
@@ -1196,7 +1196,9 @@ dash.calc('headline', {
       if (r.debt_total == null) return { lines: [['Long-term obligations', 'not yet posted']], note: 'The audit for this year has not been posted. The district’s audits are on orcsd.org under Business Office.' };
       var L = [['Bonds and loans payable', money(r.debt_bonds)], ['Net pension liability', money(r.debt_pension)], ['Net retiree health (OPEB) liability', money(r.debt_opeb)], ['Total', money(r.debt_total)], ['Total net position', money(r.netpos)]];
       if (r.debt_int != null) L.push(['Interest expense for the year', money(r.debt_int)]);
-      return { lines: L, note: 'From the audited statement of net position at June 30. The pension liability is the district’s share of the NH Retirement System shortfall and the retiree health liability is an actuarial estimate; both move with market and assumption changes, not only with district decisions. Net position is negative because of those two liabilities. Source: ORCSD audited financial statements.' };
+      if (r.debt_comp != null) L.push(['Accrued vacation and sick leave (new on the FY2025 statement; not in the total above)', money(r.debt_comp)]);
+      if (r.netpos_open != null) L.push(['Net position at the start of the year, as restated', money(r.netpos_open)], ['Change in net position during the year', money(r.netpos_chg)]);
+      return { lines: L, note: 'From the audited statement of net position at June 30. The pension liability is the district’s share of the NH Retirement System shortfall and the retiree health liability is an actuarial estimate; both move with market and assumption changes, not only with district decisions. Net position is negative mainly because of those two liabilities (and, from FY2025, accrued leave). Source: ORCSD audited financial statements.' + (r.netpos_open != null ? ' For FY2025 the audit lowered the opening net position by ' + money(-r.netpos_restate) + ', of which ' + money(-r.netpos_gasb101) + ' is a new accounting standard (GASB 101) that puts accrued vacation and sick leave on the statement; during the year itself net position ' + (r.netpos_chg < 0 ? 'fell ' : 'rose ') + money(Math.abs(r.netpos_chg)) + '. The total above leaves out that new line so the years stay comparable.' : '') };
     }
   };
   function p2(v) { return v.toFixed(2) + '%'; }
@@ -1883,7 +1885,8 @@ dash.calc('headline', {
       BOND_SLOTS.forEach(function (nm, i) { var v = r['bond_p' + (i + 1)]; if (v) L.push([nm, money(v)]); });
       L.push(['Principal still owed', money(r.bond_prin)], ['Interest still to pay', money(r.bond_int)]);
       if (r.debt_bonds != null) L.push(['Audited bonds and loans (long-term debt row)', money(r.debt_bonds)]);
-      return { lines: L, note: 'DOE-25 debt schedule, balances at June 30. The audited bonds-and-loans figure equals this schedule through 2019-20 and is higher in later years (' + (r.debt_bonds != null ? 'FY ' + r.fy + ': ' + money(r.debt_bonds - r.bond_prin) + ' higher' : 'audit not yet posted for this year') + '); the filings do not reconcile the two.' + (r.fy === '2020-21' ? ' The 2020-21 filing leaves the remaining interest of three older issues blank, so that year’s interest total is slightly low.' : '') };
+      if (r.debt_bond_prin != null) L.push(['Bond principal in the audit (Note 10)', money(r.debt_bond_prin)]);
+      return { lines: L, note: 'DOE-25 debt schedule, balances at June 30. The audited bonds-and-loans figure equals this schedule through 2019-20 and is higher in later years (' + (r.debt_bonds != null ? 'FY ' + r.fy + ': ' + money(r.debt_bonds - r.bond_prin) + ' higher' : 'audit not yet posted for this year') + '); the filings do not reconcile the two.' + (r.debt_bond_prin != null && r.debt_bond_prin !== r.bond_prin ? ' The audit’s bond principal is ' + money(r.debt_bond_prin) + ' against ' + money(r.bond_prin) + ' on this schedule; the schedule lists ' + money(r.bond_p1) + ' outstanding on its $1.5M track and field bond and the audit ' + money(r.debt_bond_prin - r.bond_prin + r.bond_p1) + '.' : '') + (r.fy === '2020-21' ? ' The 2020-21 filing leaves the remaining interest of three older issues blank, so that year’s interest total is slightly low.' : '') };
     }
   };
   ROWS.bonds.chg = { get: function (r) { return r.bond_prin; }, kind: 'pct', note: 'principal still owed' };

@@ -5,7 +5,7 @@ with pdftotext, takes the lines for "Oyster River Coop SD" and confirms that eac
   GASB 68: share %, contribution, net pension liability, total deferred outflows, total deferred inflows, total pension expense
            (and that the last three figures on the amounts line add up: share of plan expense + amortization = total expense)
   GASB 75: share %, contribution, net OPEB liability, total OPEB expense
-It also confirms that the audited net pension liability (build/audit_metrics.json) for FY2018 to FY2024 equals the NHRS figure.
+It also confirms that the audited net pension liability (build/audit_metrics.json) for FY2018 to FY2025 equals the NHRS figure.
 
 Run from the repo root:  python3 build/verify_nhrs.py --dir raw/nhrs        (needs pdftotext from poppler)
 """

@@ -308,6 +308,13 @@ put("debt_opeb", {y: int(v) for y, v in _au("net_opeb").items()})
 put("debt_total", {y: RC["debt_bonds"][y] + RC["debt_pension"][y] + RC["debt_opeb"][y] for y in _AU})
 put("netpos", {y: int(v) for y, v in _au("net_position").items()})
 put("debt_int", {y: int(v) for y, v in _au("interest_expense").items()})
+put("debt_comp", {y: int(v) for y, v in _au("comp_absences").items()})                  # FY2025 only: accrued vacation and sick leave (GASB 101), not in debt_total
+put("debt_bond_prin", {y: int(v) for y, v in _au("bonds_principal").items()})           # FY2025 only: bond principal from audit Note 10
+put("netpos_open", {y: int(v) for y, v in _au("net_position_beginning_restated").items()})
+put("netpos_gasb101", {y: int(v) for y, v in _au("net_position_gasb101").items()})
+put("netpos_chg", {y: int(v) for y, v in _au("change_net_position").items()})
+put("netpos_restate", {y: int(_au("net_position_beginning_restated")[y] - _au("net_position")[y - 1]) for y in _au("net_position_beginning_restated")})
+put("fb_audit", {y: int(v) for y, v in _au("gf_fb_total").items()})                     # the audit's General Fund balance (trust funds folded in)
 
 # Budget tables printed in the annual reports (build/budget_extract.py -> build/budget_tables.json)
 _BT = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "budget_tables.json")))
