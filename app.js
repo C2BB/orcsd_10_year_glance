@@ -2485,7 +2485,7 @@ dash.calc('headline', {
     var more = root.querySelector('details.os-more');
     if (more) {
       more.id = 'more-detail'; more.setAttribute('data-anchor', '1'); used['more-detail'] = 1;
-      toc.push(['more-detail', 'More detail (60 measures)']);
+      toc.push(['more-detail', 'More detail (64 measures)']);
       more.addEventListener('toggle', function () { if (more.open) { try { redrawAll(); } catch (e) {} } });
     }
     root.querySelectorAll('section.os-row[data-k]').forEach(function (r) {
