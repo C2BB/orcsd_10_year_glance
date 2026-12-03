@@ -44,7 +44,7 @@
 
   <header class="os-head os-head2">
     <h2 class="os-h2">Overview</h2>
-    <p class="os-intro">The totals over ten years: what the district spends, how many students it has, what each one costs, how much of the money is local property tax, and how voters have responded to the budget. The page opens on FY 2026-27 (the voted budget, provisional); pick a year in the bar to read its value in every row. FY18 means the 2017-18 school year (the year it ends in). Solid points are results; hollow, dotted points are budgets, provisional or approximate figures.</p>
+    <p class="os-intro">The totals over ten years: what the district spends, how many students it has, how many residents use Education Freedom Accounts, what each student costs, how much of the money is local property tax, and how voters have responded to the budget. The page opens on FY 2026-27 (the voted budget, provisional); pick a year in the bar to read its value in every row. FY18 means the 2017-18 school year (the year it ends in). Solid points are results; hollow, dotted points are budgets, provisional or approximate figures.</p>
   </header>
   <div class="os-card">
     <section class="os-row" data-k="spend" style="--rc:var(--os-c1)" aria-labelledby="os-n-spend">
@@ -63,6 +63,15 @@
         <div class="os-src" data-draw="src-students">Data: <a href="https://www.orcsd.org/departments/business-office/annual-reports" target="_blank" rel="noopener">ORCSD annual reports</a></div>
       </div>
       <div class="os-chart" data-draw="chart-students">—</div>
+    </section>
+    <section class="os-row" data-k="efa" style="--rc:var(--os-c5)" aria-labelledby="os-n-efa">
+      <div class="os-label">
+        <div class="os-name" id="os-n-efa"><i class="os-dot"></i>Education Freedom Account students</div>
+        <div class="os-chip-row" data-draw="chip-efa"></div>
+        <div data-draw="label-efa">—</div>
+        <div class="os-src" data-draw="src-efa">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/other-state-aid-programs" target="_blank" rel="noopener">NH DOE by-municipality reports</a></div>
+      </div>
+      <div class="os-chart" data-draw="chart-efa">—</div>
     </section>
     <section class="os-row" data-k="cpp" style="--rc:var(--os-c1)" aria-labelledby="os-n-cpp">
       <div class="os-label">
@@ -93,7 +102,7 @@
   </div>
   <header class="os-head os-head2">
     <h2 class="os-h2">Where the money comes from</h2>
-    <p class="os-intro">How state adequacy aid and building aid have changed, how many residents hold Education Freedom Accounts, how Durham, Lee and Madbury split the local school property tax bill, and what the school tax rate is in each town.</p>
+    <p class="os-intro">How state adequacy aid and building aid have changed, how Durham, Lee and Madbury split the local school property tax bill, and what the school tax rate is in each town.</p>
   </header>
   <div class="os-card">
     <section class="os-row" data-k="aid" style="--rc:var(--os-c3)" aria-labelledby="os-n-aid">
@@ -113,15 +122,6 @@
         <div class="os-src" data-draw="src-bldaid">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/other-state-aid-programs" target="_blank" rel="noopener">NH DOE other state aid programs</a></div>
       </div>
       <div class="os-vis"><div class="os-chart" data-draw="chart-bldaid">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Building aid</span></span><span class="ln">Paid toward school construction bonds.</span></div></div>
-    </section>
-    <section class="os-row" data-k="efa" style="--rc:var(--os-c5)" aria-labelledby="os-n-efa">
-      <div class="os-label">
-        <div class="os-name" id="os-n-efa"><i class="os-dot"></i>Education Freedom Account students</div>
-        <div class="os-chip-row" data-draw="chip-efa"></div>
-        <div data-draw="label-efa">—</div>
-        <div class="os-src" data-draw="src-efa">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/other-state-aid-programs" target="_blank" rel="noopener">NH DOE by-municipality reports</a></div>
-      </div>
-      <div class="os-chart" data-draw="chart-efa">—</div>
     </section>
     <section class="os-row" data-k="share" style="--rc:var(--os-c5)" aria-labelledby="os-n-share">
       <div class="os-label">
