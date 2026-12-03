@@ -138,8 +138,8 @@ put("sp_paid", {2018: 113058.01, 2019: 68637.78, 2020: 125171.88, 2023: 298551.7
 put("sp_cost", per([625043.46, 454063.48, 449604.54, 199212.75, 296057.34, 757434.00, 866237.19, 520819.47, 428753.60]))
 # Career technology tuition and transportation aid (by school year; Oyster River tuition payment is $0 in every file)
 put("cte_tt", per([3754.20, 4255.40, 4636.70, 1965.60, 8024.10, 7887.60, 12800.60, 14043.90]))
-# EFA phase-out grant to the district (FY2023, FY2025, FY2026 files; FY2024 file unreadable)
-put("efa_po", {2023: 6626.65, 2025: 10067.00, 2026: 9616.56})
+# EFA phase-out grant to the district (FY2023 to FY2026 files in raw/nh-doe; checked by build/verify_doe_files.py)
+put("efa_po", {2023: 6626.65, 2024: 6521.18, 2025: 10067.00, 2026: 9616.56})
 # EFA by municipality as of Oct 2, 2026 (FY27): base-aid students Durham 52, Lee 30, Madbury 20; total calculated cost $533,277
 _efa = {"efa_dur": 52.0, "efa_lee": 30.0, "efa_mad": 20.0, "efa_aid": 533277.0}
 for _k, _v in _efa.items():

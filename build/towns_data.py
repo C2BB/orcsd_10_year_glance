@@ -32,10 +32,16 @@ CREDITS = {
  2027: (4078953.07, 4208915.72, 1723365.35),
 }
 # State education property tax rate per $1,000 by tax year (FY-1): printed in the ORCSD annual reports' tax rate impact tables (current-year column).
-# FY2021 to FY2026 (tax years 2020 to 2025) are checked against the DRA rate sheets by build/verify_dra_ratesheets.py; Madbury FY2022 was 1.84 (a repeat of the prior year) until that check, the DRA rate is 1.81.
+# FY2021 to FY2026 (tax years 2020 to 2025) are checked against the DRA rate sheets by build/verify_dra_ratesheets.py; FY2027 (tax year 2026) is from the DRA 2026 municipal tax rates PDF, checked by build/verify_dra_2026.py.
 STATE_RATE = {
  2018: (2.34, 2.39, 2.23), 2019: (2.01, 2.29, 2.23), 2020: (2.01, 2.39, 2.17), 2021: (2.00, 2.32, 1.84),
  2022: (1.98, 1.52, 1.81), 2023: (1.53, 1.11, 1.27), 2024: (1.39, 1.50, 1.79), 2025: (1.21, 1.53, 1.77), 2026: (1.06, 1.57, 0.99),
+ 2027: (1.18, 0.97, 0.94),
+}
+# DRA equalization survey assessment-to-market ratio (%) by tax year (FY-1), Durham, Lee, Madbury, from raw/nh-dra/documents__ratio-median-ratio-cod-prd-ten-year-history.xlsx (sheet 2); checked by build/verify_dra_ratesheets.py.
+EQ_RATIO = {
+ 2018: (88.7, 85.0, 91.6), 2019: (96.5, 81.7, 85.8), 2020: (92.8, 77.4, 83.8), 2021: (81.5, 72.0, 97.0),
+ 2022: (71.8, 96.6, 79.9), 2023: (70.1, 80.6, 68.6), 2024: (93.5, 71.6, 66.0), 2025: (77.6, 72.6, 64.1), 2026: (94.62, 66.59, 99.78),
 }
 def town_fields(y, r):
     f = {}
@@ -44,6 +50,7 @@ def town_fields(y, r):
         f["fv_" + k] = fv[i]; f["adm_" + k] = adm[i]
         f["cr_" + k] = CREDITS[y][i]
         sr = STATE_RATE.get(y); f["ssr_" + k] = sr[i] if sr else None
+        eqr = EQ_RATIO.get(y); f["eqr_" + k] = eqr[i] if eqr else None
     f["adm_file"] = fy_
     if y in APP_OFFICIAL:
         app = APP_OFFICIAL[y]; basis = "official"

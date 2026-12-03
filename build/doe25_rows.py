@@ -169,7 +169,7 @@ def fields():
             put("ds_n%d" % (i + 1), y, _nz(nt[i]))
 
         # ---- Revenue detail (DOE25 sheet, revenue lines; five fund columns: General, Food Service, Special Revenue, Capital Projects, Trust)
-        rv = [r for r in rows if r["sheet"] == "DOE25" and r.get("hdr") == "BALANCE SHEET" and 85 <= r["row"] <= 200]
+        rv = [r for r in rows if r["sheet"] == "DOE25" and r.get("hdr") == "BALANCE SHEET" and 55 <= r["row"] <= 200]
 
         def ra(acct):
             m = [r for r in rv if r.get("acct") == acct and r["label"]]
@@ -180,6 +180,9 @@ def fields():
             m = [r for r in rv if r["label"].strip().startswith(prefix)]
             assert len(m) == 1, (y, prefix, len(m))
             return [_nz(x) for x in (list(m[0]["values"]) + [None] * 5)[:5]]
+        # tuition received by ORCSD (General Fund: account 1300 total, 1321 + 1322 from other NH school districts)
+        put("rev_tuit", y, ra(1300)[0])
+        put("rev_tuit_lea", y, ra(1321)[0] + ra(1322)[0])
         # school meals (Food Service fund)
         ftot = tot("Total Revenue & Other Financing Sources")[1]
         put("food_sales", y, ra(1600)[1]); put("food_fed", y, ra(4560)[1]); put("food_state", y, ra(3260)[1])

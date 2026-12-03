@@ -51,10 +51,10 @@ From the repo root:
 - `python3 build/verify_dashboard_values.py`: school-level and ESSA values on the page vs `raw/nh-doe/dashboard-exports-2026-11-22/`.
 - `python3 build/verify_doe25.py`: every hand-typed District Profile value (`doe25.py`, 24 fields x 8 years) and every value in `doe25_rows.py` against a fresh read of the workbooks, plus tie-outs (parts add to totals, fund equity rolls forward and each year opens at the prior close, instructional pay ties to the Profile and to the Food Service sheet). 473 checks, 0 differences on 2026-11-23. Needs `openpyxl`.
 - `python3 build/verify_towns_eqprt.py`: `towns_data.FILES` (equalized value, ADM-R) vs the DOE equalized-valuation-per-pupil CSVs.
-- `python3 build/verify_doe_files.py`: special-education aid and EFA counts and cost vs DOE files.
+- `python3 build/verify_doe_files.py`: special-education aid, EFA counts and cost, and EFA phase-out grants (FY23-FY26) vs DOE files.
 - `python3 build/verify_dra_rates.py`: Durham, Lee, Madbury local and total tax rates vs DRA tax-rate calculation workbooks.
-- `python3 build/verify_dra_2026.py`: tax year 2026 local and total rates for Durham, Lee and Madbury on the page vs the DRA 2026 PDF (needs poppler `pdftotext` or pypdf).
-- `python3 build/verify_dra_ratesheets.py`: state education tax rate (`towns_data.STATE_RATE`) and the municipal + county + state + local = total identity vs the DRA all-town rate sheets, tax years 2020 to 2025. Tax years 2017 to 2019 (FY18 to FY20) are not covered: no DRA sheet was found; those state rates are from the annual reports.
+- `python3 build/verify_dra_2026.py`: tax year 2026 state education, local and total rates for Durham, Lee and Madbury on the page vs the DRA 2026 PDF (needs poppler `pdftotext` or pypdf).
+- `python3 build/verify_dra_ratesheets.py`: state education tax rate (`towns_data.STATE_RATE`), the municipal + county + state + local = total identity vs the DRA all-town rate sheets (tax years 2020 to 2025), and each town's assessment-to-market ratio (`towns_data.EQ_RATIO`, tax years 2017 to 2025) vs the DRA ten-year ratio history workbook. Tax years 2017 to 2019 (FY18 to FY20) state rates are from the annual reports (no DRA rate sheet found).
 - The xlsx checks need `openpyxl` (`pip install openpyxl`; it is not installed on the maintainer's Mac Python, run them in the cloud sandbox or a venv).
 - `python3 build/nh_truancy.py --check`; `python3 build/admin_pay.py`, `nh_summary.py`, `teacher_sched.py` print the values `rc_data.py` carries so they can be compared.
 - `python3 build/gen_trace.py` regenerates `raw/TRACE.md`.

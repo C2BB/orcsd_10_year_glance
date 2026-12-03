@@ -78,7 +78,7 @@ for y, i in IDS.items():
     chk("principal + interest due = total due FY%d" % y, R["ds_prin"][y] + R["ds_int"][y], R["ds_tot"][y])
     # revenue lines: columns F to J of the DOE25 sheet are the General, Food Service, Special Revenue, Capital Projects and Trust funds
     def rline(acct):
-        m = [row for row in ws.iter_rows(min_col=1, max_col=14) if str(row[4].value).strip() == str(acct) and 85 <= row[0].row <= 200 and isinstance(row[0].value, str)]
+        m = [row for row in ws.iter_rows(min_col=1, max_col=14) if str(row[4].value).strip() == str(acct) and 55 <= row[0].row <= 195 and isinstance(row[0].value, str)]
         assert len(m) <= 1, (y, acct, len(m))
         return [c.value if isinstance(c.value, (int, float)) else 0.0 for c in m[0][5:10]] if m else [0.0] * 5
 
@@ -86,6 +86,8 @@ for y, i in IDS.items():
         m = [row for row in ws.iter_rows(min_col=1, max_col=14) if isinstance(row[0].value, str) and row[0].value.strip().startswith(prefix) and 85 <= row[0].row <= 200]
         assert len(m) == 1, (y, prefix, len(m))
         return [c.value if isinstance(c.value, (int, float)) else 0.0 for c in m[0][5:10]]
+    chk("rev_tuit FY%d" % y, R["rev_tuit"][y], rline(1300)[0])
+    chk("rev_tuit_lea FY%d" % y, R["rev_tuit_lea"][y], rline(1321)[0] + rline(1322)[0])
     chk("food_sales FY%d" % y, R["food_sales"][y], rline(1600)[1])
     chk("food_fed FY%d" % y, R["food_fed"][y], rline(4560)[1])
     chk("food_state FY%d" % y, R["food_state"][y], rline(3260)[1])

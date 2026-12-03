@@ -25,7 +25,7 @@ Status per source: **file** = the original file is in `raw/`; **mixed** = some y
 | `arap` | ORCSD annual report (town apportionment table) | `orcsd/Annual_Reports__2018_ORCSD_Annual_Report.pdf`, `orcsd/Annual_Reports__2019_ORCSD_Annual_Report.pdf`, `orcsd/Annual_Reports__2020_ORCSD_Annual_Report.pdf`, `orcsd/Annual_Reports__2021_ORCSD_Annual_Report.pdf` +5 more (9/9 URLs mirrored) |
 | `arp` | ORCSD annual report (enrollment projections) | `orcsd/Annual_Reports__2018_ORCSD_Annual_Report.pdf`, `orcsd/Annual_Reports__2019_ORCSD_Annual_Report.pdf`, `orcsd/Annual_Reports__2020_ORCSD_Annual_Report.pdf`, `orcsd/Annual_Reports__2021_ORCSD_Annual_Report.pdf` +5 more (9/9 URLs mirrored) |
 | `ar26` | ORCSD annual report 2026 (ten-year history) | `orcsd/Annual_Reports__2026_ORCSD_Annual_Report.pdf` (1/1 URLs mirrored) |
-| `audit` | ORCSD audited financial statements | `orcsd/Audit_Reports__2018_ORCSD_Audit_Report.pdf`, `orcsd/Audit_Reports__2019_ORCSD_Audit_Report.pdf`, `orcsd/Audit_Reports__2020_ORCSD_Audit_Report.pdf`, `orcsd/Audit_Reports__2021_ORCSD_Audit_Report.pdf` +3 more (7/7 URLs mirrored) |
+| `audit` | ORCSD audited financial statements | `orcsd/Audit_Reports__2018_ORCSD_Audit_Report.pdf`, `orcsd/Audit_Reports__2019_ORCSD_Audit_Report.pdf`, `orcsd/Audit_Reports__2020_ORCSD_Audit_Report.pdf`, `orcsd/Audit_Reports__2021_ORCSD_Audit_Report.pdf` +4 more (8/8 URLs mirrored) |
 | `bud` | ORCSD annual report (budget warrant) | `orcsd/Annual_Reports__2018_ORCSD_Annual_Report.pdf`, `orcsd/Annual_Reports__2019_ORCSD_Annual_Report.pdf`, `orcsd/Annual_Reports__2020_ORCSD_Annual_Report.pdf`, `orcsd/Annual_Reports__2021_ORCSD_Annual_Report.pdf` +5 more (9/9 URLs mirrored) |
 | `vote` | ORCSD voting results | `orcsd/web/news_2026-03-10_official-voting-results.html` (1/1 URLs mirrored) |
 | `bldg` | State building aid distribution | `nh-doe/inline-documents__sonh__build-dist-10-24-revised-7-1-25.csv` (1/1 URLs mirrored) |
@@ -151,11 +151,11 @@ Files found on the DOE and DRA pages during the 2026-11-23 sweep that no dashboa
 - listed on DOE page assessment-data: 4 files, e.g. `inline-documents__2026__disagdatabytownresponsible_2026_0.xlsx`, `inline-documents__sonh__disagdata2022_2023_2024_bytownresponsible_static.xlsx`, `inline-documents__sonh__disagdata2024bytownresponsible_static.xlsx`
 - listed on DOE page financial-reports: 16 files, e.g. `inline-documents__2020-04__est_exp19-20.csv`, `inline-documents__2020-04__indirect2020-21.csv`, `inline-documents__est_exp17-18.csv`
 - listed on DOE page non-statewide-assessment-college-board-reports: 20 files, e.g. `inline-documents__nh_2017_saturday_sat_integrated_report.pdf`, `inline-documents__nh_2018_saturday_sat_integrated_report.pdf`, `inline-documents__sonh__2017-new-hampshire-sat-suite-assessments-annual-report.pdf`
-- listed on DOE page other-state-aid-programs: 9 files, e.g. `inline-documents__2026__excel-fy-25-phase-out.xlsx`, `inline-documents__2026__excel-fy-26-phase-out.xlsx`, `inline-documents__2026__fy-2025-efa-phase-report.pdf`
+- listed on DOE page other-state-aid-programs: 5 files, e.g. `inline-documents__2026__fy-2025-efa-phase-report.pdf`, `inline-documents__2026__fy-2026-efa-phase-out-report.pdf`, `inline-documents__kindergarten-aid.csv`
 - listed on DOE page staffing-and-salary-reports: 10 files, e.g. `inline-documents__principal-salaries19-20.csv`, `inline-documents__sonh__principal-salaries20-21.xlsx`, `inline-documents__sonh__principal-salaries20-21_1.csv`
 - listed on DRA municipal and property reports page: 13 files, e.g. `documents__2023-comparison-of-full-value-tax-rates-ranking-order.pdf`, `documents__2023-equalization-survey-including-utilities.pdf`, `documents__2023-equalization-survey-including-utilities.xlsx`
 - listed on the DOE page: 3 files, e.g. `inline-documents__sonh__principal-salaries25-26.pdf`, `media__media_document__adequacy-fy-28-split-coop-pdf.pdf`, `media__media_document__adequacy-fy-28-split-coops-11.15.26-csv.csv`
-- listed on the DRA municipal and property reports page: 34 files, e.g. `documents__2021-education-tax-warrants-all.pdf`, `documents__2021-tax-rate-comparison.xlsx`, `documents__2022-education-tax-warrants-all.pdf`
+- listed on the DRA municipal and property reports page: 33 files, e.g. `documents__2021-education-tax-warrants-all.pdf`, `documents__2021-tax-rate-comparison.xlsx`, `documents__2022-education-tax-warrants-all.pdf`
 
 ## Gaps and caveats
 

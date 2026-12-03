@@ -6,7 +6,7 @@ Also checks that municipal + county + state education + local education = total 
 Run from the repo root (needs openpyxl):  python3 build/verify_dra_ratesheets.py ; exit 1 on any difference."""
 import os, sys, openpyxl
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from towns_data import STATE_RATE
+from towns_data import STATE_RATE, EQ_RATIO
 
 RAW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "raw", "nh-dra")
 TOWNS = ("Durham", "Lee", "Madbury")
@@ -37,5 +37,21 @@ for ty in sorted(RATES):
         bad += not ok
         print("OK       " if ok else "MISMATCH ", "tax year", ty, t, "state ed: page", page[i] if page else None, "DRA", g["st"],
               "| sum of parts", round(g["mun"] + g["cty"] + g["st"] + g["loc"], 2), "total", g["tot"])
+
+# --- Check EQ_RATIO (tax years 2017 to 2025 -> page keys 2018 to 2026) against the DRA ten-year equalization ratio history workbook
+ws_eq = openpyxl.load_workbook(os.path.join(RAW, "documents__ratio-median-ratio-cod-prd-ten-year-history.xlsx"), data_only=True).worksheets[1]
+hdr_eq = [str(c or "")[:4] for c in next(ws_eq.iter_rows(min_row=1, max_row=1, values_only=True))]
+got_eq = {}
+for r in ws_eq.iter_rows(min_row=2, values_only=True):
+    if len(r) > 1 and r[1] in TOWNS:
+        got_eq[r[1]] = {int(hdr_eq[j]): float(r[j]) for j in range(2, len(hdr_eq)) if hdr_eq[j].isdigit()}
+for fy, vals in sorted(EQ_RATIO.items()):
+    ty = fy - 1
+    for i, t in enumerate(TOWNS):
+        dra_v = got_eq[t][ty]
+        ok = abs(vals[i] - dra_v) < 0.05
+        bad += not ok
+        print("OK       " if ok else "MISMATCH ", "tax year", ty, t, "eq ratio: page", vals[i], "DRA", round(dra_v, 2))
+
 print("mismatches:", bad)
 sys.exit(1 if bad else 0)

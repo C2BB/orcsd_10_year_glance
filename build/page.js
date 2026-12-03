@@ -79,11 +79,12 @@ function derive(years) {
       o['vf_' + t] = r['fv_' + t] / sf * 100;
       o['af_' + t] = r['adm_' + t] / sa * 100;
       var has = r.levy_dur != null;
+      var hasRate = r['tax_' + t] != null && r['ssr_' + t] != null && r['tt_' + t] != null;
       o['eff_' + t] = has ? r['levy_' + t] / r['eq_' + t] * 1000 : null;
       o['pps_' + t] = has ? r['levy_' + t] / r['adm_' + t] : null;
       o['crs_' + t] = has ? r['cr_' + t] / (r['levy_' + t] + r['cr_' + t]) * 100 : null;
-      o['sch_' + t] = has && r['ssr_' + t] != null && r['tt_' + t] != null ? (r['tax_' + t] + r['ssr_' + t]) / r['tt_' + t] * 100 : null;
-      o['oth_' + t] = has && r['ssr_' + t] != null && r['tt_' + t] != null ? r['tt_' + t] - r['tax_' + t] - r['ssr_' + t] : null;
+      o['sch_' + t] = hasRate ? (r['tax_' + t] + r['ssr_' + t]) / r['tt_' + t] * 100 : null;
+      o['oth_' + t] = hasRate ? r['tt_' + t] - r['tax_' + t] - r['ssr_' + t] : null;
     });
     o.cs_d = av([r.cs_mw12, r.cs_mo12, r.cs_mw34, r.cs_mo34]);
     o.cs_st = av([r.cs_st12, r.cs_st34]);
@@ -106,7 +107,7 @@ function derive(years) {
 function headline(years) {
   const base = years[0];
   const actual = years.filter(function (r) { return r.actual_recurring != null; });
-  const enr = years.filter(function (r) { return r.enrollment != null; });
+  const enr = years.filter(function (r) { return r.enrollment != null && r.fy <= '2025-26'; });
   const ela = years.filter(function (r) { return r.ela != null; });
   const lastA = actual[actual.length - 1];
   const lastE = enr[enr.length - 1];
@@ -144,7 +145,7 @@ dash.calc('headline', {
   var sel = 9;
   var mode = 'nom';
   var MODES = { nom: { label: 'Nominal dollars', f: null }, cpi: { label: 'Northeast CPI-U', f: 'f_cpi', idx: 'cpi_ne', n: 'cpi_ne_months', nn: 12 }, eci: { label: 'education labor costs (ECI)', f: 'f_eci', idx: 'eci_edu', n: 'eci_quarters', nn: 4 } };
-  var MONEY = ['food_sales', 'food_fed', 'food_state', 'food_oth', 'food_tot', 'fin_bonds', 'fin_res', 'oloc_inv', 'oloc_rent', 'oloc_oth', 'oloc_tot', 'fp_idea', 'fp_lunch', 'fp_title', 'fp_med', 'fp_relief', 'fp_oth', 'fp_tot', 'tuit_priv', 'tuit_spub', 'tuit_voc', 'tuit_reg', 'tuit_tot', 'trans_reg', 'trans_sped', 'trans_voc', 'trans_oth', 'trans_tot', 'bond_prin', 'bond_int', 'ds_prin', 'ds_int', 'ds_tot', 'bond_p1', 'bond_p2', 'bond_p3', 'bond_p4', 'bond_p5', 'ds_n1', 'ds_n2', 'ds_n3', 'ds_n4', 'ds_n5', 'gfo_sal', 'gfo_ben', 'gfo_pur', 'gfo_sup', 'gfo_prop', 'gfo_oth', 'gfo_tot', 'gfo_sb', 'gfo_np', 'sch_mw', 'sch_mo', 'sch_ps', 'sch_ms', 'sch_hs', 'sch_od', 'sch_tot', 'pers_t_sal', 'pers_a_sal', 'pers_o_sal', 'pers_t_ben', 'pers_a_ben', 'pers_o_ben', 'pers_ao_sal', 'fe_gen_rev', 'fe_gen_exp', 'fe_gen_net', 'fe_gen_beg', 'fe_gen_end', 'fe_food_rev', 'fe_food_exp', 'fe_food_net', 'fe_food_beg', 'fe_food_end', 'fe_spr_rev', 'fe_spr_exp', 'fe_spr_net', 'fe_spr_beg', 'fe_spr_end', 'rsd_ins', 'rsd_rel', 'rsd_adm', 'rsd_leg', 'rsd_trn', 'rsd_tui', 'rsd_sub', 'rsd_tot', 'rsd_aid', 'rsd_idea', 'rsd_med', 'rsd_rev', 'rsd_net', 'fb_prep', 'fb_vote', 'fb_enc', 'fb_ret', 'fb_una', 'fb_trust', 'bd_unspent', 'bd_appr', 'bd_exp', 'dflt_gap', 'dflt', 'f10', 'f21', 'f22', 'f23', 'nhrs_npl', 'nhrs_do', 'nhrs_di', 'nhrs_exp', 'nhrs_con', 'nhrs_onl', 'nhrs_oexp', 'nhrs_ocon', 'debt_total', 'debt_bonds', 'debt_pension', 'debt_opeb', 'netpos', 'debt_int', 'instr_sal', 'instr_ben', 'actual_recurring', 'actual_total', 'construction', 'budget', 'budget_per_student', 'nhed_cpp', 'cpp_el', 'cpp_ms', 'cpp_hs', 'spend_value', 'instr_amt', 'supp_amt', 'adm_amt', 'state_aid_amt', 'fn_reg', 'fn_spec', 'fn_voc', 'fn_oi', 'fn_ss', 'fn_isup', 'fn_gab', 'fn_sadm', 'fn_bus', 'fn_plant', 'fn_trans', 'fn_bint', 'fn_food', 'rev_local', 'rev_oth_local', 'rev_adeq', 'rev_ostate', 'rev_fed', 'rev_tot', 'spec_pps', 'plant_pps', 'trans_pps', 'debt_pps', 'local_pps', 'state_pps', 'adq_cost', 'adq_swept', 'adq_total', 'adq_extra', 'adq_base', 'adq_fr', 'adq_sped', 'adq_ell', 'adq_home', 'cpp_state_avg', 'cpp_k12_med', 'pps_dur', 'pps_lee', 'pps_mad', 'bld_aid', 'sp_ent', 'sp_paid', 'sp_cost', 'cte_tt', 'efa_po', 't_start', 't_start_state', 't_avg', 't_avg_state', 'ts_ma_max', 'ts_ma_max_nh', 'ts_ba_max', 'ts_ba_max_nh', 'co_sup', 'co_sup_med', 'co_asst', 'co_asst_med', 'co_ba', 'co_ba_med', 'levy_tot', 'levy_dur', 'levy_lee', 'levy_mad', 'cr_dur', 'cr_lee', 'cr_mad', 'efa_aid'];
+  var MONEY = ['rev_tuit', 'rev_tuit_lea', 'food_sales', 'food_fed', 'food_state', 'food_oth', 'food_tot', 'fin_bonds', 'fin_res', 'oloc_inv', 'oloc_rent', 'oloc_oth', 'oloc_tot', 'fp_idea', 'fp_lunch', 'fp_title', 'fp_med', 'fp_relief', 'fp_oth', 'fp_tot', 'tuit_priv', 'tuit_spub', 'tuit_voc', 'tuit_reg', 'tuit_tot', 'trans_reg', 'trans_sped', 'trans_voc', 'trans_oth', 'trans_tot', 'bond_prin', 'bond_int', 'ds_prin', 'ds_int', 'ds_tot', 'bond_p1', 'bond_p2', 'bond_p3', 'bond_p4', 'bond_p5', 'ds_n1', 'ds_n2', 'ds_n3', 'ds_n4', 'ds_n5', 'gfo_sal', 'gfo_ben', 'gfo_pur', 'gfo_sup', 'gfo_prop', 'gfo_oth', 'gfo_tot', 'gfo_sb', 'gfo_np', 'sch_mw', 'sch_mo', 'sch_ps', 'sch_ms', 'sch_hs', 'sch_od', 'sch_tot', 'pers_t_sal', 'pers_a_sal', 'pers_o_sal', 'pers_t_ben', 'pers_a_ben', 'pers_o_ben', 'pers_ao_sal', 'fe_gen_rev', 'fe_gen_exp', 'fe_gen_net', 'fe_gen_beg', 'fe_gen_end', 'fe_food_rev', 'fe_food_exp', 'fe_food_net', 'fe_food_beg', 'fe_food_end', 'fe_spr_rev', 'fe_spr_exp', 'fe_spr_net', 'fe_spr_beg', 'fe_spr_end', 'rsd_ins', 'rsd_rel', 'rsd_adm', 'rsd_leg', 'rsd_trn', 'rsd_tui', 'rsd_sub', 'rsd_tot', 'rsd_aid', 'rsd_idea', 'rsd_med', 'rsd_rev', 'rsd_net', 'fb_prep', 'fb_vote', 'fb_enc', 'fb_ret', 'fb_una', 'fb_trust', 'bd_unspent', 'bd_appr', 'bd_exp', 'dflt_gap', 'dflt', 'f10', 'f21', 'f22', 'f23', 'nhrs_npl', 'nhrs_do', 'nhrs_di', 'nhrs_exp', 'nhrs_con', 'nhrs_onl', 'nhrs_oexp', 'nhrs_ocon', 'debt_total', 'debt_bonds', 'debt_pension', 'debt_opeb', 'netpos', 'debt_int', 'instr_sal', 'instr_ben', 'actual_recurring', 'actual_total', 'construction', 'budget', 'budget_per_student', 'nhed_cpp', 'cpp_el', 'cpp_ms', 'cpp_hs', 'spend_value', 'instr_amt', 'supp_amt', 'adm_amt', 'state_aid_amt', 'fn_reg', 'fn_spec', 'fn_voc', 'fn_oi', 'fn_ss', 'fn_isup', 'fn_gab', 'fn_sadm', 'fn_bus', 'fn_plant', 'fn_trans', 'fn_bint', 'fn_food', 'rev_local', 'rev_oth_local', 'rev_adeq', 'rev_ostate', 'rev_fed', 'rev_tot', 'spec_pps', 'plant_pps', 'trans_pps', 'debt_pps', 'local_pps', 'state_pps', 'adq_cost', 'adq_swept', 'adq_total', 'adq_extra', 'adq_base', 'adq_fr', 'adq_sped', 'adq_ell', 'adq_home', 'cpp_state_avg', 'cpp_k12_med', 'pps_dur', 'pps_lee', 'pps_mad', 'bld_aid', 'sp_ent', 'sp_paid', 'sp_cost', 'cte_tt', 'efa_po', 't_start', 't_start_state', 't_avg', 't_avg_state', 'ts_ma_max', 'ts_ma_max_nh', 'ts_ba_max', 'ts_ba_max_nh', 'co_sup', 'co_sup_med', 'co_asst', 'co_asst_med', 'co_ba', 'co_ba_med', 'levy_tot', 'levy_dur', 'levy_lee', 'levy_mad', 'cr_dur', 'cr_lee', 'cr_mad', 'efa_aid'];
   var NAMES = ['gfo', 'sps', 'pers', 'fres', 'nhrs', 'rsa', 'spend', 'students', 'budget', 'ela', 'cpp', 'instr', 'local', 'math', 'sci', 'ben', 'fed', 'rate', 'sgp', 'grp', 'att', 'lvl', 'spec', 'adm', 'bldg', 'pay', 'aid', 'cmp', 'staff', 'share', 'base', 'tstart', 'tavg', 'tmax', 'cpay', 'ratio', 'lvlenr', 'fb', 'debt', 'bvx', 'dflt', 'timp', 'cls', 'sat', 'coll', 'sped', 'frl', 'ell', 'efa', 'drop', 'ctc', 'tdeg', 'texp', 'attlvl', 'proj', 'app', 'eff', 'sch', 'cred', 'pps3', 'vote', 'bldaid', 'spedaid', 'trunt', 'susp', 'bully', 'viol', 'restr', 'grad', 'part', 'cslr', 'cert', 'swd', 'town', 'essa', 'incl', 'nts', 'peer', 'peeradj', 'tuit', 'trans', 'bonds', 'dsvc', 'twprof', 'rks', 'food', 'fedprog', 'othloc', 'fin'];
 
   var SCH = [['High school', 'hs'], ['Middle school', 'ms'], ['Mast Way', 'mw'], ['Moharimet', 'mo']];
@@ -274,7 +275,7 @@ dash.calc('headline', {
           l.push(['Incl. construction', money(r.actual_total)]);
         } else {
           l.push(['Operating spending', 'not yet filed']);
-          if (r.fy === '2025-26') l.push(['Prelim. general fund under budget by', '$584,435']);
+          if (r.fy === '2025-26') { var mf = mode === 'cpi' ? r.f_cpi : (mode === 'eci' ? r.f_eci : 1); l.push(['Prelim. general fund under budget by', money(584435 * mf)]); }
         }
         l.push(['Adopted budget', (r.budget_approx ? '≈ ' : '') + money(r.budget)]);
         return { lines: l, note: r.budget_approx ? 'FY 2017-18 budget is approximate (rounded to $43.8M in the only source found).' : (r.fy === '2025-26' ? 'The DOE-25 for 2025-26 is not filed yet. The district’s preliminary June 30, 2026 report (unaudited) shows general fund expenditures $584,435 under budget and revenue $431,518 above spending before using fund balance. Source: ORCSD financial report, June 2026.' : 'Source: DOE-25 filings (NH DOE); ballot budget article.') };
@@ -285,14 +286,15 @@ dash.calc('headline', {
       domain: [2000, 2200],
       ticks: [2000, 2100, 2200],
       tickFmt: function (v) { return v.toLocaleString('en-US'); },
-      series: [{ id: 'enr', get: function (r) { return r.enrollment; }, main: true }],
+      series: [{ id: 'enr', get: function (r) { return r.enrollment; }, main: true, prov: function (r) { return r.fy === '2026-27'; } }],
       label: function (r) {
         if (r.enrollment == null) return { big: '—', sub: 'No district-wide projection sourced yet', delta: '', tag: 'Provisional', prov: true, src: 'years', field: 'enrollment' };
+        var pre = r.fy === '2026-27';
         return {
           big: num(r.enrollment),
-          sub: 'October 1 headcount',
+          sub: pre ? 'October 1 classroom count (district; NH DOE not yet published)' : 'October 1 headcount',
           delta: baseOr(r, deltaPct(r.enrollment_delta_pct) + ' since ' + BASE),
-          tag: 'Actual', prov: false, src: 'years', field: 'enrollment'
+          tag: pre ? 'Preliminary' : 'Actual', prov: pre, src: 'years', field: 'enrollment'
         };
       },
       tip: function (r) {
@@ -404,15 +406,17 @@ dash.calc('headline', {
       },
       tip: function (r) {
         if (r.local_share == null) return { lines: [['Revenue mix', 'not yet filed']], note: 'Appears after the district files its DOE-25.' };
+        var L = [
+          ['Local property tax', moneyM(r.rev_local, 1) + ' · ' + r.local_share.toFixed(1) + '%'],
+          ['State aid', moneyM(r.state_aid_amt, 1) + ' · ' + r.state_share.toFixed(1) + '%'],
+          ['Federal aid', moneyM(r.rev_fed, 1) + ' · ' + r.fed_share.toFixed(1) + '%'],
+          ['Tuition, food, other local', moneyM(r.rev_oth_local, 1) + ' · ' + r.other_share.toFixed(1) + '%']
+        ];
+        if (r.rev_tuit != null) L.push(['Tuition received (other NH districts & individuals)', moneyM(r.rev_tuit, 2) + (r.rev_tuit_lea ? ' (other districts ' + moneyM(r.rev_tuit_lea, 2) + ')' : '')]);
+        L.push(r.nh_local_sh != null ? ['New Hampshire: local · state · federal', pct1(r.nh_local_sh) + ' · ' + pct1(r.nh_state_sh) + ' · ' + pct1(r.nh_fed_sh)] : ['New Hampshire', 'not yet published']);
         return {
-          lines: [
-            ['Local property tax', moneyM(r.rev_local, 1) + ' · ' + r.local_share.toFixed(1) + '%'],
-            ['State aid', moneyM(r.state_aid_amt, 1) + ' · ' + r.state_share.toFixed(1) + '%'],
-            ['Federal aid', moneyM(r.rev_fed, 1) + ' · ' + r.fed_share.toFixed(1) + '%'],
-            ['Tuition, food, other local', moneyM(r.rev_oth_local, 1) + ' · ' + r.other_share.toFixed(1) + '%'],
-            r.nh_local_sh != null ? ['New Hampshire: local · state · federal', pct1(r.nh_local_sh) + ' · ' + pct1(r.nh_state_sh) + ' · ' + pct1(r.nh_fed_sh)] : ['New Hampshire', 'not yet published']
-          ],
-          note: 'Share of total revenues of ' + moneyM(r.rev_tot, 1) + '. Source: DOE-25 District Profile.'
+          lines: L,
+          note: 'Share of total revenues of ' + moneyM(r.rev_tot, 1) + '. Tuition received is mainly high school tuition paid by sending districts such as Barrington (DOE-25 account 1300). Source: DOE-25 District Profile.'
         };
       }
     },
@@ -532,10 +536,10 @@ dash.calc('headline', {
     },
     tip: function (r) {
       if (r.tax_dur == null) return { lines: [['Local school rate', 'not yet set']], note: 'Set by the Department of Revenue Administration in the fall.' };
-      function ln(name, loc, tot) { return [name, loc == null ? 'not yet set' : '$' + loc.toFixed(2) + ' (total $' + tot.toFixed(2) + ')']; }
+      function ln(name, loc, tot, eqr) { return [name, loc == null ? 'not yet set' : '$' + loc.toFixed(2) + ' (total $' + tot.toFixed(2) + (eqr != null ? ' · assessed at ' + eqr.toFixed(1) + '% of market' : '') + ')']; }
       return {
-        lines: [ln('Durham', r.tax_dur, r.tt_dur), ln('Lee', r.tax_lee, r.tt_lee), ln('Madbury', r.tax_mad, r.tt_mad)],
-        note: 'Local education rate per $1,000 of assessed value, tax year ' + (parseInt(r.fy, 10)) + '. Rates move with each town’s revaluations as well as with spending. Sources: NH DOE valuation and tax rate files (tax years 2017 to 2025), NH Department of Revenue Administration.'
+        lines: [ln('Durham', r.tax_dur, r.tt_dur, r.eqr_dur), ln('Lee', r.tax_lee, r.tt_lee, r.eqr_lee), ln('Madbury', r.tax_mad, r.tt_mad, r.eqr_mad)],
+        note: 'Local education rate per $1,000 of assessed value, tax year ' + (parseInt(r.fy, 10)) + '. Rates move with each town’s revaluations as well as with spending; the assessment-to-market ratio is from the NH Department of Revenue Administration equalization survey. Sources: NH DOE valuation and tax rate files (tax years 2017 to 2025), NH Department of Revenue Administration.'
       };
     }
   };
@@ -733,7 +737,7 @@ dash.calc('headline', {
       L.push(['District cost of eligible students', money(r.sp_cost)]);
       if (r.cte_tt != null) L.push(['Career technology transportation aid', money(r.cte_tt)]);
       if (r.efa_po != null) L.push(['EFA phase-out grant to the district', money(r.efa_po)]);
-      return { lines: L, note: 'The DOE pays part of the cost of educating students whose special education costs exceed 3.5 times the state average cost per pupil, and the state appropriation is sometimes prorated. Each fiscal year’s aid is based on the previous school year’s costs. The 2020-21 and 2021-22 files list only the entitlement. The transportation aid is for students attending career technology centers and is listed by school year. The phase-out grant is the DOE’s payment to districts that lose adequacy aid because of Education Freedom Accounts; the 2023-24 amount could not be read. Source: NH DOE other state aid programs.' };
+      return { lines: L, note: 'The DOE pays part of the cost of educating students whose special education costs exceed 3.5 times the state average cost per pupil, and the state appropriation is sometimes prorated. Each fiscal year’s aid is based on the previous school year’s costs. The 2020-21 and 2021-22 files list only the entitlement. The transportation aid is for students attending career technology centers and is listed by school year. The phase-out grant is the DOE’s payment to districts that lose adequacy aid because of Education Freedom Accounts. Source: NH DOE other state aid programs.' };
     }
   };
   ROWS.spedaid.chg = { get: function (r) { return r.sp_ent; }, kind: 'pct', note: 'aid owed' };
@@ -1131,11 +1135,12 @@ dash.calc('headline', {
     series: [
       { id: 'k4', get: function (r) { return r.en_k4; }, comp: true },
       { id: 'ms', get: function (r) { return r.en_ms; }, alt: 'square' },
-      { id: 'hs', get: function (r) { return r.en_hs; }, main: true }
+      { id: 'hs', get: function (r) { return r.en_hs; }, main: true, prov: function (r) { return r.fy === '2026-27'; } }
     ],
     label: function (r) {
       if (r.en_hs == null) return nodata('Fall count not taken yet', 'en_hs', 'years', 'Pending');
-      return { big: num(r.en_hs), sub: 'High school students (grades 9 to 12)', delta: 'Middle ' + num(r.en_ms) + ' · K to 4 ' + num(r.en_k4), tag: 'Actual', prov: false, src: 'years', field: 'en_hs' };
+      var pre = r.fy === '2026-27';
+      return { big: num(r.en_hs), sub: 'High school students (grades 9 to 12)', delta: 'Middle ' + num(r.en_ms) + ' · K to 4 ' + num(r.en_k4), tag: pre ? 'Preliminary' : 'Actual', prov: pre, src: 'years', field: 'en_hs' };
     },
     tip: function (r) {
       if (r.en_hs == null) return { lines: [['Enrollment by level', 'not yet counted']], note: 'The October 1 count for this year has not been taken.' };
@@ -1160,7 +1165,10 @@ dash.calc('headline', {
       return { big: moneyM(r.fe_gen_end, 2), sub: 'General Fund balance at June 30', delta: 'Trust funds ' + moneyM(r.fb_trust, 2), tag: 'Reported', prov: false, src: 'years', field: 'fe_gen_end' };
     },
     tip: function (r) {
-      if (r.fe_gen_end == null) return { lines: [['Fund balance', 'DOE-25 not yet filed']], note: 'The DOE-25 for this year has not been published.' };
+      if (r.fe_gen_end == null) {
+        if (r.fy === '2025-26') { var mf = mode === 'cpi' ? r.f_cpi : (mode === 'eci' ? r.f_eci : 1); return { lines: [['Fund balance (DOE-25)', 'not yet filed'], ['Prelim. retained fund balance (July 1, 2026)', money(1260000 * mf)], ['Prelim. capital reserve trust funds (June 30, 2026)', money(2059405 * mf)]], note: 'The DOE-25 for 2025-26 is not filed yet. Preliminary figures are from the district’s June 30, 2026 financial report and October/November 2026 board packets (unaudited).' }; }
+        return { lines: [['Fund balance', 'DOE-25 not yet filed']], note: 'The DOE-25 for this year has not been published.' };
+      }
       var L = [['General Fund balance', money(r.fe_gen_end)], ['Reserved for prepaid expenses', money(r.fb_prep)], ['Reserved for amounts voted', money(r.fb_vote)], ['Reserved for encumbrances', money(r.fb_enc)], ['Unassigned fund balance retained', money(r.fb_ret)], ['Unassigned fund balance', money(r.fb_una)], ['Trust funds (capital reserves)', money(r.fb_trust)]];
       if (r.actual_recurring != null) L.push(['General Fund balance ÷ operating spending', p1(r.fe_gen_end / r.actual_recurring * 100)]);
       return { lines: L, note: 'NH DOE DOE-25 balance sheet at June 30, the General Fund column, with the trust-fund column shown separately. The audited statements fold the trust funds into the General Fund, which is why the audit’s “general fund balance” is higher ' + (r.fb_audit != null ? '(this year: audit ' + moneyM(r.fb_audit, 2) + '; DOE-25 General Fund ' + moneyM(r.fe_gen_end, 2) + ' plus trust funds ' + moneyM(r.fb_trust, 2) + ' = ' + moneyM(r.fe_gen_end + r.fb_trust, 2) + ')' : '(the audit for this year is not posted)') + '; the audit and the DOE-25 also differ on the direction of change in some years (see CONFLICTS.md). The lines are labeled as the DOE-25 labels them.' };
@@ -1205,7 +1213,7 @@ dash.calc('headline', {
     tip: function (r) {
       if (r.nhrs_npl == null) return { lines: [['NH Retirement System', 'not yet published']], note: 'NHRS has not yet published the employer schedules for this year. They are posted on the NHRS GASB reports page, usually in the following winter or spring.' };
       var L = [['Net pension liability', money(r.nhrs_npl)], ['Share of the NHRS employer pool', p2(r.nhrs_share)], ['Deferred outflows (pension)', money(r.nhrs_do)], ['Deferred inflows (pension)', money(r.nhrs_di)], ['Pension expense', money(r.nhrs_exp)], ['Employer pension contributions', money(r.nhrs_con)], ['Retiree health (medical subsidy) liability', money(r.nhrs_onl)], ['Share for the medical subsidy', p2(r.nhrs_oshare)], ['Retiree health expense', (r.nhrs_oexp < 0 ? '−' : '') + money(Math.abs(r.nhrs_oexp))], ['Employer retiree health contributions', money(r.nhrs_ocon)]];
-      return { lines: L, note: 'From the NH Retirement System’s GASB 68 (pension) and GASB 75 (retiree health) schedules for “Oyster River Coop SD”, the teacher group. NHRS measures at June 30 and the district’s audit reports each figure one year later, so the value shown for fiscal year ending June 30, ' + (parseInt(String(r.fy).slice(0, 4), 10) + 1) + ' is the one NHRS measured at June 30, ' + parseInt(String(r.fy).slice(0, 4), 10) + '. The audit’s net pension liability is identical for FY2018 to FY2024; NHRS gives FY2025 and FY2026 before the audits are posted. The medical subsidy is only part of the district’s retiree health liability (the district also reports its own plan), so it is not comparable with the total in the long-term obligations row. Both liabilities move with markets and actuarial assumptions, not only with district decisions.' };
+      return { lines: L, note: 'From the NH Retirement System’s GASB 68 (pension) and GASB 75 (retiree health) schedules for “Oyster River Coop SD”, the teacher group. NHRS measures at June 30 and the district’s audit reports each figure one year later, so the value shown for fiscal year ending June 30, ' + (parseInt(String(r.fy).slice(0, 4), 10) + 1) + ' is the one NHRS measured at June 30, ' + parseInt(String(r.fy).slice(0, 4), 10) + '. The audit’s net pension liability is identical for FY2018 to FY2025; NHRS also gives FY2026 before that audit is posted. The medical subsidy is only part of the district’s retiree health liability (the district also reports its own plan), so it is not comparable with the total in the long-term obligations row. Both liabilities move with markets and actuarial assumptions, not only with district decisions.' };
     }
   };
   var BD = [['Mast Way', 'mastway'], ['Moharimet', 'moharimet'], ['Middle school', 'middle'], ['High school', 'high'], ['Special education', 'specialed'], ['SAU and administration', 'sau'], ['Transportation', 'transport'], ['Technology', 'technology'], ['Facilities', 'facilities']];
@@ -2006,8 +2014,10 @@ dash.calc('headline', {
     },
     tip: function (r) {
       if (r.oloc_tot == null) return { lines: [['Other local revenue', 'DOE-25 not yet filed']], note: 'The DOE-25 for this year has not been published.' };
-      return { lines: [['Earnings on investments', money(r.oloc_inv)], ['Rentals', money(r.oloc_rent)], ['Other (donations, asset sales, miscellaneous)', money(r.oloc_oth)], ['Total other local revenue', money(r.oloc_tot)]],
-        note: 'DOE-25 General Fund column, accounts 1500, 1910, 1920, 1930 and 1990. The miscellaneous line varies a lot from year to year and was negative in 2023-24. Earnings of the trust funds are reported separately and are not included.' };
+      var L = [['Earnings on investments', money(r.oloc_inv)], ['Rentals', money(r.oloc_rent)], ['Other (donations, asset sales, miscellaneous)', money(r.oloc_oth)], ['Total other local revenue', money(r.oloc_tot)]];
+      if (r.rev_tuit != null) L.push(['Tuition received (separate line, account 1300)', money(r.rev_tuit) + (r.rev_tuit_lea ? ' (other NH districts ' + money(r.rev_tuit_lea) + ')' : '')]);
+      return { lines: L,
+        note: 'DOE-25 General Fund column, accounts 1500, 1910, 1920, 1930 and 1990. Tuition received from other school districts (mainly Barrington high school students) and individuals is reported separately under account 1300 and shown in the hover for context. The miscellaneous line varies from year to year and was negative in 2023-24. Earnings of the trust funds are reported separately and are not included.' };
     }
   };
   ROWS.othloc.chg = { get: function (r) { return r.oloc_tot; }, kind: 'pct', note: 'other local revenue' };

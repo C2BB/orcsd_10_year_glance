@@ -51,5 +51,21 @@ for fy, name in EFA.items():
     for t, k in (("Durham", "dur"), ("Lee", "lee"), ("Madbury", "mad")):
         check("FY%d EFA students %s" % (fy, t), rows[fy]["efa_" + k], got[t][0], 0.05)
     check("FY%d EFA adequate-education cost, 3 towns" % fy, rows[fy]["efa_aid"], sum(v[1] for v in got.values()), 1.0)
+
+# --- EFA phase-out grant to the district (`efa_po`), FY2023-FY2026
+EFA_PO = {2023: "inline-documents__sonh__efa-phase-out-grant-fy23.xlsx",
+          2024: "inline-documents__sonh__efa-phase-out-grant-fy-24.xlsx",
+          2025: "inline-documents__2026__excel-fy-25-phase-out.xlsx",
+          2026: "inline-documents__2026__excel-fy-26-phase-out.xlsx"}
+for fy, name in EFA_PO.items():
+    ws = openpyxl.load_workbook(os.path.join(RAW, name), data_only=True).worksheets[0]
+    val = None
+    for r in ws.iter_rows(values_only=True):
+        if any(isinstance(c, str) and "oyster river" in c.lower() for c in r):
+            nums = [float(c) for c in r if isinstance(c, (int, float)) and c != 423]
+            if nums:
+                val = nums[-1]
+    check("FY%d EFA phase-out grant" % fy, rows[fy]["efa_po"], val, 0.01)
+
 print("mismatches:", bad)
 sys.exit(1 if bad else 0)
