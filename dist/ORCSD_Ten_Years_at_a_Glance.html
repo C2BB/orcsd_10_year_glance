@@ -243,7 +243,7 @@ font-size:var(--cds-font-size-body,15px); line-height:1.5;
 <div data-draw="label-cpp">—</div>
 <div class="os-src" data-draw="src-cpp">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/financial-reports" target="_blank" rel="noopener">NH DOE cost per pupil files</a> · <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
 </div>
-<div class="os-chart" data-draw="chart-cpp">—</div>
+<div class="os-vis"><div class="os-chart" data-draw="chart-cpp">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>NH average</span></span></div></div>
 </section>
 <section class="os-row" data-k="local" style="--rc:var(--os-c2)" aria-labelledby="os-n-local">
 <div class="os-label">
@@ -265,18 +265,9 @@ font-size:var(--cds-font-size-body,15px); line-height:1.5;
 </div>
 <header class="os-head os-head2">
 <h2 class="os-h2">Where the money comes from</h2>
-<p class="os-intro">How much of the school budget comes from local property taxes vs. state aid per student, how state adequacy aid and building aid have changed, how many residents hold Education Freedom Accounts, and what the local school tax rate is in Durham, Lee and Madbury.</p>
+<p class="os-intro">How state adequacy aid and building aid have changed, how many residents hold Education Freedom Accounts, how Durham, Lee and Madbury split the local school property tax bill, and what the school tax rate is in each town.</p>
 </header>
 <div class="os-card">
-<section class="os-row" data-k="pay" style="--rc:var(--os-c5)" aria-labelledby="os-n-pay">
-<div class="os-label">
-<div class="os-name" id="os-n-pay"><i class="os-dot"></i>Local property tax vs. state aid, per student</div>
-<div class="os-chip-row" data-draw="chip-pay"></div>
-<div data-draw="label-pay">—</div>
-<div class="os-src" data-draw="src-pay">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
-</div>
-<div class="os-vis"><div class="os-chart" data-draw="chart-pay">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Local property tax</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>State aid</span></span></div></div>
-</section>
 <section class="os-row" data-k="aid" style="--rc:var(--os-c3)" aria-labelledby="os-n-aid">
 <div class="os-label">
 <div class="os-name" id="os-n-aid"><i class="os-dot"></i>State adequacy aid: formula cost vs. grant</div>
@@ -304,6 +295,15 @@ font-size:var(--cds-font-size-body,15px); line-height:1.5;
 </div>
 <div class="os-chart" data-draw="chart-efa">—</div>
 </section>
+<section class="os-row" data-k="share" style="--rc:var(--os-c5)" aria-labelledby="os-n-share">
+<div class="os-label">
+<div class="os-name" id="os-n-share"><i class="os-dot sq"></i>Who pays: each town’s share of the school levy</div>
+<div class="os-chip-row" data-draw="chip-share"></div>
+<div data-draw="label-share">—</div>
+<div class="os-src" data-draw="src-share">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/financial-reports" target="_blank" rel="noopener">NH DOE valuations and tax rates</a></div>
+</div>
+<div class="os-vis"><div class="os-chart" data-draw="chart-share">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Durham</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Lee</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>Madbury</span></span><span class="ln">Share of the local school property tax.</span></div></div>
+</section>
 <section class="os-row" data-k="rate" style="--rc:var(--os-c5)" aria-labelledby="os-n-rate">
 <div class="os-label">
 <div class="os-name" id="os-n-rate"><i class="os-dot sq"></i>Local school tax rate, by town</div>
@@ -316,7 +316,7 @@ font-size:var(--cds-font-size-body,15px); line-height:1.5;
 </div>
 <header class="os-head os-head2">
 <h2 class="os-h2">Where the money goes</h2>
-<p class="os-intro">What the money is spent on: classroom instruction, special education and what offsets it, administration and central-office pay, instructional salaries and employee benefits, and long-term debt and pension obligations.</p>
+<p class="os-intro">What the money is spent on: classroom instruction, special education and what offsets it, administration, total salaries and employee benefits across the General Fund, teacher pay, and long-term debt and pension obligations.</p>
 </header>
 <div class="os-card">
 <section class="os-row" data-k="instr" style="--rc:var(--os-c3)" aria-labelledby="os-n-instr">
@@ -326,7 +326,7 @@ font-size:var(--cds-font-size-body,15px); line-height:1.5;
 <div data-draw="label-instr">—</div>
 <div class="os-src" data-draw="src-instr">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
 </div>
-<div class="os-chart" data-draw="chart-instr">—</div>
+<div class="os-vis"><div class="os-chart" data-draw="chart-instr">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>New Hampshire</span></span></div></div>
 </section>
 <section class="os-row" data-k="spec" style="--rc:var(--os-c3)" aria-labelledby="os-n-spec">
 <div class="os-label">
@@ -353,25 +353,16 @@ font-size:var(--cds-font-size-body,15px); line-height:1.5;
 <div data-draw="label-adm">—</div>
 <div class="os-src" data-draw="src-adm">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
 </div>
-<div class="os-chart" data-draw="chart-adm">—</div>
+<div class="os-vis"><div class="os-chart" data-draw="chart-adm">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>New Hampshire</span></span></div></div>
 </section>
-<section class="os-row" data-k="cpay" style="--rc:var(--os-c3)" aria-labelledby="os-n-cpay">
+<section class="os-row" data-k="gfo" style="--rc:var(--os-c4)" aria-labelledby="os-n-gfo">
 <div class="os-label">
-<div class="os-name" id="os-n-cpay"><i class="os-dot"></i>Superintendent and central-office pay vs. NH median</div>
-<div class="os-chip-row" data-draw="chip-cpay"></div>
-<div data-draw="label-cpay">—</div>
-<div class="os-src" data-draw="src-cpay">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/staffing-and-salary-reports" target="_blank" rel="noopener">NH DOE administration salary reports</a></div>
+<div class="os-name" id="os-n-gfo"><i class="os-dot"></i>General Fund spending by type</div>
+<div class="os-chip-row" data-draw="chip-gfo"></div>
+<div data-draw="label-gfo">—</div>
+<div class="os-src" data-draw="src-gfo">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25" target="_blank" rel="noopener">NH DOE DOE-25 reports</a></div>
 </div>
-<div class="os-vis"><div class="os-chart" data-draw="chart-cpay">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>NH median</span></span><span class="ln">Superintendent, before benefits. Hover for the assistant superintendent and business administrator.</span></div></div>
-</section>
-<section class="os-row" data-k="pers" style="--rc:var(--os-c5)" aria-labelledby="os-n-pers">
-<div class="os-label">
-<div class="os-name" id="os-n-pers"><i class="os-dot"></i>Teacher, aide and other instructional pay</div>
-<div class="os-chip-row" data-draw="chip-pers"></div>
-<div data-draw="label-pers">—</div>
-<div class="os-src" data-draw="src-pers">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25" target="_blank" rel="noopener">NH DOE DOE-25 reports</a></div>
-</div>
-<div class="os-vis"><div class="os-chart" data-draw="chart-pers">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Teacher salaries</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Aide, paraprofessional and other instructional salaries</span></span><span class="ln">DOE-25 Salaries-Benefits sheet; FY2018 to FY2025.</span></div></div>
+<div class="os-vis"><div class="os-chart" data-draw="chart-gfo">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Salaries and benefits</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Everything else: purchased services, supplies, property, other</span></span><span class="ln">DOE-25, General Fund only; FY2018 to FY2025.</span></div></div>
 </section>
 <section class="os-row" data-k="ben" style="--rc:var(--os-c1)" aria-labelledby="os-n-ben">
 <div class="os-label">
@@ -403,7 +394,7 @@ font-size:var(--cds-font-size-body,15px); line-height:1.5;
 </div>
 <header class="os-head os-head2">
 <h2 class="os-h2">Students and results</h2>
-<p class="os-intro">How Oyster River students score on state reading and math tests, how much they grow from year to year, how high school test takers score on the SAT, how many students there are per teacher, and how Oyster River's spending and results rank among New Hampshire K-12 districts (53 or 54 a year). The comparison row uses the average of the state reading and math tests (share at levels 3 and 4).</p>
+<p class="os-intro">How Oyster River students score on state reading and math tests, how much they grow from year to year, how high school test takers score on the SAT, how many students there are per teacher, and how Oyster River's spending and results rank among all New Hampshire K-12 districts (53 or 54 a year) and compared with districts that have similar low-income shares.</p>
 </header>
 <div class="os-card">
 <section class="os-row" data-k="ela" style="--rc:var(--os-c4)" aria-labelledby="os-n-ela">
@@ -455,19 +446,27 @@ font-size:var(--cds-font-size-body,15px); line-height:1.5;
 </div>
 <div class="os-vis"><div class="os-chart" data-draw="chart-peer">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Reading and math proficiency</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Student growth</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>Cost per pupil</span></span></div></div>
 </section>
+<section class="os-row" data-k="peeradj" style="--rc:var(--os-c2)" aria-labelledby="os-n-peeradj">
+<div class="os-label">
+<div class="os-name" id="os-n-peeradj"><i class="os-dot sq"></i>Results compared with districts that have similar shares of low-income students</div>
+<div data-draw="label-peeradj">—</div>
+<div class="os-src" data-draw="src-peeradj">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/assessment-data" target="_blank" rel="noopener">NH DOE assessment data</a></div>
+</div>
+<div class="os-vis"><div class="os-chart" data-draw="chart-peeradj">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River, points above expected</span></span></div></div>
+</section>
 </div>
 <details class="os-more">
 <summary><span class="os-more-t">More detail: 64 more measures</span><span class="os-more-h">Click to open. More on where the money comes from, where it goes, and students and results, plus student counts and enrollment.</span></summary>
 <h3 class="os-subhead">More on where the money comes from</h3>
 <div class="os-card">
-<section class="os-row" data-k="share" style="--rc:var(--os-c5)" aria-labelledby="os-n-share">
+<section class="os-row" data-k="pay" style="--rc:var(--os-c5)" aria-labelledby="os-n-pay">
 <div class="os-label">
-<div class="os-name" id="os-n-share"><i class="os-dot sq"></i>Who pays: each town’s share of the school levy</div>
-<div class="os-chip-row" data-draw="chip-share"></div>
-<div data-draw="label-share">—</div>
-<div class="os-src" data-draw="src-share">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/financial-reports" target="_blank" rel="noopener">NH DOE valuations and tax rates</a></div>
+<div class="os-name" id="os-n-pay"><i class="os-dot"></i>Local property tax vs. state aid, per student</div>
+<div class="os-chip-row" data-draw="chip-pay"></div>
+<div data-draw="label-pay">—</div>
+<div class="os-src" data-draw="src-pay">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
 </div>
-<div class="os-vis"><div class="os-chart" data-draw="chart-share">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Durham</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Lee</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>Madbury</span></span><span class="ln">Share of the local school property tax.</span></div></div>
+<div class="os-vis"><div class="os-chart" data-draw="chart-pay">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Local property tax</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>State aid</span></span></div></div>
 </section>
 <section class="os-row" data-k="eff" style="--rc:var(--os-c5)" aria-labelledby="os-n-eff">
 <div class="os-label">
@@ -587,14 +586,23 @@ font-size:var(--cds-font-size-body,15px); line-height:1.5;
 </div>
 <h3 class="os-subhead">More on where the money goes</h3>
 <div class="os-card">
-<section class="os-row" data-k="gfo" style="--rc:var(--os-c4)" aria-labelledby="os-n-gfo">
+<section class="os-row" data-k="cpay" style="--rc:var(--os-c3)" aria-labelledby="os-n-cpay">
 <div class="os-label">
-<div class="os-name" id="os-n-gfo"><i class="os-dot"></i>General Fund spending by type</div>
-<div class="os-chip-row" data-draw="chip-gfo"></div>
-<div data-draw="label-gfo">—</div>
-<div class="os-src" data-draw="src-gfo">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25" target="_blank" rel="noopener">NH DOE DOE-25 reports</a></div>
+<div class="os-name" id="os-n-cpay"><i class="os-dot"></i>Superintendent and central-office pay vs. NH median</div>
+<div class="os-chip-row" data-draw="chip-cpay"></div>
+<div data-draw="label-cpay">—</div>
+<div class="os-src" data-draw="src-cpay">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/staffing-and-salary-reports" target="_blank" rel="noopener">NH DOE administration salary reports</a></div>
 </div>
-<div class="os-vis"><div class="os-chart" data-draw="chart-gfo">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Salaries and benefits</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Everything else: purchased services, supplies, property, other</span></span><span class="ln">DOE-25, General Fund only; FY2018 to FY2025.</span></div></div>
+<div class="os-vis"><div class="os-chart" data-draw="chart-cpay">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>NH median</span></span><span class="ln">Superintendent, before benefits. Hover for the assistant superintendent and business administrator.</span></div></div>
+</section>
+<section class="os-row" data-k="pers" style="--rc:var(--os-c5)" aria-labelledby="os-n-pers">
+<div class="os-label">
+<div class="os-name" id="os-n-pers"><i class="os-dot"></i>Teacher, aide and other instructional pay</div>
+<div class="os-chip-row" data-draw="chip-pers"></div>
+<div data-draw="label-pers">—</div>
+<div class="os-src" data-draw="src-pers">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25" target="_blank" rel="noopener">NH DOE DOE-25 reports</a></div>
+</div>
+<div class="os-vis"><div class="os-chart" data-draw="chart-pers">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Teacher salaries</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Aide, paraprofessional and other instructional salaries</span></span><span class="ln">DOE-25 Salaries-Benefits sheet; FY2018 to FY2025.</span></div></div>
 </section>
 <section class="os-row" data-k="fb" style="--rc:var(--os-c3)" aria-labelledby="os-n-fb">
 <div class="os-label">
@@ -936,14 +944,6 @@ font-size:var(--cds-font-size-body,15px); line-height:1.5;
 <div class="os-src" data-draw="src-cls">Data: <a href="https://www.orcsd.org/departments/business-office/annual-reports" target="_blank" rel="noopener">ORCSD annual reports</a> · <a href="https://my.doe.nh.gov/iPlatform" target="_blank" rel="noopener">NH DOE iPlatform</a></div>
 </div>
 <div class="os-vis"><div class="os-chart" data-draw="chart-cls">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>New Hampshire</span></span><span class="ln">Average of the four school and grade-band figures.</span></div></div>
-</section>
-<section class="os-row" data-k="peeradj" style="--rc:var(--os-c2)" aria-labelledby="os-n-peeradj">
-<div class="os-label">
-<div class="os-name" id="os-n-peeradj"><i class="os-dot sq"></i>Results compared with districts that have similar shares of low-income students</div>
-<div data-draw="label-peeradj">—</div>
-<div class="os-src" data-draw="src-peeradj">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/assessment-data" target="_blank" rel="noopener">NH DOE assessment data</a></div>
-</div>
-<div class="os-vis"><div class="os-chart" data-draw="chart-peeradj">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River, points above expected</span></span></div></div>
 </section>
 </div>
 <h3 class="os-subhead">Other detail: who our students are, and enrollment</h3>
@@ -1447,11 +1447,14 @@ return { lines: l, note: 'Budget ÷ enrollment. The NH DOE figure is actual spen
 ela: testRow({ sch: 'ela', field: 'ela', stateField: 'ela_state', deltaField: 'ela_delta_pts', noun: 'ELA', part: true, axis: true, domain: [45, 85], ticks: [50, 60, 70, 80], aria: 'Share of students proficient in English language arts, Oyster River and New Hampshire' }),
 cpp: {
 money: true,
-aria: 'Actual current expenditure per pupil by fiscal year',
+aria: 'Actual current expenditure per pupil, Oyster River and New Hampshire average, by fiscal year',
 domain: [15000, 26000],
 ticks: [15000, 20000, 25000],
 tickFmt: function (v) { return '$' + v.toLocaleString('en-US'); },
-series: [{ id: 'cpp', get: function (r) { return r.nhed_cpp; }, main: true }],
+series: [
+{ id: 'avg', get: function (r) { return r.cpp_state_avg; }, comp: true },
+{ id: 'cpp', get: function (r) { return r.nhed_cpp; }, main: true }
+],
 label: function (r) {
 if (r.nhed_cpp == null) return { big: '—', sub: 'Not yet filed with the NH DOE', delta: '', tag: 'Pending', prov: true, src: 'years', field: 'nhed_cpp' };
 return {
@@ -1472,11 +1475,14 @@ note: 'Source: DOE-25 District Profile and NH DOE cost per pupil files. Excludes
 }
 },
 instr: {
-aria: 'Share of operating spending going to instruction, by fiscal year',
+aria: 'Share of operating spending going to instruction, Oyster River and New Hampshire, by fiscal year',
 domain: [50, 70],
 ticks: [50, 55, 60, 65],
 tickFmt: function (v) { return v + '%'; },
-series: [{ id: 'instr', get: function (r) { return r.instr_share; }, main: true }],
+series: [
+{ id: 'nh', get: function (r) { return r.nh_instr_sh; }, comp: true },
+{ id: 'instr', get: function (r) { return r.instr_share; }, main: true }
+],
 label: function (r) {
 if (r.instr_share == null) return { big: '—', sub: 'Not yet filed with the NH DOE', delta: '', tag: 'Pending', prov: true, src: 'derived', field: 'instr_share' };
 return {
@@ -1531,6 +1537,7 @@ var L = [
 ['Tuition, food, other local', moneyM(r.rev_oth_local, 1) + ' · ' + r.other_share.toFixed(1) + '%']
 ];
 if (r.rev_tuit != null) L.push(['Of which: tuition received', moneyM(r.rev_tuit, 2)]);
+if (r.local_pps != null) L.push(['Per student: local tax · state aid', money(r.local_pps) + ' · ' + money(r.state_pps)]);
 L.push(r.nh_local_sh != null ? ['New Hampshire: local · state · federal', pct1(r.nh_local_sh) + ' · ' + pct1(r.nh_state_sh) + ' · ' + pct1(r.nh_fed_sh)] : ['New Hampshire', 'not yet published']);
 return {
 lines: L,
@@ -1654,9 +1661,11 @@ return { big: '$' + r.tax_dur.toFixed(2), sub: 'Local school tax rate per $1,000
 tip: function (r) {
 if (r.tax_dur == null) return { lines: [['Local school rate', 'not yet set']], note: 'Set by the Department of Revenue Administration in the fall.' };
 function ln(name, loc, tot, eqr) { return [name + (eqr != null ? ' (' + eqr.toFixed(1) + '% ratio)' : ''), loc == null ? 'not yet set' : '$' + loc.toFixed(2) + ' (total $' + tot.toFixed(2) + ')']; }
+var L = [ln('Durham', r.tax_dur, r.tt_dur, r.eqr_dur), ln('Lee', r.tax_lee, r.tt_lee, r.eqr_lee), ln('Madbury', r.tax_mad, r.tt_mad, r.eqr_mad)];
+if (r.eff_dur != null) L.push(['Equalized school rate (full value)', 'D $' + r.eff_dur.toFixed(2) + ' · L $' + r.eff_lee.toFixed(2) + ' · M $' + r.eff_mad.toFixed(2)]);
 return {
-lines: [ln('Durham', r.tax_dur, r.tt_dur, r.eqr_dur), ln('Lee', r.tax_lee, r.tt_lee, r.eqr_lee), ln('Madbury', r.tax_mad, r.tt_mad, r.eqr_mad)],
-note: 'Local education rate per $1,000 of assessed value, tax year ' + (parseInt(r.fy, 10)) + '. Rates move with each town’s revaluations as well as with spending; the assessment-to-market ratio in parentheses is from the NH Department of Revenue Administration equalization survey. Sources: NH DOE valuation and tax rate files (tax years 2017 to 2025), NH Department of Revenue Administration.'
+lines: L,
+note: 'Local education rate per $1,000 of assessed value, tax year ' + (parseInt(r.fy, 10)) + '. Assessed rates move with each town’s revaluations as well as with spending; the assessment-to-market ratio in parentheses and the equalized rate on full market value are from NH DOE and Department of Revenue Administration files.'
 };
 }
 };
@@ -2295,11 +2304,13 @@ series: [
 ],
 label: function (r) {
 if (r.debt_total == null) return nodata('Audit for this year not yet posted', 'debt_total', 'years', 'Pending');
-return { big: moneyM(r.debt_total, 1), sub: 'Bonds, net pension and retiree health liabilities at June 30', delta: 'Bonds and loans ' + moneyM(r.debt_bonds, 1), tag: 'Audited', prov: false, src: 'years', field: 'debt_total' };
+var ds = r.ds_tot != null ? ' · next year’s bond payment ' + moneyM(r.ds_tot, 2) : '';
+return { big: moneyM(r.debt_total, 1), sub: 'Bonds, net pension and retiree health liabilities at June 30', delta: 'Bonds and loans ' + moneyM(r.debt_bonds, 1) + ds, tag: 'Audited', prov: false, src: 'years', field: 'debt_total' };
 },
 tip: function (r) {
 if (r.debt_total == null) return { lines: [['Long-term obligations', 'not yet posted']], note: 'The audit for this year has not been posted. The district’s audits are on orcsd.org under Business Office.' };
 var L = [['Bonds and loans payable', money(r.debt_bonds)], ['Net pension liability', money(r.debt_pension)], ['Net retiree health (OPEB) liability', money(r.debt_opeb)], ['Total', money(r.debt_total)], ['Total net position', money(r.netpos)]];
+if (r.ds_tot != null) L.push(['Bond payment due next year', money(r.ds_tot) + (r.actual_recurring ? ' (' + (100 * r.ds_tot / r.actual_recurring).toFixed(1) + '% of spending)' : '')]);
 if (r.debt_int != null) L.push(['Interest expense for the year', money(r.debt_int)]);
 if (r.debt_comp != null) L.push(['Accrued leave (GASB 101; not in total)', money(r.debt_comp)]);
 if (r.netpos_open != null) L.push(['Opening net position (restated)', money(r.netpos_open)], ['Change in net position', money(r.netpos_chg)]);
@@ -2636,7 +2647,9 @@ return { big: moneyM(r.gfo_sb, 1), sub: 'Salaries and benefits, General Fund', d
 },
 tip: function (r) {
 if (r.gfo_tot == null) return { lines: [['General Fund', 'DOE-25 not yet filed']], note: 'The DOE-25 for this year has not been published.' };
-var L = [['Salaries', money(r.gfo_sal)], ['Employee benefits', money(r.gfo_ben)], ['Purchased services', money(r.gfo_pur)], ['Supplies', money(r.gfo_sup)], ['Property', money(r.gfo_prop)], ['Other', money(r.gfo_oth)], ['Total General Fund', money(r.gfo_tot)]];
+var L = [['Salaries', money(r.gfo_sal)], ['Employee benefits', money(r.gfo_ben)], ['Salaries + benefits (' + Math.round(r.gfo_sb / r.gfo_tot * 100) + '%)', money(r.gfo_sb)]];
+if (r.pers_t_sal != null) L.push(['Of which: teacher · aide/other instr. pay', moneyM(r.pers_t_sal, 1) + ' · ' + moneyM(r.pers_ao_sal, 1)]);
+L.push(['Purchased services', money(r.gfo_pur)], ['Supplies', money(r.gfo_sup)], ['Property', money(r.gfo_prop)], ['Other', money(r.gfo_oth)], ['Total General Fund', money(r.gfo_tot)]);
 return { lines: L, note: 'DOE-25, line “Total Expenditures General Fund”. Purchased services are accounts 300 to 500 (professional services, tuition, transportation, utilities, repairs, insurance). Food service and grant funds are not included, so the total is below the all-funds figure in the first row.' };
 }
 };
@@ -2750,25 +2763,30 @@ tickFmt: function (v) { return '$' + v.toLocaleString('en-US'); },
 series: [{ id: 'spec', get: function (r) { return r.spec_pps; }, main: true }],
 label: function (r) {
 if (r.spec_pps == null) return pend('spec_pps');
-return { big: money(r.spec_pps), sub: 'Special programs spending per student', delta: pct1(r.spec_share) + ' of operating spending' + (r.nh_spec_sh != null ? ' · NH ' + pct1(r.nh_spec_sh) : ''), tag: 'Actual', prov: false, src: 'derived', field: 'spec_pps' };
+return { big: money(r.spec_pps), sub: 'Classroom special programs (function 1200) per student', delta: pct1(r.spec_share) + ' of operating spending' + (r.nh_spec_sh != null ? ' · NH ' + pct1(r.nh_spec_sh) : ''), tag: 'Actual', prov: false, src: 'derived', field: 'spec_pps' };
 },
 tip: function (r) {
 if (r.spec_pps == null) return { lines: [['Special programs', 'not yet filed']], note: 'Appears after the district files its DOE-25.' };
-return { lines: [['Special programs spending', money(r.fn_spec)], ['Per October 1 student', money(r.spec_pps)], ['Share of operating spending', pct1(r.spec_share)], r.nh_spec_sh != null ? ['New Hampshire share (all districts)', pct1(r.nh_spec_sh)] : ['New Hampshire share', 'not yet published']], note: 'Function 1200 (special programs), which includes special education and gifted programs. ' + DOEN };
+return { lines: [['Special programs spending (function 1200)', money(r.fn_spec)], ['Per October 1 student', money(r.spec_pps)], ['Share of operating spending', pct1(r.spec_share)], r.nh_spec_sh != null ? ['New Hampshire share (all districts)', pct1(r.nh_spec_sh)] : ['New Hampshire share', 'not yet published']], note: 'DOE-25 function 1200 (classroom special programs), which can be compared directly with the NH statewide summary. The next row adds related therapies, out-of-district tuition, transportation and administration across all functions. ' + DOEN };
 }
 };
 ROWS.adm = {
-aria: 'Administration and business services as a share of operating spending, by fiscal year',
+aria: 'Administration and business services as a share of operating spending, Oyster River and New Hampshire, by fiscal year',
 domain: [10, 15], ticks: [11, 12, 13, 14], axis: false,
 tickFmt: function (v) { return v + '%'; },
-series: [{ id: 'adm', get: function (r) { return r.adm_share; }, main: true }],
+series: [
+{ id: 'nh', get: function (r) { return r.nh_adm_sh; }, comp: true },
+{ id: 'adm', get: function (r) { return r.adm_share; }, main: true }
+],
 label: function (r) {
 if (r.adm_share == null) return pend('adm_share');
 return { big: pct1(r.adm_share), sub: 'Administration and business ÷ operating spending', delta: moneyM(r.adm_amt, 1) + ' in total' + (r.nh_adm_sh != null ? ' · NH ' + pct1(r.nh_adm_sh) : ''), tag: 'Actual', prov: false, src: 'derived', field: 'adm_share' };
 },
 tip: function (r) {
 if (r.adm_share == null) return { lines: [['Administration', 'not yet filed']], note: 'Appears after the district files its DOE-25.' };
-return { lines: [['General administration and business (2300, 2800)', moneyM(r.fn_gab, 2)], ['School administration (2400)', moneyM(r.fn_sadm, 2)], ['Business services (2500)', moneyM(r.fn_bus, 2)], ['Total', moneyM(r.adm_amt, 2) + ' · ' + pct1(r.adm_share)], r.nh_adm_sh != null ? ['New Hampshire share (all districts)', pct1(r.nh_adm_sh)] : ['New Hampshire share', 'not yet published']], note: 'Share of total recurring expenditures. The New Hampshire figure is the DOE’s statewide summary of all districts, using the same three functions. Source: DOE-25 District Profile.' };
+var L = [['General administration and business (2300, 2800)', moneyM(r.fn_gab, 2)], ['School administration (2400)', moneyM(r.fn_sadm, 2)], ['Business services (2500)', moneyM(r.fn_bus, 2)], ['Total', moneyM(r.adm_amt, 2) + ' · ' + pct1(r.adm_share)], r.nh_adm_sh != null ? ['New Hampshire share (all districts)', pct1(r.nh_adm_sh)] : ['New Hampshire share', 'not yet published']];
+if (r.co_sup != null) L.push(['Superintendent salary (vs. NH median)', money(r.co_sup) + ' (' + money(r.co_sup_med) + ' median)']);
+return { lines: L, note: 'Share of total recurring expenditures. The New Hampshire figure is the DOE’s statewide summary of all districts, using the same three functions. Source: DOE-25 District Profile.' };
 }
 };
 ROWS.bldg = {

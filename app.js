@@ -343,11 +343,14 @@ dash.calc('headline', {
     ela: testRow({ sch: 'ela', field: 'ela', stateField: 'ela_state', deltaField: 'ela_delta_pts', noun: 'ELA', part: true, axis: true, domain: [45, 85], ticks: [50, 60, 70, 80], aria: 'Share of students proficient in English language arts, Oyster River and New Hampshire' }),
     cpp: {
       money: true,
-      aria: 'Actual current expenditure per pupil by fiscal year',
+      aria: 'Actual current expenditure per pupil, Oyster River and New Hampshire average, by fiscal year',
       domain: [15000, 26000],
       ticks: [15000, 20000, 25000],
       tickFmt: function (v) { return '$' + v.toLocaleString('en-US'); },
-      series: [{ id: 'cpp', get: function (r) { return r.nhed_cpp; }, main: true }],
+      series: [
+        { id: 'avg', get: function (r) { return r.cpp_state_avg; }, comp: true },
+        { id: 'cpp', get: function (r) { return r.nhed_cpp; }, main: true }
+      ],
       label: function (r) {
         if (r.nhed_cpp == null) return { big: '—', sub: 'Not yet filed with the NH DOE', delta: '', tag: 'Pending', prov: true, src: 'years', field: 'nhed_cpp' };
         return {
@@ -368,11 +371,14 @@ dash.calc('headline', {
       }
     },
     instr: {
-      aria: 'Share of operating spending going to instruction, by fiscal year',
+      aria: 'Share of operating spending going to instruction, Oyster River and New Hampshire, by fiscal year',
       domain: [50, 70],
       ticks: [50, 55, 60, 65],
       tickFmt: function (v) { return v + '%'; },
-      series: [{ id: 'instr', get: function (r) { return r.instr_share; }, main: true }],
+      series: [
+        { id: 'nh', get: function (r) { return r.nh_instr_sh; }, comp: true },
+        { id: 'instr', get: function (r) { return r.instr_share; }, main: true }
+      ],
       label: function (r) {
         if (r.instr_share == null) return { big: '—', sub: 'Not yet filed with the NH DOE', delta: '', tag: 'Pending', prov: true, src: 'derived', field: 'instr_share' };
         return {
@@ -427,6 +433,7 @@ dash.calc('headline', {
           ['Tuition, food, other local', moneyM(r.rev_oth_local, 1) + ' · ' + r.other_share.toFixed(1) + '%']
         ];
         if (r.rev_tuit != null) L.push(['Of which: tuition received', moneyM(r.rev_tuit, 2)]);
+        if (r.local_pps != null) L.push(['Per student: local tax · state aid', money(r.local_pps) + ' · ' + money(r.state_pps)]);
         L.push(r.nh_local_sh != null ? ['New Hampshire: local · state · federal', pct1(r.nh_local_sh) + ' · ' + pct1(r.nh_state_sh) + ' · ' + pct1(r.nh_fed_sh)] : ['New Hampshire', 'not yet published']);
         return {
           lines: L,
@@ -551,9 +558,11 @@ dash.calc('headline', {
     tip: function (r) {
       if (r.tax_dur == null) return { lines: [['Local school rate', 'not yet set']], note: 'Set by the Department of Revenue Administration in the fall.' };
       function ln(name, loc, tot, eqr) { return [name + (eqr != null ? ' (' + eqr.toFixed(1) + '% ratio)' : ''), loc == null ? 'not yet set' : '$' + loc.toFixed(2) + ' (total $' + tot.toFixed(2) + ')']; }
+      var L = [ln('Durham', r.tax_dur, r.tt_dur, r.eqr_dur), ln('Lee', r.tax_lee, r.tt_lee, r.eqr_lee), ln('Madbury', r.tax_mad, r.tt_mad, r.eqr_mad)];
+      if (r.eff_dur != null) L.push(['Equalized school rate (full value)', 'D $' + r.eff_dur.toFixed(2) + ' · L $' + r.eff_lee.toFixed(2) + ' · M $' + r.eff_mad.toFixed(2)]);
       return {
-        lines: [ln('Durham', r.tax_dur, r.tt_dur, r.eqr_dur), ln('Lee', r.tax_lee, r.tt_lee, r.eqr_lee), ln('Madbury', r.tax_mad, r.tt_mad, r.eqr_mad)],
-        note: 'Local education rate per $1,000 of assessed value, tax year ' + (parseInt(r.fy, 10)) + '. Rates move with each town’s revaluations as well as with spending; the assessment-to-market ratio in parentheses is from the NH Department of Revenue Administration equalization survey. Sources: NH DOE valuation and tax rate files (tax years 2017 to 2025), NH Department of Revenue Administration.'
+        lines: L,
+        note: 'Local education rate per $1,000 of assessed value, tax year ' + (parseInt(r.fy, 10)) + '. Assessed rates move with each town’s revaluations as well as with spending; the assessment-to-market ratio in parentheses and the equalized rate on full market value are from NH DOE and Department of Revenue Administration files.'
       };
     }
   };
@@ -1199,11 +1208,13 @@ dash.calc('headline', {
     ],
     label: function (r) {
       if (r.debt_total == null) return nodata('Audit for this year not yet posted', 'debt_total', 'years', 'Pending');
-      return { big: moneyM(r.debt_total, 1), sub: 'Bonds, net pension and retiree health liabilities at June 30', delta: 'Bonds and loans ' + moneyM(r.debt_bonds, 1), tag: 'Audited', prov: false, src: 'years', field: 'debt_total' };
+      var ds = r.ds_tot != null ? ' · next year’s bond payment ' + moneyM(r.ds_tot, 2) : '';
+      return { big: moneyM(r.debt_total, 1), sub: 'Bonds, net pension and retiree health liabilities at June 30', delta: 'Bonds and loans ' + moneyM(r.debt_bonds, 1) + ds, tag: 'Audited', prov: false, src: 'years', field: 'debt_total' };
     },
     tip: function (r) {
       if (r.debt_total == null) return { lines: [['Long-term obligations', 'not yet posted']], note: 'The audit for this year has not been posted. The district’s audits are on orcsd.org under Business Office.' };
       var L = [['Bonds and loans payable', money(r.debt_bonds)], ['Net pension liability', money(r.debt_pension)], ['Net retiree health (OPEB) liability', money(r.debt_opeb)], ['Total', money(r.debt_total)], ['Total net position', money(r.netpos)]];
+      if (r.ds_tot != null) L.push(['Bond payment due next year', money(r.ds_tot) + (r.actual_recurring ? ' (' + (100 * r.ds_tot / r.actual_recurring).toFixed(1) + '% of spending)' : '')]);
       if (r.debt_int != null) L.push(['Interest expense for the year', money(r.debt_int)]);
       if (r.debt_comp != null) L.push(['Accrued leave (GASB 101; not in total)', money(r.debt_comp)]);
       if (r.netpos_open != null) L.push(['Opening net position (restated)', money(r.netpos_open)], ['Change in net position', money(r.netpos_chg)]);
@@ -1540,7 +1551,9 @@ dash.calc('headline', {
     },
     tip: function (r) {
       if (r.gfo_tot == null) return { lines: [['General Fund', 'DOE-25 not yet filed']], note: 'The DOE-25 for this year has not been published.' };
-      var L = [['Salaries', money(r.gfo_sal)], ['Employee benefits', money(r.gfo_ben)], ['Purchased services', money(r.gfo_pur)], ['Supplies', money(r.gfo_sup)], ['Property', money(r.gfo_prop)], ['Other', money(r.gfo_oth)], ['Total General Fund', money(r.gfo_tot)]];
+      var L = [['Salaries', money(r.gfo_sal)], ['Employee benefits', money(r.gfo_ben)], ['Salaries + benefits (' + Math.round(r.gfo_sb / r.gfo_tot * 100) + '%)', money(r.gfo_sb)]];
+      if (r.pers_t_sal != null) L.push(['Of which: teacher · aide/other instr. pay', moneyM(r.pers_t_sal, 1) + ' · ' + moneyM(r.pers_ao_sal, 1)]);
+      L.push(['Purchased services', money(r.gfo_pur)], ['Supplies', money(r.gfo_sup)], ['Property', money(r.gfo_prop)], ['Other', money(r.gfo_oth)], ['Total General Fund', money(r.gfo_tot)]);
       return { lines: L, note: 'DOE-25, line “Total Expenditures General Fund”. Purchased services are accounts 300 to 500 (professional services, tuition, transportation, utilities, repairs, insurance). Food service and grant funds are not included, so the total is below the all-funds figure in the first row.' };
     }
   };
@@ -1655,25 +1668,30 @@ dash.calc('headline', {
     series: [{ id: 'spec', get: function (r) { return r.spec_pps; }, main: true }],
     label: function (r) {
       if (r.spec_pps == null) return pend('spec_pps');
-      return { big: money(r.spec_pps), sub: 'Special programs spending per student', delta: pct1(r.spec_share) + ' of operating spending' + (r.nh_spec_sh != null ? ' · NH ' + pct1(r.nh_spec_sh) : ''), tag: 'Actual', prov: false, src: 'derived', field: 'spec_pps' };
+      return { big: money(r.spec_pps), sub: 'Classroom special programs (function 1200) per student', delta: pct1(r.spec_share) + ' of operating spending' + (r.nh_spec_sh != null ? ' · NH ' + pct1(r.nh_spec_sh) : ''), tag: 'Actual', prov: false, src: 'derived', field: 'spec_pps' };
     },
     tip: function (r) {
       if (r.spec_pps == null) return { lines: [['Special programs', 'not yet filed']], note: 'Appears after the district files its DOE-25.' };
-      return { lines: [['Special programs spending', money(r.fn_spec)], ['Per October 1 student', money(r.spec_pps)], ['Share of operating spending', pct1(r.spec_share)], r.nh_spec_sh != null ? ['New Hampshire share (all districts)', pct1(r.nh_spec_sh)] : ['New Hampshire share', 'not yet published']], note: 'Function 1200 (special programs), which includes special education and gifted programs. ' + DOEN };
+      return { lines: [['Special programs spending (function 1200)', money(r.fn_spec)], ['Per October 1 student', money(r.spec_pps)], ['Share of operating spending', pct1(r.spec_share)], r.nh_spec_sh != null ? ['New Hampshire share (all districts)', pct1(r.nh_spec_sh)] : ['New Hampshire share', 'not yet published']], note: 'DOE-25 function 1200 (classroom special programs), which can be compared directly with the NH statewide summary. The next row adds related therapies, out-of-district tuition, transportation and administration across all functions. ' + DOEN };
     }
   };
   ROWS.adm = {
-    aria: 'Administration and business services as a share of operating spending, by fiscal year',
+    aria: 'Administration and business services as a share of operating spending, Oyster River and New Hampshire, by fiscal year',
     domain: [10, 15], ticks: [11, 12, 13, 14], axis: false,
     tickFmt: function (v) { return v + '%'; },
-    series: [{ id: 'adm', get: function (r) { return r.adm_share; }, main: true }],
+    series: [
+      { id: 'nh', get: function (r) { return r.nh_adm_sh; }, comp: true },
+      { id: 'adm', get: function (r) { return r.adm_share; }, main: true }
+    ],
     label: function (r) {
       if (r.adm_share == null) return pend('adm_share');
       return { big: pct1(r.adm_share), sub: 'Administration and business ÷ operating spending', delta: moneyM(r.adm_amt, 1) + ' in total' + (r.nh_adm_sh != null ? ' · NH ' + pct1(r.nh_adm_sh) : ''), tag: 'Actual', prov: false, src: 'derived', field: 'adm_share' };
     },
     tip: function (r) {
       if (r.adm_share == null) return { lines: [['Administration', 'not yet filed']], note: 'Appears after the district files its DOE-25.' };
-      return { lines: [['General administration and business (2300, 2800)', moneyM(r.fn_gab, 2)], ['School administration (2400)', moneyM(r.fn_sadm, 2)], ['Business services (2500)', moneyM(r.fn_bus, 2)], ['Total', moneyM(r.adm_amt, 2) + ' · ' + pct1(r.adm_share)], r.nh_adm_sh != null ? ['New Hampshire share (all districts)', pct1(r.nh_adm_sh)] : ['New Hampshire share', 'not yet published']], note: 'Share of total recurring expenditures. The New Hampshire figure is the DOE’s statewide summary of all districts, using the same three functions. Source: DOE-25 District Profile.' };
+      var L = [['General administration and business (2300, 2800)', moneyM(r.fn_gab, 2)], ['School administration (2400)', moneyM(r.fn_sadm, 2)], ['Business services (2500)', moneyM(r.fn_bus, 2)], ['Total', moneyM(r.adm_amt, 2) + ' · ' + pct1(r.adm_share)], r.nh_adm_sh != null ? ['New Hampshire share (all districts)', pct1(r.nh_adm_sh)] : ['New Hampshire share', 'not yet published']];
+      if (r.co_sup != null) L.push(['Superintendent salary (vs. NH median)', money(r.co_sup) + ' (' + money(r.co_sup_med) + ' median)']);
+      return { lines: L, note: 'Share of total recurring expenditures. The New Hampshire figure is the DOE’s statewide summary of all districts, using the same three functions. Source: DOE-25 District Profile.' };
     }
   };
   ROWS.bldg = {
