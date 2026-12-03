@@ -1758,11 +1758,18 @@ dash.calc('headline', {
     ],
     label: function (r) {
       if (r.cpp_state_avg == null) return pend('cpp_state_avg');
-      return { big: (r.cpp_vs_avg >= 0 ? '+' : '−') + Math.abs(r.cpp_vs_avg).toFixed(1) + '%', sub: 'Cost per pupil vs. the NH average', delta: 'Rank ' + r.cpp_rank + ' of ' + r.cpp_rank_n + ' K-12 districts (1 = highest)', tag: 'Actual', prov: false, src: 'years', field: 'cpp_state_avg' };
+      return {
+        big: money(r.nhed_cpp),
+        sub: 'Cost per pupil · NH average ' + money(r.cpp_state_avg) + ' (' + signPct(r.cpp_vs_avg) + ')',
+        delta: baseOr(r, deltaPct(r.cpp_delta_pct) + ' since ' + BASE) + ' · Rank ' + r.cpp_rank + ' of ' + r.cpp_rank_n + ' K-12 districts (1 = highest)',
+        tag: 'Actual', prov: false, src: 'years', field: 'nhed_cpp'
+      };
     },
     tip: function (r) {
       if (r.cpp_state_avg == null) return { lines: [['Cost per pupil comparison', 'not yet published']], note: 'Appears after the DOE publishes cost per pupil.' };
-      return { lines: [['Oyster River', money(r.nhed_cpp)], ['NH average', money(r.cpp_state_avg) + ' · ' + signPct(r.cpp_vs_avg)], ['Median K-12 district', money(r.cpp_k12_med) + ' · ' + signPct(r.cpp_vs_med)], ['Rank among K-12 districts', r.cpp_rank + ' of ' + r.cpp_rank_n]], note: 'Source: NH DOE Bureau of School Finance cost per pupil files. Median and rank are computed from the same file among districts that report elementary, middle and high school costs.' };
+      var L = [['Oyster River', money(r.nhed_cpp)], ['NH average', money(r.cpp_state_avg) + ' · ' + signPct(r.cpp_vs_avg)], ['Median K-12 district', money(r.cpp_k12_med) + ' · ' + signPct(r.cpp_vs_med)], ['Rank among K-12 districts', r.cpp_rank + ' of ' + r.cpp_rank_n]];
+      if (r.cpp_el != null) L.push(['Elementary · middle · high school', money(r.cpp_el) + ' · ' + money(r.cpp_ms) + ' · ' + money(r.cpp_hs)]);
+      return { lines: L, note: 'Source: NH DOE Bureau of School Finance cost per pupil files and DOE-25 District Profile. Median and rank are computed from the same file among districts that report elementary, middle and high school costs.' };
     }
   };
   ROWS.staff = {
@@ -2062,7 +2069,6 @@ dash.calc('headline', {
   ROWS.bldg.chg = { get: function (r) { return r.plant_pps; }, kind: 'pct', note: 'plant operations' };
   ROWS.pay.chg = { get: function (r) { return r.local_pps; }, kind: 'pct', note: 'local property tax' };
   ROWS.aid.chg = { get: function (r) { return r.adq_total; }, kind: 'pct', note: 'total state grant' };
-  ROWS.cmp.chg = { get: function (r) { return r.cpp_vs_avg; }, kind: 'pts', dec: true, note: 'gap vs. NH average' };
   ROWS.share.chg = { get: function (r) { return r.lsh_dur; }, kind: 'pts', note: 'Durham share' };
   ROWS.base.chg = { get: function (r) { return r.eq_pps; }, kind: 'pct', note: 'value per student' };
   ROWS.tstart.chg = { get: function (r) { return r.t_start; }, kind: 'pct', note: 'starting salary' };
@@ -2494,7 +2500,7 @@ dash.calc('headline', {
     var more = root.querySelector('details.os-more');
     if (more) {
       more.id = 'more-detail'; more.setAttribute('data-anchor', '1'); used['more-detail'] = 1;
-      toc.push(['more-detail', 'More detail (64 measures)']);
+      toc.push(['more-detail', 'More detail (70 measures)']);
       more.addEventListener('toggle', function () { if (more.open) { try { redrawAll(); } catch (e) {} } });
     }
     root.querySelectorAll('section.os-row[data-k]').forEach(function (r) {
