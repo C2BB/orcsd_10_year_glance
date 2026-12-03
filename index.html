@@ -179,7 +179,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
   <header class="os-head">
     <p class="os-eyebrow">Oyster River Cooperative School District · FY 2017-18 to FY 2026-27</p>
     <h1 class="os-title" id="os-title">Ten years at a glance</h1>
-    <p class="os-intro">Public numbers on the Oyster River Cooperative School District's budget, students and results over ten years. Every row shows how a figure has changed and links to its source. The sections follow where the money comes from, where it goes, and how students are doing. A “More detail” section at the bottom holds seventy more measures, one click to open.</p>
+    <p class="os-intro">Public numbers on the Oyster River Cooperative School District's budget, students and results over ten years. Every row shows how a figure has changed and links to its source. The sections follow where the money comes from, where it goes, and how students are doing. A “More detail” section at the bottom holds sixty-four more measures, one click to open.</p>
   </header>
 
   <section class="os-adjust" aria-labelledby="os-adj-h">
@@ -221,7 +221,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
 
   <header class="os-head os-head2">
     <h2 class="os-h2">Overview</h2>
-    <p class="os-intro">The totals over ten years: what the district spends, how many students it has, what each student costs compared with the rest of New Hampshire, and how voters have responded to the budget. The page opens on FY 2026-27 (the voted budget, provisional); pick a year in the bar to read its value in every row. FY18 means the 2017-18 school year (the year it ends in). Solid points are results; hollow, dotted points are budgets, provisional or approximate figures.</p>
+    <p class="os-intro">The totals over ten years: what the district spends, how many students it has, what each one costs, how much of the money is local property tax, and how voters have responded to the budget. The page opens on FY 2026-27 (the voted budget, provisional); pick a year in the bar to read its value in every row. FY18 means the 2017-18 school year (the year it ends in). Solid points are results; hollow, dotted points are budgets, provisional or approximate figures.</p>
   </header>
   <div class="os-card">
     <section class="os-row" data-k="spend" style="--rc:var(--os-c1)" aria-labelledby="os-n-spend">
@@ -241,14 +241,23 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
       </div>
       <div class="os-chart" data-draw="chart-students">—</div>
     </section>
-    <section class="os-row" data-k="cmp" style="--rc:var(--os-c2)" aria-labelledby="os-n-cmp">
+    <section class="os-row" data-k="cpp" style="--rc:var(--os-c1)" aria-labelledby="os-n-cpp">
       <div class="os-label">
-        <div class="os-name" id="os-n-cmp"><i class="os-dot"></i>Cost per pupil vs. NH average, and rank</div>
-        <div class="os-chip-row" data-draw="chip-cmp"></div>
-        <div data-draw="label-cmp">—</div>
-        <div class="os-src" data-draw="src-cmp">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/financial-reports" target="_blank" rel="noopener">NH DOE cost per pupil files</a></div>
+        <div class="os-name" id="os-n-cpp"><i class="os-dot"></i>Cost per pupil (NH DOE)</div>
+        <div class="os-chip-row" data-draw="chip-cpp"></div>
+        <div data-draw="label-cpp">—</div>
+        <div class="os-src" data-draw="src-cpp">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/financial-reports" target="_blank" rel="noopener">NH DOE cost per pupil files</a> · <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
       </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-cmp">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>NH average</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Median K-12 district</span></span></div></div>
+      <div class="os-chart" data-draw="chart-cpp">—</div>
+    </section>
+    <section class="os-row" data-k="local" style="--rc:var(--os-c2)" aria-labelledby="os-n-local">
+      <div class="os-label">
+        <div class="os-name" id="os-n-local"><i class="os-dot"></i>Local property tax share of revenue</div>
+        <div class="os-chip-row" data-draw="chip-local"></div>
+        <div data-draw="label-local">—</div>
+        <div class="os-src" data-draw="src-local">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-local">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Local property tax</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>State aid</span></span></div></div>
     </section>
     <section class="os-row" data-k="vote" style="--rc:var(--os-c3)" aria-labelledby="os-n-vote">
       <div class="os-label">
@@ -261,17 +270,17 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
   </div>
   <header class="os-head os-head2">
     <h2 class="os-h2">Where the money comes from</h2>
-    <p class="os-intro">How much of the school budget comes from local property taxes vs. state aid, how state adequacy aid is calculated, how Durham, Lee and Madbury divide the local school levy, and what the local school tax rate is in each town.</p>
+    <p class="os-intro">How much of the school budget comes from local property taxes vs. state aid per student, how state adequacy aid and building aid have changed, how many residents hold Education Freedom Accounts, and what the local school tax rate is in Durham, Lee and Madbury.</p>
   </header>
   <div class="os-card">
-    <section class="os-row" data-k="local" style="--rc:var(--os-c2)" aria-labelledby="os-n-local">
+    <section class="os-row" data-k="pay" style="--rc:var(--os-c5)" aria-labelledby="os-n-pay">
       <div class="os-label">
-        <div class="os-name" id="os-n-local"><i class="os-dot"></i>Local property tax share of revenue</div>
-        <div class="os-chip-row" data-draw="chip-local"></div>
-        <div data-draw="label-local">—</div>
-        <div class="os-src" data-draw="src-local">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
+        <div class="os-name" id="os-n-pay"><i class="os-dot"></i>Local property tax vs. state aid, per student</div>
+        <div class="os-chip-row" data-draw="chip-pay"></div>
+        <div data-draw="label-pay">—</div>
+        <div class="os-src" data-draw="src-pay">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
       </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-local">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Local property tax</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>State aid</span></span></div></div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-pay">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Local property tax</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>State aid</span></span></div></div>
     </section>
     <section class="os-row" data-k="aid" style="--rc:var(--os-c3)" aria-labelledby="os-n-aid">
       <div class="os-label">
@@ -282,14 +291,23 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
       </div>
       <div class="os-vis"><div class="os-chart" data-draw="chart-aid">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Total state grant</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>Formula cost of an adequate education</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>School property tax the towns keep (SWEPT)</span></span></div></div>
     </section>
-    <section class="os-row" data-k="share" style="--rc:var(--os-c5)" aria-labelledby="os-n-share">
+    <section class="os-row" data-k="bldaid" style="--rc:var(--os-c2)" aria-labelledby="os-n-bldaid">
       <div class="os-label">
-        <div class="os-name" id="os-n-share"><i class="os-dot sq"></i>Who pays: each town’s share of the school levy</div>
-        <div class="os-chip-row" data-draw="chip-share"></div>
-        <div data-draw="label-share">—</div>
-        <div class="os-src" data-draw="src-share">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/financial-reports" target="_blank" rel="noopener">NH DOE valuations and tax rates</a></div>
+        <div class="os-name" id="os-n-bldaid"><i class="os-dot"></i>State building aid for school bonds</div>
+        <div class="os-chip-row" data-draw="chip-bldaid"></div>
+        <div data-draw="label-bldaid">—</div>
+        <div class="os-src" data-draw="src-bldaid">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/other-state-aid-programs" target="_blank" rel="noopener">NH DOE other state aid programs</a></div>
       </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-share">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Durham</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Lee</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>Madbury</span></span><span class="ln">Share of the local school property tax.</span></div></div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-bldaid">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Building aid</span></span><span class="ln">Paid toward school construction bonds.</span></div></div>
+    </section>
+    <section class="os-row" data-k="efa" style="--rc:var(--os-c5)" aria-labelledby="os-n-efa">
+      <div class="os-label">
+        <div class="os-name" id="os-n-efa"><i class="os-dot"></i>Education Freedom Account students</div>
+        <div class="os-chip-row" data-draw="chip-efa"></div>
+        <div data-draw="label-efa">—</div>
+        <div class="os-src" data-draw="src-efa">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/other-state-aid-programs" target="_blank" rel="noopener">NH DOE by-municipality reports</a></div>
+      </div>
+      <div class="os-chart" data-draw="chart-efa">—</div>
     </section>
     <section class="os-row" data-k="rate" style="--rc:var(--os-c5)" aria-labelledby="os-n-rate">
       <div class="os-label">
@@ -303,18 +321,9 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
   </div>
   <header class="os-head os-head2">
     <h2 class="os-h2">Where the money goes</h2>
-    <p class="os-intro">What the money is spent on: salaries and benefits vs. everything else, classroom instruction, special education and what offsets it, administration, average teacher pay, and long-term debt and pension obligations.</p>
+    <p class="os-intro">What the money is spent on: classroom instruction, special education and what offsets it, administration and central-office pay, instructional salaries and employee benefits, and long-term debt and pension obligations.</p>
   </header>
   <div class="os-card">
-    <section class="os-row" data-k="gfo" style="--rc:var(--os-c4)" aria-labelledby="os-n-gfo">
-      <div class="os-label">
-        <div class="os-name" id="os-n-gfo"><i class="os-dot"></i>General Fund spending by type</div>
-        <div class="os-chip-row" data-draw="chip-gfo"></div>
-        <div data-draw="label-gfo">—</div>
-        <div class="os-src" data-draw="src-gfo">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25" target="_blank" rel="noopener">NH DOE DOE-25 reports</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-gfo">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Salaries and benefits</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Everything else: purchased services, supplies, property, other</span></span><span class="ln">DOE-25, General Fund only; FY2018 to FY2025.</span></div></div>
-    </section>
     <section class="os-row" data-k="instr" style="--rc:var(--os-c3)" aria-labelledby="os-n-instr">
       <div class="os-label">
         <div class="os-name" id="os-n-instr"><i class="os-dot"></i>Share of spending on instruction</div>
@@ -323,6 +332,16 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
         <div class="os-src" data-draw="src-instr">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
       </div>
       <div class="os-chart" data-draw="chart-instr">—</div>
+    </section>
+    <section class="os-row" data-k="spec" style="--rc:var(--os-c3)" aria-labelledby="os-n-spec">
+      <div class="os-label">
+        <div class="os-name" id="os-n-spec"><i class="os-dot"></i>Special programs spending per student</div>
+        <div class="os-chip-row" data-draw="chip-spec"></div>
+        <div data-draw="label-spec">—</div>
+
+        <div class="os-src" data-draw="src-spec">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
+      </div>
+      <div class="os-chart" data-draw="chart-spec">—</div>
     </section>
     <section class="os-row" data-k="rsa" style="--rc:var(--os-c3)" aria-labelledby="os-n-rsa">
       <div class="os-label">
@@ -342,6 +361,33 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
         <div class="os-src" data-draw="src-adm">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
       </div>
       <div class="os-chart" data-draw="chart-adm">—</div>
+    </section>
+    <section class="os-row" data-k="cpay" style="--rc:var(--os-c3)" aria-labelledby="os-n-cpay">
+      <div class="os-label">
+        <div class="os-name" id="os-n-cpay"><i class="os-dot"></i>Superintendent and central-office pay vs. NH median</div>
+        <div class="os-chip-row" data-draw="chip-cpay"></div>
+        <div data-draw="label-cpay">—</div>
+        <div class="os-src" data-draw="src-cpay">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/staffing-and-salary-reports" target="_blank" rel="noopener">NH DOE administration salary reports</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-cpay">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>NH median</span></span><span class="ln">Superintendent, before benefits. Hover for the assistant superintendent and business administrator.</span></div></div>
+    </section>
+    <section class="os-row" data-k="pers" style="--rc:var(--os-c5)" aria-labelledby="os-n-pers">
+      <div class="os-label">
+        <div class="os-name" id="os-n-pers"><i class="os-dot"></i>Teacher, aide and other instructional pay</div>
+        <div class="os-chip-row" data-draw="chip-pers"></div>
+        <div data-draw="label-pers">—</div>
+        <div class="os-src" data-draw="src-pers">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25" target="_blank" rel="noopener">NH DOE DOE-25 reports</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-pers">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Teacher salaries</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Aide, paraprofessional and other instructional salaries</span></span><span class="ln">DOE-25 Salaries-Benefits sheet; FY2018 to FY2025.</span></div></div>
+    </section>
+    <section class="os-row" data-k="ben" style="--rc:var(--os-c1)" aria-labelledby="os-n-ben">
+      <div class="os-label">
+        <div class="os-name" id="os-n-ben"><i class="os-dot"></i>Benefits as a share of instruction salaries</div>
+        <div class="os-chip-row" data-draw="chip-ben"></div>
+        <div data-draw="label-ben">—</div>
+        <div class="os-src" data-draw="src-ben">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
+      </div>
+      <div class="os-chart" data-draw="chart-ben">—</div>
     </section>
     <section class="os-row" data-k="tavg" style="--rc:var(--os-c3)" aria-labelledby="os-n-tavg">
       <div class="os-label">
@@ -364,7 +410,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
   </div>
   <header class="os-head os-head2">
     <h2 class="os-h2">Students and results</h2>
-    <p class="os-intro">How Oyster River students score on state reading and math tests, how much they grow from year to year, how high school test takers score on the SAT, and how Oyster River's spending and results rank among New Hampshire K-12 districts (53 or 54 a year). The comparison row uses the average of the state reading and math tests (share at levels 3 and 4).</p>
+    <p class="os-intro">How Oyster River students score on state reading and math tests, how much they grow from year to year, how high school test takers score on the SAT, how many students there are per teacher, and how Oyster River's spending and results rank among New Hampshire K-12 districts (53 or 54 a year). The comparison row uses the average of the state reading and math tests (share at levels 3 and 4).</p>
   </header>
   <div class="os-card">
     <section class="os-row" data-k="ela" style="--rc:var(--os-c4)" aria-labelledby="os-n-ela">
@@ -399,6 +445,14 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
       </div>
       <div class="os-vis"><div class="os-chart" data-draw="chart-sat">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River High School</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>New Hampshire</span></span><span class="ln">Reading and writing plus math, 400 to 1600.</span></div></div>
     </section>
+    <section class="os-row" data-k="ratio" style="--rc:var(--os-c4)" aria-labelledby="os-n-ratio">
+      <div class="os-label">
+        <div class="os-name" id="os-n-ratio"><i class="os-dot sq"></i>Students per teacher vs. NH total</div>
+        <div data-draw="label-ratio">—</div>
+        <div class="os-src" data-draw="src-ratio">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/data-reports/district-staffing-reports" target="_blank" rel="noopener">NH DOE staffing reports</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-ratio">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>NH total</span></span><span class="ln">As the DOE counts them. Posted as files only through 2021-22.</span></div></div>
+    </section>
     <section class="os-row" data-k="peer" style="--rc:var(--os-c1)" aria-labelledby="os-n-peer">
       <div class="os-label">
         <div class="os-name" id="os-n-peer"><i class="os-dot"></i>Spending and results, ranked among NH K-12 districts</div>
@@ -410,26 +464,17 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
     </section>
   </div>
   <details class="os-more">
-    <summary><span class="os-more-t">More detail: 70 more measures</span><span class="os-more-h">Click to open. More on where the money comes from, where it goes, and students and results, plus student counts and enrollment.</span></summary>
+    <summary><span class="os-more-t">More detail: 64 more measures</span><span class="os-more-h">Click to open. More on where the money comes from, where it goes, and students and results, plus student counts and enrollment.</span></summary>
     <h3 class="os-subhead">More on where the money comes from</h3>
   <div class="os-card">
-    <section class="os-row" data-k="pay" style="--rc:var(--os-c5)" aria-labelledby="os-n-pay">
+    <section class="os-row" data-k="share" style="--rc:var(--os-c5)" aria-labelledby="os-n-share">
       <div class="os-label">
-        <div class="os-name" id="os-n-pay"><i class="os-dot"></i>Local property tax vs. state aid, per student</div>
-        <div class="os-chip-row" data-draw="chip-pay"></div>
-        <div data-draw="label-pay">—</div>
-        <div class="os-src" data-draw="src-pay">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
+        <div class="os-name" id="os-n-share"><i class="os-dot sq"></i>Who pays: each town’s share of the school levy</div>
+        <div class="os-chip-row" data-draw="chip-share"></div>
+        <div data-draw="label-share">—</div>
+        <div class="os-src" data-draw="src-share">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/financial-reports" target="_blank" rel="noopener">NH DOE valuations and tax rates</a></div>
       </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-pay">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Local property tax</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>State aid</span></span></div></div>
-    </section>
-    <section class="os-row" data-k="fed" style="--rc:var(--os-c3)" aria-labelledby="os-n-fed">
-      <div class="os-label">
-        <div class="os-name" id="os-n-fed"><i class="os-dot"></i>Federal aid received</div>
-        <div class="os-chip-row" data-draw="chip-fed"></div>
-        <div data-draw="label-fed">—</div>
-        <div class="os-src" data-draw="src-fed">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
-      </div>
-      <div class="os-chart" data-draw="chart-fed">—</div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-share">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Durham</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Lee</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>Madbury</span></span><span class="ln">Share of the local school property tax.</span></div></div>
     </section>
     <section class="os-row" data-k="eff" style="--rc:var(--os-c5)" aria-labelledby="os-n-eff">
       <div class="os-label">
@@ -467,14 +512,14 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
       </div>
       <div class="os-vis"><div class="os-chart" data-draw="chart-spedaid">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Aid owed to the district</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>District cost of eligible students</span></span><span class="ln">Aid is based on the prior school year.</span></div></div>
     </section>
-    <section class="os-row" data-k="bldaid" style="--rc:var(--os-c2)" aria-labelledby="os-n-bldaid">
+    <section class="os-row" data-k="fed" style="--rc:var(--os-c3)" aria-labelledby="os-n-fed">
       <div class="os-label">
-        <div class="os-name" id="os-n-bldaid"><i class="os-dot"></i>State building aid for school bonds</div>
-        <div class="os-chip-row" data-draw="chip-bldaid"></div>
-        <div data-draw="label-bldaid">—</div>
-        <div class="os-src" data-draw="src-bldaid">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/other-state-aid-programs" target="_blank" rel="noopener">NH DOE other state aid programs</a></div>
+        <div class="os-name" id="os-n-fed"><i class="os-dot"></i>Federal aid received</div>
+        <div class="os-chip-row" data-draw="chip-fed"></div>
+        <div data-draw="label-fed">—</div>
+        <div class="os-src" data-draw="src-fed">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
       </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-bldaid">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Building aid</span></span><span class="ln">Paid toward school construction bonds.</span></div></div>
+      <div class="os-chart" data-draw="chart-fed">—</div>
     </section>
     <section class="os-row" data-k="fedprog" style="--rc:var(--os-c2)" aria-labelledby="os-n-fedprog">
       <div class="os-label">
@@ -549,87 +594,14 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
   </div>
     <h3 class="os-subhead">More on where the money goes</h3>
   <div class="os-card">
-    <section class="os-row" data-k="cpp" style="--rc:var(--os-c1)" aria-labelledby="os-n-cpp">
+    <section class="os-row" data-k="gfo" style="--rc:var(--os-c4)" aria-labelledby="os-n-gfo">
       <div class="os-label">
-        <div class="os-name" id="os-n-cpp"><i class="os-dot"></i>Cost per pupil (NH DOE)</div>
-        <div class="os-chip-row" data-draw="chip-cpp"></div>
-        <div data-draw="label-cpp">—</div>
-        <div class="os-src" data-draw="src-cpp">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/financial-reports" target="_blank" rel="noopener">NH DOE cost per pupil files</a> · <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
+        <div class="os-name" id="os-n-gfo"><i class="os-dot"></i>General Fund spending by type</div>
+        <div class="os-chip-row" data-draw="chip-gfo"></div>
+        <div data-draw="label-gfo">—</div>
+        <div class="os-src" data-draw="src-gfo">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25" target="_blank" rel="noopener">NH DOE DOE-25 reports</a></div>
       </div>
-      <div class="os-chart" data-draw="chart-cpp">—</div>
-    </section>
-    <section class="os-row" data-k="lvl" style="--rc:var(--os-c1)" aria-labelledby="os-n-lvl">
-      <div class="os-label">
-        <div class="os-name" id="os-n-lvl"><i class="os-dot sq"></i>Cost per pupil by school level</div>
-        <div class="os-chip-row" data-draw="chip-lvl"></div>
-        <div data-draw="label-lvl">—</div>
-        <div class="os-src" data-draw="src-lvl">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/financial-reports" target="_blank" rel="noopener">NH DOE cost per pupil files</a> · <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-lvl">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Elementary</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Middle</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>High school</span></span></div></div>
-    </section>
-    <section class="os-row" data-k="spec" style="--rc:var(--os-c3)" aria-labelledby="os-n-spec">
-      <div class="os-label">
-        <div class="os-name" id="os-n-spec"><i class="os-dot"></i>Special programs spending per student</div>
-        <div class="os-chip-row" data-draw="chip-spec"></div>
-        <div data-draw="label-spec">—</div>
-
-        <div class="os-src" data-draw="src-spec">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
-      </div>
-      <div class="os-chart" data-draw="chart-spec">—</div>
-    </section>
-    <section class="os-row" data-k="cpay" style="--rc:var(--os-c3)" aria-labelledby="os-n-cpay">
-      <div class="os-label">
-        <div class="os-name" id="os-n-cpay"><i class="os-dot"></i>Superintendent and central-office pay vs. NH median</div>
-        <div class="os-chip-row" data-draw="chip-cpay"></div>
-        <div data-draw="label-cpay">—</div>
-        <div class="os-src" data-draw="src-cpay">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/staffing-and-salary-reports" target="_blank" rel="noopener">NH DOE administration salary reports</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-cpay">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>NH median</span></span><span class="ln">Superintendent, before benefits. Hover for the assistant superintendent and business administrator.</span></div></div>
-    </section>
-    <section class="os-row" data-k="pers" style="--rc:var(--os-c5)" aria-labelledby="os-n-pers">
-      <div class="os-label">
-        <div class="os-name" id="os-n-pers"><i class="os-dot"></i>Teacher, aide and other instructional pay</div>
-        <div class="os-chip-row" data-draw="chip-pers"></div>
-        <div data-draw="label-pers">—</div>
-        <div class="os-src" data-draw="src-pers">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25" target="_blank" rel="noopener">NH DOE DOE-25 reports</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-pers">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Teacher salaries</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Aide, paraprofessional and other instructional salaries</span></span><span class="ln">DOE-25 Salaries-Benefits sheet; FY2018 to FY2025.</span></div></div>
-    </section>
-    <section class="os-row" data-k="ben" style="--rc:var(--os-c1)" aria-labelledby="os-n-ben">
-      <div class="os-label">
-        <div class="os-name" id="os-n-ben"><i class="os-dot"></i>Benefits as a share of instruction salaries</div>
-        <div class="os-chip-row" data-draw="chip-ben"></div>
-        <div data-draw="label-ben">—</div>
-        <div class="os-src" data-draw="src-ben">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
-      </div>
-      <div class="os-chart" data-draw="chart-ben">—</div>
-    </section>
-    <section class="os-row" data-k="staff" style="--rc:var(--os-c1)" aria-labelledby="os-n-staff">
-      <div class="os-label">
-        <div class="os-name" id="os-n-staff"><i class="os-dot sq"></i>Instruction salaries and benefits</div>
-        <div class="os-chip-row" data-draw="chip-staff"></div>
-        <div data-draw="label-staff">—</div>
-        <div class="os-src" data-draw="src-staff">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-staff">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Salaries</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Benefits</span></span></div></div>
-    </section>
-    <section class="os-row" data-k="tstart" style="--rc:var(--os-c3)" aria-labelledby="os-n-tstart">
-      <div class="os-label">
-        <div class="os-name" id="os-n-tstart"><i class="os-dot"></i>Teacher starting salary vs. NH average</div>
-        <div class="os-chip-row" data-draw="chip-tstart"></div>
-        <div data-draw="label-tstart">—</div>
-        <div class="os-src" data-draw="src-tstart">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/staffing-and-salary-reports" target="_blank" rel="noopener">NH DOE teacher salary reports</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-tstart">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>NH average</span></span><span class="ln">Bachelor’s degree, no experience.</span></div></div>
-    </section>
-    <section class="os-row" data-k="tmax" style="--rc:var(--os-c3)" aria-labelledby="os-n-tmax">
-      <div class="os-label">
-        <div class="os-name" id="os-n-tmax"><i class="os-dot"></i>Top of the master’s degree salary scale vs. NH average</div>
-        <div class="os-chip-row" data-draw="chip-tmax"></div>
-        <div data-draw="label-tmax">—</div>
-        <div class="os-src" data-draw="src-tmax">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/staffing-and-salary-reports" target="_blank" rel="noopener">NH DOE teacher salary schedules</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-tmax">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>NH average</span></span><span class="ln">Top step, before benefits. 2022-23 file not on the DOE site.</span></div></div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-gfo">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Salaries and benefits</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Everything else: purchased services, supplies, property, other</span></span><span class="ln">DOE-25, General Fund only; FY2018 to FY2025.</span></div></div>
     </section>
     <section class="os-row" data-k="fb" style="--rc:var(--os-c3)" aria-labelledby="os-n-fb">
       <div class="os-label">
@@ -639,51 +611,6 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
         <div class="os-src" data-draw="src-fb">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">NH DOE DOE-25 reports</a></div>
       </div>
       <div class="os-vis"><div class="os-chart" data-draw="chart-fb">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>General Fund balance</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Trust funds (capital reserves)</span></span><span class="ln">DOE-25 balance sheet, June 30 of each fiscal year. The audit folds the trust funds into the General Fund.</span></div></div>
-    </section>
-    <section class="os-row" data-k="fres" style="--rc:var(--os-c1)" aria-labelledby="os-n-fres">
-      <div class="os-label">
-        <div class="os-name" id="os-n-fres"><i class="os-dot"></i>Did each fund finish the year ahead or behind?</div>
-        <div class="os-chip-row" data-draw="chip-fres"></div>
-        <div data-draw="label-fres">—</div>
-        <div class="os-src" data-draw="src-fres">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25" target="_blank" rel="noopener">NH DOE DOE-25 reports</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-fres">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>General Fund: revenue less expenditures</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Food Service Fund: revenue less expenditures</span></span><span class="ln">DOE-25 change in fund equity; FY2018 to FY2025. Hover for the Special Revenue (grant) fund and year-end balances.</span></div></div>
-    </section>
-    <section class="os-row" data-k="bvx" style="--rc:var(--os-c2)" aria-labelledby="os-n-bvx">
-      <div class="os-label">
-        <div class="os-name" id="os-n-bvx"><i class="os-dot"></i>General Fund budget not spent</div>
-        <div class="os-chip-row" data-draw="chip-bvx"></div>
-        <div data-draw="label-bvx">—</div>
-        <div class="os-src" data-draw="src-bvx">Data: <a href="https://www.orcsd.org/departments/business-office/audit-reports" target="_blank" rel="noopener">ORCSD audit reports</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-bvx">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Approved minus spent</span></span><span class="ln">Approved budget minus actual spending, General Fund; spending is printed two years after the budget year.</span></div></div>
-    </section>
-    <section class="os-row" data-k="dflt" style="--rc:var(--os-c1)" aria-labelledby="os-n-dflt">
-      <div class="os-label">
-        <div class="os-name" id="os-n-dflt"><i class="os-dot"></i>Operating budget versus the default budget</div>
-        <div class="os-chip-row" data-draw="chip-dflt"></div>
-        <div data-draw="label-dflt">—</div>
-        <div class="os-src" data-draw="src-dflt">Data: <a href="https://www.orcsd.org/departments/business-office/audit-reports" target="_blank" rel="noopener">ORCSD audit reports</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-dflt">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Proposed minus default</span></span><span class="ln">Total operating budget (all funds) minus the default budget printed on the warrant.</span></div></div>
-    </section>
-    <section class="os-row" data-k="budget" style="--rc:var(--os-c3)" aria-labelledby="os-n-budget">
-      <div class="os-label">
-        <div class="os-name" id="os-n-budget"><i class="os-dot"></i>Adopted budget per student</div>
-        <div class="os-chip-row" data-draw="chip-budget"></div>
-        <div data-draw="label-budget">—</div>
-        <div class="os-src" data-draw="src-budget">Data: <a href="https://www.orcsd.org/departments/business-office/budget-faq" target="_blank" rel="noopener">ORCSD budget pages</a> · <a href="https://www.orcsd.org/news/1823327/march-10-2026-official-voting-results" target="_blank" rel="noopener">ORCSD voting results</a></div>
-      </div>
-      <div class="os-chart" data-draw="chart-budget">—</div>
-    </section>
-    <section class="os-row" data-k="sps" style="--rc:var(--os-c2)" aria-labelledby="os-n-sps">
-      <div class="os-label">
-        <div class="os-name" id="os-n-sps"><i class="os-dot"></i>Spending by school</div>
-        <div class="os-chip-row" data-draw="chip-sps"></div>
-        <div data-draw="label-sps">—</div>
-        <div class="os-src" data-draw="src-sps">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25" target="_blank" rel="noopener">NH DOE DOE-25 reports</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-sps">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>All five school lines together</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>High school</span></span><span class="ln">DOE-25 School Level Expenditures; FY2019 to FY2025. Hover for each school and cost per pupil.</span></div></div>
     </section>
     <section class="os-row" data-k="dsvc" style="--rc:var(--os-c2)" aria-labelledby="os-n-dsvc">
       <div class="os-label">
@@ -712,6 +639,51 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
       </div>
       <div class="os-vis"><div class="os-chart" data-draw="chart-nhrs">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Net pension liability</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Retiree health (medical subsidy) liability</span></span><span class="ln">From the NH Retirement System’s own schedules for “Oyster River Coop SD”, measured at June 30 and shown in the fiscal year whose audit reports it (one year later). Hover for the share of the state pool, deferred amounts, expense and contributions.</span></div></div>
     </section>
+    <section class="os-row" data-k="bvx" style="--rc:var(--os-c2)" aria-labelledby="os-n-bvx">
+      <div class="os-label">
+        <div class="os-name" id="os-n-bvx"><i class="os-dot"></i>General Fund budget not spent</div>
+        <div class="os-chip-row" data-draw="chip-bvx"></div>
+        <div data-draw="label-bvx">—</div>
+        <div class="os-src" data-draw="src-bvx">Data: <a href="https://www.orcsd.org/departments/business-office/audit-reports" target="_blank" rel="noopener">ORCSD audit reports</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-bvx">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Approved minus spent</span></span><span class="ln">Approved budget minus actual spending, General Fund; spending is printed two years after the budget year.</span></div></div>
+    </section>
+    <section class="os-row" data-k="dflt" style="--rc:var(--os-c1)" aria-labelledby="os-n-dflt">
+      <div class="os-label">
+        <div class="os-name" id="os-n-dflt"><i class="os-dot"></i>Operating budget versus the default budget</div>
+        <div class="os-chip-row" data-draw="chip-dflt"></div>
+        <div data-draw="label-dflt">—</div>
+        <div class="os-src" data-draw="src-dflt">Data: <a href="https://www.orcsd.org/departments/business-office/audit-reports" target="_blank" rel="noopener">ORCSD audit reports</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-dflt">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Proposed minus default</span></span><span class="ln">Total operating budget (all funds) minus the default budget printed on the warrant.</span></div></div>
+    </section>
+    <section class="os-row" data-k="lvl" style="--rc:var(--os-c1)" aria-labelledby="os-n-lvl">
+      <div class="os-label">
+        <div class="os-name" id="os-n-lvl"><i class="os-dot sq"></i>Cost per pupil by school level</div>
+        <div class="os-chip-row" data-draw="chip-lvl"></div>
+        <div data-draw="label-lvl">—</div>
+        <div class="os-src" data-draw="src-lvl">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/financial-reports" target="_blank" rel="noopener">NH DOE cost per pupil files</a> · <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-lvl">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Elementary</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Middle</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>High school</span></span></div></div>
+    </section>
+    <section class="os-row" data-k="fres" style="--rc:var(--os-c1)" aria-labelledby="os-n-fres">
+      <div class="os-label">
+        <div class="os-name" id="os-n-fres"><i class="os-dot"></i>Did each fund finish the year ahead or behind?</div>
+        <div class="os-chip-row" data-draw="chip-fres"></div>
+        <div data-draw="label-fres">—</div>
+        <div class="os-src" data-draw="src-fres">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25" target="_blank" rel="noopener">NH DOE DOE-25 reports</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-fres">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>General Fund: revenue less expenditures</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Food Service Fund: revenue less expenditures</span></span><span class="ln">DOE-25 change in fund equity; FY2018 to FY2025. Hover for the Special Revenue (grant) fund and year-end balances.</span></div></div>
+    </section>
+    <section class="os-row" data-k="food" style="--rc:var(--os-c3)" aria-labelledby="os-n-food">
+      <div class="os-label">
+        <div class="os-name" id="os-n-food"><i class="os-dot sq"></i>School meals: sales, federal reimbursement and spending</div>
+        <div class="os-chip-row" data-draw="chip-food"></div>
+        <div data-draw="label-food">—</div>
+        <div class="os-src" data-draw="src-food">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-food">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Meal sales</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Federal reimbursement</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>Program spending</span></span></div></div>
+    </section>
     <section class="os-row" data-k="bldg" style="--rc:var(--os-c4)" aria-labelledby="os-n-bldg">
       <div class="os-label">
         <div class="os-name" id="os-n-bldg"><i class="os-dot sq"></i>Buildings, buses and bond interest per student</div>
@@ -739,14 +711,32 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
       </div>
       <div class="os-vis"><div class="os-chart" data-draw="chart-trans">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>All transportation</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Special education transportation</span></span></div></div>
     </section>
-    <section class="os-row" data-k="food" style="--rc:var(--os-c3)" aria-labelledby="os-n-food">
+    <section class="os-row" data-k="staff" style="--rc:var(--os-c1)" aria-labelledby="os-n-staff">
       <div class="os-label">
-        <div class="os-name" id="os-n-food"><i class="os-dot sq"></i>School meals: sales, federal reimbursement and spending</div>
-        <div class="os-chip-row" data-draw="chip-food"></div>
-        <div data-draw="label-food">—</div>
-        <div class="os-src" data-draw="src-food">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports</a></div>
+        <div class="os-name" id="os-n-staff"><i class="os-dot sq"></i>Instruction salaries and benefits</div>
+        <div class="os-chip-row" data-draw="chip-staff"></div>
+        <div data-draw="label-staff">—</div>
+        <div class="os-src" data-draw="src-staff">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
       </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-food">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Meal sales</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Federal reimbursement</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>Program spending</span></span></div></div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-staff">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Salaries</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Benefits</span></span></div></div>
+    </section>
+    <section class="os-row" data-k="tstart" style="--rc:var(--os-c3)" aria-labelledby="os-n-tstart">
+      <div class="os-label">
+        <div class="os-name" id="os-n-tstart"><i class="os-dot"></i>Teacher starting salary vs. NH average</div>
+        <div class="os-chip-row" data-draw="chip-tstart"></div>
+        <div data-draw="label-tstart">—</div>
+        <div class="os-src" data-draw="src-tstart">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/staffing-and-salary-reports" target="_blank" rel="noopener">NH DOE teacher salary reports</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-tstart">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>NH average</span></span><span class="ln">Bachelor’s degree, no experience.</span></div></div>
+    </section>
+    <section class="os-row" data-k="tmax" style="--rc:var(--os-c3)" aria-labelledby="os-n-tmax">
+      <div class="os-label">
+        <div class="os-name" id="os-n-tmax"><i class="os-dot"></i>Top of the master’s degree salary scale vs. NH average</div>
+        <div class="os-chip-row" data-draw="chip-tmax"></div>
+        <div data-draw="label-tmax">—</div>
+        <div class="os-src" data-draw="src-tmax">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/staffing-and-salary-reports" target="_blank" rel="noopener">NH DOE teacher salary schedules</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-tmax">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>NH average</span></span><span class="ln">Top step, before benefits. 2022-23 file not on the DOE site.</span></div></div>
     </section>
     <section class="os-row" data-k="cslr" style="--rc:var(--os-c4)" aria-labelledby="os-n-cslr">
       <div class="os-label">
@@ -772,6 +762,24 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
       </div>
       <div class="os-vis"><div class="os-chart" data-draw="chart-nts">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>New Hampshire</span></span><span class="ln">Fewer students per staff member means more non-teaching staff for the student body. The DOE series starts in 2020-21.</span></div></div>
     </section>
+    <section class="os-row" data-k="budget" style="--rc:var(--os-c3)" aria-labelledby="os-n-budget">
+      <div class="os-label">
+        <div class="os-name" id="os-n-budget"><i class="os-dot"></i>Adopted budget per student</div>
+        <div class="os-chip-row" data-draw="chip-budget"></div>
+        <div data-draw="label-budget">—</div>
+        <div class="os-src" data-draw="src-budget">Data: <a href="https://www.orcsd.org/departments/business-office/budget-faq" target="_blank" rel="noopener">ORCSD budget pages</a> · <a href="https://www.orcsd.org/news/1823327/march-10-2026-official-voting-results" target="_blank" rel="noopener">ORCSD voting results</a></div>
+      </div>
+      <div class="os-chart" data-draw="chart-budget">—</div>
+    </section>
+    <section class="os-row" data-k="sps" style="--rc:var(--os-c2)" aria-labelledby="os-n-sps">
+      <div class="os-label">
+        <div class="os-name" id="os-n-sps"><i class="os-dot"></i>Spending by school</div>
+        <div class="os-chip-row" data-draw="chip-sps"></div>
+        <div data-draw="label-sps">—</div>
+        <div class="os-src" data-draw="src-sps">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25" target="_blank" rel="noopener">NH DOE DOE-25 reports</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-sps">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>All five school lines together</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>High school</span></span><span class="ln">DOE-25 School Level Expenditures; FY2019 to FY2025. Hover for each school and cost per pupil.</span></div></div>
+    </section>
   </div>
     <h3 class="os-subhead">More on students and results</h3>
   <div class="os-card">
@@ -790,6 +798,14 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
         <div class="os-src" data-draw="src-grp">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/assessment-data" target="_blank" rel="noopener">NH DOE assessment files</a></div>
       </div>
       <div class="os-vis"><div class="os-chart" data-draw="chart-grp">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Students with IEPs</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Economically disadvantaged</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>All students</span></span></div></div>
+    </section>
+    <section class="os-row" data-k="att" style="--rc:var(--os-c2)" aria-labelledby="os-n-att">
+      <div class="os-label">
+        <div class="os-name" id="os-n-att"><i class="os-dot"></i>Attendance rate</div>
+        <div data-draw="label-att">—</div>
+        <div class="os-src" data-draw="src-att">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/data-reports/attendance" target="_blank" rel="noopener">NH DOE attendance reports</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-att">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>All New Hampshire</span></span></div></div>
     </section>
     <section class="os-row" data-k="grad" style="--rc:var(--os-c3)" aria-labelledby="os-n-grad">
       <div class="os-label">
@@ -831,46 +847,6 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
       </div>
       <div class="os-vis"><div class="os-chart" data-draw="chart-twprof">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Lee</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Durham</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>Madbury</span></span><span class="ln">Students tested in grades 3 to 8 and 11, grouped by the town where they live.</span></div></div>
     
-    </section>
-    <section class="os-row" data-k="peeradj" style="--rc:var(--os-c2)" aria-labelledby="os-n-peeradj">
-      <div class="os-label">
-        <div class="os-name" id="os-n-peeradj"><i class="os-dot sq"></i>Results compared with districts that have similar shares of low-income students</div>
-        <div data-draw="label-peeradj">—</div>
-        <div class="os-src" data-draw="src-peeradj">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/assessment-data" target="_blank" rel="noopener">NH DOE assessment data</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-peeradj">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River, points above expected</span></span></div></div>
-    </section>
-    <section class="os-row" data-k="ratio" style="--rc:var(--os-c4)" aria-labelledby="os-n-ratio">
-      <div class="os-label">
-        <div class="os-name" id="os-n-ratio"><i class="os-dot sq"></i>Students per teacher vs. NH total</div>
-        <div data-draw="label-ratio">—</div>
-        <div class="os-src" data-draw="src-ratio">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/data-reports/district-staffing-reports" target="_blank" rel="noopener">NH DOE staffing reports</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-ratio">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>NH total</span></span><span class="ln">As the DOE counts them. Posted as files only through 2021-22.</span></div></div>
-    </section>
-    <section class="os-row" data-k="cls" style="--rc:var(--os-c1)" aria-labelledby="os-n-cls">
-      <div class="os-label">
-        <div class="os-name" id="os-n-cls"><i class="os-dot"></i>Average class size, grades 1 to 4</div>
-        <div data-draw="label-cls">—</div>
-        <div class="os-src" data-draw="src-cls">Data: <a href="https://www.orcsd.org/departments/business-office/annual-reports" target="_blank" rel="noopener">ORCSD annual reports</a> · <a href="https://my.doe.nh.gov/iPlatform" target="_blank" rel="noopener">NH DOE iPlatform</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-cls">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>New Hampshire</span></span><span class="ln">Average of the four school and grade-band figures.</span></div></div>
-    </section>
-    <section class="os-row" data-k="att" style="--rc:var(--os-c2)" aria-labelledby="os-n-att">
-      <div class="os-label">
-        <div class="os-name" id="os-n-att"><i class="os-dot"></i>Attendance rate</div>
-        <div data-draw="label-att">—</div>
-        <div class="os-src" data-draw="src-att">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/data-reports/attendance" target="_blank" rel="noopener">NH DOE attendance reports</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-att">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>All New Hampshire</span></span></div></div>
-    </section>
-    <section class="os-row" data-k="attlvl" style="--rc:var(--os-c3)" aria-labelledby="os-n-attlvl">
-      <div class="os-label">
-        <div class="os-name" id="os-n-attlvl"><i class="os-dot"></i>Attendance by school level (district report)</div>
-        <div data-draw="label-attlvl">—</div>
-        <div class="os-src" data-draw="src-attlvl">Data: <a href="https://www.orcsd.org/departments/business-office/annual-reports" target="_blank" rel="noopener">ORCSD annual reports</a> · <a href="https://my.doe.nh.gov/iPlatform" target="_blank" rel="noopener">NH DOE iPlatform</a></div>
-      </div>
-      <div class="os-vis"><div class="os-chart" data-draw="chart-attlvl">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>New Hampshire</span></span><span class="ln">Average of kindergarten, elementary, middle and high school.</span></div></div>
     </section>
     <section class="os-row" data-k="trunt" style="--rc:var(--os-c1)" aria-labelledby="os-n-trunt">
       <div class="os-label">
@@ -944,18 +920,42 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
       </div>
       <div class="os-chart" data-draw="chart-texp">—</div>
     </section>
+    <section class="os-row" data-k="attlvl" style="--rc:var(--os-c3)" aria-labelledby="os-n-attlvl">
+      <div class="os-label">
+        <div class="os-name" id="os-n-attlvl"><i class="os-dot"></i>Attendance by school level (district report)</div>
+        <div data-draw="label-attlvl">—</div>
+        <div class="os-src" data-draw="src-attlvl">Data: <a href="https://www.orcsd.org/departments/business-office/annual-reports" target="_blank" rel="noopener">ORCSD annual reports</a> · <a href="https://my.doe.nh.gov/iPlatform" target="_blank" rel="noopener">NH DOE iPlatform</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-attlvl">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>New Hampshire</span></span><span class="ln">Average of kindergarten, elementary, middle and high school.</span></div></div>
+    </section>
+    <section class="os-row" data-k="cmp" style="--rc:var(--os-c2)" aria-labelledby="os-n-cmp">
+      <div class="os-label">
+        <div class="os-name" id="os-n-cmp"><i class="os-dot"></i>Cost per pupil vs. NH average, and rank</div>
+        <div class="os-chip-row" data-draw="chip-cmp"></div>
+        <div data-draw="label-cmp">—</div>
+        <div class="os-src" data-draw="src-cmp">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/financial-reports" target="_blank" rel="noopener">NH DOE cost per pupil files</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-cmp">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>NH average</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 3 1 3"/><rect x="11" y="2" width="8" height="8" rx="1.5" fill="var(--rc)" fill-opacity="0.9" stroke="var(--color-panel)" stroke-width="1.2"/></svg><span>Median K-12 district</span></span></div></div>
+    </section>
+    <section class="os-row" data-k="cls" style="--rc:var(--os-c1)" aria-labelledby="os-n-cls">
+      <div class="os-label">
+        <div class="os-name" id="os-n-cls"><i class="os-dot"></i>Average class size, grades 1 to 4</div>
+        <div data-draw="label-cls">—</div>
+        <div class="os-src" data-draw="src-cls">Data: <a href="https://www.orcsd.org/departments/business-office/annual-reports" target="_blank" rel="noopener">ORCSD annual reports</a> · <a href="https://my.doe.nh.gov/iPlatform" target="_blank" rel="noopener">NH DOE iPlatform</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-cls">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River</span></span><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--color-fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="15,1.5 19.5,6 15,10.5 10.5,6" fill="var(--color-panel)" stroke="var(--color-fg-muted)" stroke-width="1.6"/></svg><span>New Hampshire</span></span><span class="ln">Average of the four school and grade-band figures.</span></div></div>
+    </section>
+    <section class="os-row" data-k="peeradj" style="--rc:var(--os-c2)" aria-labelledby="os-n-peeradj">
+      <div class="os-label">
+        <div class="os-name" id="os-n-peeradj"><i class="os-dot sq"></i>Results compared with districts that have similar shares of low-income students</div>
+        <div data-draw="label-peeradj">—</div>
+        <div class="os-src" data-draw="src-peeradj">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/assessment-data" target="_blank" rel="noopener">NH DOE assessment data</a></div>
+      </div>
+      <div class="os-vis"><div class="os-chart" data-draw="chart-peeradj">—</div><div class="os-legend"><span class="lk"><svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true"><line x1="2" y1="6" x2="28" y2="6" stroke="var(--rc)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="6" r="3.6" fill="var(--rc)" stroke="var(--rc)" stroke-width="1.8"/></svg><span>Oyster River, points above expected</span></span></div></div>
+    </section>
   </div>
     <h3 class="os-subhead">Other detail: who our students are, and enrollment</h3>
   <div class="os-card">
-    <section class="os-row" data-k="efa" style="--rc:var(--os-c5)" aria-labelledby="os-n-efa">
-      <div class="os-label">
-        <div class="os-name" id="os-n-efa"><i class="os-dot"></i>Education Freedom Account students</div>
-        <div class="os-chip-row" data-draw="chip-efa"></div>
-        <div data-draw="label-efa">—</div>
-        <div class="os-src" data-draw="src-efa">Data: <a href="https://www.education.nh.gov/who-we-are/division-of-educator-and-analytic-resources/bureau-of-education-statistics/other-state-aid-programs" target="_blank" rel="noopener">NH DOE by-municipality reports</a></div>
-      </div>
-      <div class="os-chart" data-draw="chart-efa">—</div>
-    </section>
     <section class="os-row" data-k="town" style="--rc:var(--os-c2)" aria-labelledby="os-n-town">
       <div class="os-label">
         <div class="os-name" id="os-n-town"><i class="os-dot"></i>Students living in each town</div>
@@ -1122,12 +1122,12 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
 <script>
 (function () {
   function fail(e) { var d = document.createElement('div'); d.className = 'os-loaderr'; d.textContent = 'Could not load the data files (' + e + '). Open the single-file version in the dist folder, or try again.'; document.body.insertBefore(d, document.body.firstChild); }
-  Promise.all([fetch('data/orcsd_years.json?v=b734aa8983'), fetch('data/sources.json?v=b734aa8983')]).then(function (rs) {
+  Promise.all([fetch('data/orcsd_years.json?v=8645664330'), fetch('data/sources.json?v=8645664330')]).then(function (rs) {
     rs.forEach(function (r) { if (!r.ok) throw new Error(r.status + ' ' + r.url); });
     return Promise.all(rs.map(function (r) { return r.json(); }));
   }).then(function (j) {
     window.__DATA = j[0]; window.__SRC = j[1];
-    var s = document.createElement('script'); s.src = 'app.js?v=b734aa8983'; s.onerror = function () { fail('app.js'); };
+    var s = document.createElement('script'); s.src = 'app.js?v=8645664330'; s.onerror = function () { fail('app.js'); };
     document.body.appendChild(s);
   }).catch(fail);
 })();
