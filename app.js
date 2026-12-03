@@ -453,17 +453,21 @@ dash.calc('headline', {
     label: function (r) {
       if (r.ben_load == null) return { big: '—', sub: 'Not yet filed with the NH DOE', delta: '', tag: 'Pending', prov: true, src: 'derived', field: 'ben_load' };
       var d = r.ben_load_delta;
+      var ps = (r.nhrs_con != null && r.gfo_ben != null) ? ' · NHRS pension is ' + Math.round(r.nhrs_con / r.gfo_ben * 100) + '% of all benefits' : '';
       return {
         big: pct1(r.ben_load), sub: 'Benefits ÷ salaries, instructional staff',
-        delta: baseOr(r, arrow(d) + ' ' + Math.abs(d).toFixed(1) + ' points since ' + BASE),
+        delta: baseOr(r, arrow(d) + ' ' + Math.abs(d).toFixed(1) + ' points since ' + BASE) + ps,
         tag: 'Actual', prov: false, src: 'derived', field: 'ben_load'
       };
     },
     tip: function (r) {
       if (r.ben_load == null) return { lines: [['Salaries and benefits', 'not yet filed']], note: 'Appears after the district files its DOE-25.' };
+      var L = [['Instructional salaries', money(r.instr_sal)], ['Instructional benefits', money(r.instr_ben)], ['Benefits per $1 of salary', '$' + (r.instr_ben / r.instr_sal).toFixed(2)]];
+      if (r.gfo_ben != null) L.push(['All General Fund benefits', money(r.gfo_ben)]);
+      if (r.nhrs_con != null) L.push(['Employer NHRS pension contribution (teacher group)', money(r.nhrs_con)]);
       return {
-        lines: [['Salaries', money(r.instr_sal)], ['Benefits', money(r.instr_ben)], ['Benefits per $1 of salary', '$' + (r.instr_ben / r.instr_sal).toFixed(2)]],
-        note: 'Instruction accounts 1100 to 1400, general and special revenue funds. Source: DOE-25 Salaries-Benefits sheet.'
+        lines: L,
+        note: 'Instruction accounts 1100 to 1400, general and special revenue funds. Benefits include health and dental insurance, FICA/Medicare and mandatory employer contributions to the NH Retirement System. Source: DOE-25 Salaries-Benefits sheet; NHRS GASB 68 schedules.'
       };
     }
   };
@@ -553,7 +557,7 @@ dash.calc('headline', {
     label: function (r) {
       if (r.tax_dur == null) return { big: '—', sub: 'Rates not yet set', delta: '', tag: 'Pending', prov: true, src: 'years', field: 'tax_dur' };
       var lee = r.tax_lee != null ? '$' + r.tax_lee.toFixed(2) : 'not yet set';
-      return { big: '$' + r.tax_dur.toFixed(2), sub: 'Local school tax rate per $1,000, Durham', delta: 'Lee ' + lee + ' · Madbury $' + r.tax_mad.toFixed(2), tag: r.tax_lee == null ? 'Partial' : 'Actual', prov: r.tax_lee == null, src: 'years', field: 'tax_dur' };
+      return { big: '$' + r.tax_dur.toFixed(2), sub: 'Local school tax rate per $1,000 of assessed value, Durham', delta: 'Lee ' + lee + ' · Madbury $' + r.tax_mad.toFixed(2) + (r.eff_dur != null ? ' · full-value rate D $' + r.eff_dur.toFixed(2) : ''), tag: r.tax_lee == null ? 'Partial' : 'Actual', prov: r.tax_lee == null, src: 'years', field: 'tax_dur' };
     },
     tip: function (r) {
       if (r.tax_dur == null) return { lines: [['Local school rate', 'not yet set']], note: 'Set by the Department of Revenue Administration in the fall.' };
@@ -583,9 +587,11 @@ dash.calc('headline', {
     tip: function (r) {
       if (r.lsh_dur == null) return { lines: [['School levy by town', 'not yet filed']], note: 'Appears when the DOE posts the tax year.' };
       function ln(nm, lv, ls, vs) { return [nm, moneyM(lv, 2) + ' · ' + ls.toFixed(1) + '% of levy (' + vs.toFixed(1) + '% of value)']; }
+      var L = [ln('Durham', r.levy_dur, r.lsh_dur, r.vsh_dur), ln('Lee', r.levy_lee, r.lsh_lee, r.vsh_lee), ln('Madbury', r.levy_mad, r.lsh_mad, r.vsh_mad), ['Total school levy', moneyM(r.levy_tot, 2)]];
+      if (r.app_dur != null) L.push(['50/50 formula share (before state credits)', 'D ' + r.app_dur.toFixed(1) + '% · L ' + r.app_lee.toFixed(1) + '% · M ' + r.app_mad.toFixed(1) + '%']);
       return {
-        lines: [ln('Durham', r.levy_dur, r.lsh_dur, r.vsh_dur), ln('Lee', r.levy_lee, r.lsh_lee, r.vsh_lee), ln('Madbury', r.levy_mad, r.lsh_mad, r.vsh_mad), ['Total school levy', moneyM(r.levy_tot, 2)]],
-        note: 'Local education property tax assessed for schools, tax year ' + parseInt(r.fy, 10) + (mode === 'nom' ? ', as recorded' : '') + '. The percentage in brackets is the town’s share of the district’s equalized property value. Source: NH DOE valuation and tax rate files.'
+        lines: L,
+        note: 'Local education property tax assessed for schools, tax year ' + parseInt(r.fy, 10) + (mode === 'nom' ? ', as recorded' : '') + '. The budget is apportioned 50% on students and 50% on equalized property value (in brackets), then each town’s state aid is credited against its share. Source: NH DOE valuation and tax rate files.'
       };
     }
   };
@@ -1325,11 +1331,16 @@ dash.calc('headline', {
     ],
     label: function (r) {
       if (r.sat_tot == null) return nodata('Not yet reported', 'sat_tot', 'derived');
-      return { big: String(r.sat_tot), sub: 'Average SAT, reading and writing + math', delta: 'NH ' + r.sat_nh_tot, tag: 'Actual', prov: false, src: 'derived', field: 'sat_tot' };
+      var gr = r.grad4 != null ? ' · 4-yr graduation ' + p1(r.grad4) : '';
+      var cl = r.col4 != null ? ' · 4-yr college ' + p1(r.col4) : '';
+      return { big: String(r.sat_tot), sub: 'Average SAT, reading and writing + math', delta: 'NH ' + r.sat_nh_tot + gr + cl, tag: 'Actual', prov: false, src: 'derived', field: 'sat_tot' };
     },
     tip: function (r) {
       if (r.sat_tot == null) return { lines: [['SAT', 'not yet reported']], note: 'The high school counseling office reports scores after each spring test.' };
-      return { lines: [['ORHS reading and writing', String(r.sat_rw)], ['ORHS math', String(r.sat_m)], ['NH reading and writing', String(r.sat_rw_nh)], ['NH math', String(r.sat_m_nh)]], note: 'Section scores run 200 to 800, so the total runs 400 to 1600. Which students test differs from year to year, so compare trends with care. National averages printed in the report are left out because the 2019 figures do not match the College Board’s. The NH figures are the College Board’s New Hampshire report for all graduates who took the SAT, not the (different) figures the district prints. Source: ORHS counseling, as printed in the ORCSD annual reports; NH: College Board NH SAT annual reports.' };
+      var L = [['ORHS reading and writing', String(r.sat_rw)], ['ORHS math', String(r.sat_m)], ['NH reading and writing', String(r.sat_rw_nh)], ['NH math', String(r.sat_m_nh)]];
+      if (r.grad4 != null) L.push(['Four-year graduation rate', p1(r.grad4)]);
+      if (r.col4 != null) L.push(['Entering a four-year college', p1(r.col4) + ' (NH ' + p1(r.col4_nh) + ')']);
+      return { lines: L, note: 'Section scores run 200 to 800, so the total runs 400 to 1600. Which students test differs from year to year, so compare trends with care. National averages printed in the report are left out because the 2019 figures do not match the College Board’s. The NH figures are the College Board’s New Hampshire report for all graduates who took the SAT, not the (different) figures the district prints. Source: ORHS counseling, as printed in the ORCSD annual reports; NH: College Board NH SAT annual reports.' };
     }
   };
   ROWS.coll = {
@@ -1399,11 +1410,13 @@ dash.calc('headline', {
     series: [{ id: 'efa', get: function (r) { return r.efa_tot; }, main: true }],
     label: function (r) {
       if (r.efa_tot == null) return nodata(r.fy < '2021-22' ? 'Program began in 2021-22' : 'Not yet reported', 'efa_tot', 'derived');
-      return { big: num(r.efa_tot), sub: 'Residents using Education Freedom Accounts', delta: 'Durham ' + num(r.efa_dur) + ' · Lee ' + num(r.efa_lee) + ' · Madbury ' + num(r.efa_mad), tag: 'Actual', prov: false, src: 'derived', field: 'efa_tot' };
+      return { big: num(r.efa_tot), sub: 'Residents using Education Freedom Accounts', delta: 'Durham ' + num(r.efa_dur) + ' · Lee ' + num(r.efa_lee) + ' · Madbury ' + num(r.efa_mad) + (r.efa_aid != null ? ' · state grant ' + money(r.efa_aid) : ''), tag: 'Actual', prov: false, src: 'derived', field: 'efa_tot' };
     },
     tip: function (r) {
       if (r.efa_tot == null) return { lines: [['Education Freedom Accounts', 'none before 2021-22']], note: '' };
-      return { lines: [['Durham', r.efa_dur.toFixed(1)], ['Lee', r.efa_lee.toFixed(1)], ['Madbury', r.efa_mad.toFixed(1)], ['State cost of an adequate education for them', money(r.efa_aid)]], note: 'Residents of the three towns who hold an account, from the DOE’s by-municipality reports (dated June 2022 to October 2026). Early reports count part-year students in proportion, so years are not strictly comparable. Not every account holder left an Oyster River school.' };
+      var L = [['Durham', r.efa_dur.toFixed(1)], ['Lee', r.efa_lee.toFixed(1)], ['Madbury', r.efa_mad.toFixed(1)], ['State cost of an adequate education for them', money(r.efa_aid)]];
+      if (r.efa_po != null) L.push(['EFA phase-out grant paid to ORCSD', money(r.efa_po)]);
+      return { lines: L, note: 'Residents of the three towns who hold an account, from the DOE’s by-municipality reports (dated June 2022 to October 2026). Early reports count part-year students in proportion, so years are not strictly comparable. Not every account holder left an Oyster River school.' };
     }
   };
   ROWS.drop = {
@@ -1526,12 +1539,15 @@ dash.calc('headline', {
     ],
     label: function (r) {
       if (r.rsd_tot == null) return nodata('DOE-25 for this year not yet filed', 'rsd_tot', 'years', 'Pending');
-      return { big: moneyM(r.rsd_tot, 1), sub: 'Special education expenditures, all functions', delta: 'Net after aid and grants ' + moneyM(r.rsd_net, 1), tag: 'Reported', prov: false, src: 'years', field: 'rsd_tot' };
+      var sh = r.actual_recurring ? ' (' + p1(r.rsd_tot / r.actual_recurring * 100) + ' of operating spending)' : '';
+      var sw = r.swd != null ? ' · ' + p1(r.swd) + ' of students have IEPs (NH ' + p1(r.swd_nh) + ')' : '';
+      return { big: moneyM(r.rsd_tot, 1), sub: 'Special education expenditures, all functions' + sh, delta: 'Net after aid and grants ' + moneyM(r.rsd_net, 1) + sw, tag: 'Reported', prov: false, src: 'years', field: 'rsd_tot' };
     },
     tip: function (r) {
       if (r.rsd_tot == null) return { lines: [['Special education', 'DOE-25 not yet filed']], note: 'The DOE-25 for this year has not been published.' };
       var L = [['Instruction', money(r.rsd_ins)], ['Related services', money(r.rsd_rel)], ['Administration', money(r.rsd_adm)], ['Legal', money(r.rsd_leg)], ['Transportation', money(r.rsd_trn)], ['Tuition to other schools', money(r.rsd_tui)], ['Total expenditures', money(r.rsd_tot)],
                ['State special education aid', money(r.rsd_aid)], ['Disabilities programs (IDEA, federal)', money(r.rsd_idea)], ['Medicaid distributions', money(r.rsd_med)], ['Total revenues', money(r.rsd_rev)], ['Net cost to the district', money(r.rsd_net)]];
+      if (r.swd != null) L.push(['Students with IEPs (ORCSD · NH)', p1(r.swd) + ' · ' + p1(r.swd_nh)]);
       return { lines: L, note: 'NH DOE DOE-25: the detailed special education expenditure page (page 21: instruction, related services, administration, legal, transportation, for handicapped and disabled students only), special-program tuition from page 22, and revenue accounts 3230, 4570 and 4580. The district’s own RSA 32:11-a table in its annual reports uses the same revenue and the same related services and transportation lines but a different instruction figure (see CONFLICTS.md).' };
     }
   };
@@ -1821,7 +1837,8 @@ dash.calc('headline', {
     ],
     label: function (r) {
       if (r.pe_prof == null) return pePend(r, 'pe_prof');
-      var d = 'Spending ' + (r.pe_cost_rank ? '#' + r.pe_cost_rank + ' of ' + r.pe_cost_n : 'not yet published') + ' · Growth ' + (r.pe_sgp_rank ? '#' + r.pe_sgp_rank + ' of ' + r.pe_sgp_n : 'n/a') + ' (1 = highest)';
+      var sp = r.pe_cost_rank ? '#' + r.pe_cost_rank + ' of ' + r.pe_cost_n : (r.fy === '2025-26' ? '#24 of 54 in FY25' : 'not yet published');
+      var d = 'Spending ' + sp + ' · Growth ' + (r.pe_sgp_rank ? '#' + r.pe_sgp_rank + ' of ' + r.pe_sgp_n : 'n/a') + ' (1 = highest)';
       return { big: '#' + r.pe_prof_rank + ' of ' + r.pe_n, sub: 'Reading and math proficiency among NH K-12 districts', delta: d, tag: 'Actual', prov: false, src: 'years', field: 'pe_prof' };
     },
     tip: function (r) {
@@ -2075,7 +2092,7 @@ dash.calc('headline', {
   ROWS.sgp.chg = { get: function (r) { return r.sgp_rea; }, kind: 'pts', note: 'reading' };
   ROWS.grp.chg = { get: function (r) { return r.ela_iep; }, kind: 'pts', note: 'students with IEPs' };
   ROWS.att.chg = { get: function (r) { return r.att; }, kind: 'pts', dec: true };
-  ROWS.rate.chg = { get: function (r) { return r.tax_dur; }, kind: 'pct', note: 'Durham' };
+  ROWS.rate.chg = { get: function (r) { return r.tax_dur; }, kind: 'pct', note: 'Durham assessed rate; after revaluations' };
   ROWS.lvl.chg = { get: function (r) { return r.cpp_el; }, kind: 'pct', note: 'elementary' };
   ROWS.spec.chg = { get: function (r) { return r.spec_pps; }, kind: 'pct' };
   ROWS.adm.chg = { get: function (r) { return r.adm_share; }, kind: 'pts', dec: true };
