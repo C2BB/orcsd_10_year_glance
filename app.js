@@ -1135,7 +1135,6 @@ dash.calc('headline', {
 
   function nodata(msg, field, src, tag) { return { big: '—', sub: msg, delta: '', tag: tag || 'No data', prov: true, src: src || 'years', field: field }; }
   function p1(v) { return v.toFixed(1) + '%'; }
-  function chgPct(f) { return function (r) { return r[f]; }; }
 
   ROWS.lvlenr = {
     aria: 'October 1 enrollment by school level: kindergarten to grade 4, middle school and high school, by fiscal year',
