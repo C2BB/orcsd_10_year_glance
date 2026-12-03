@@ -59,13 +59,16 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
 .os-chart .gl{stroke:var(--color-border-line); stroke-width:1}
 .os-chart .bl{stroke:var(--color-border-line); stroke-width:1.5}
 .os-chart .hit{fill:transparent; cursor:pointer}
-.os-tip{position:absolute; z-index:5; top:0; pointer-events:none; min-width:190px; max-width:260px; padding:9px 11px; font-size:12px; line-height:1.4; color:var(--color-fg); background:var(--cds-surface-popover,var(--color-bg)); border:1px solid var(--color-border-line); border-radius:8px; box-shadow:var(--cds-shadow-popover,0 6px 20px rgba(0,0,0,.14))}
-.os-tip h4{margin:0 0 4px; font-size:12px; font-weight:600}
-.os-tip .st{display:block; color:var(--color-fg-muted); margin-bottom:5px}
-.os-tip dl{display:grid; grid-template-columns:1fr auto; gap:2px 12px; margin:0}
+.os-tip{position:absolute; z-index:10; top:0; pointer-events:none; min-width:220px; max-width:380px; padding:8px 11px; font-size:12px; line-height:1.32; color:var(--color-fg); background:var(--cds-surface-popover,var(--color-bg)); border:1px solid var(--color-border-line); border-radius:8px; box-shadow:var(--cds-shadow-popover,0 6px 20px rgba(0,0,0,.14))}
+.os-tip.is-compact{max-width:410px; padding:7px 10px; font-size:11.5px; line-height:1.25}
+.os-tip h4{margin:0 0 3px; font-size:12px; font-weight:600}
+.os-tip .st{display:block; color:var(--color-fg-muted); margin-bottom:4px}
+.os-tip dl{display:grid; grid-template-columns:minmax(115px,1fr) auto; gap:1.5px 10px; margin:0; align-items:baseline}
+.os-tip.is-compact dl{gap:1px 10px}
 .os-tip dt{color:var(--color-fg-muted)}
-.os-tip dd{margin:0; text-align:right; font-variant-numeric:tabular-nums}
-.os-tip p{margin:6px 0 0; color:var(--color-fg-muted); font-size:11px}
+.os-tip dd{margin:0; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+.os-tip p{margin:5px 0 0; color:var(--color-fg-muted); font-size:11px; line-height:1.3}
+.os-tip.is-compact p{margin:4px 0 0; font-size:10.5px; line-height:1.25}
 .os-notes{border:1px solid var(--color-border-line); border-radius:var(--cds-radius,12px); padding:4px 18px}
 .os-notes summary{cursor:pointer; padding:12px 0; font-weight:600; font-size:14px}
 .os-notes summary:focus-visible{outline:2px solid var(--os-c2); outline-offset:2px}
@@ -76,7 +79,8 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
 @media (max-width:700px){
   .os-row{grid-template-columns:minmax(0,1fr); gap:6px; padding:16px 14px 8px}
   .os-yr{padding:5px 10px}
-  .os-tip{min-width:170px; max-width:220px}
+  .os-tip,.os-tip.is-compact{min-width:180px; max-width:min(320px,calc(100vw - 36px))}
+  .os-tip dd{white-space:normal}
 }
 
 .os-chg{font-weight:600}
@@ -1122,12 +1126,12 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
 <script>
 (function () {
   function fail(e) { var d = document.createElement('div'); d.className = 'os-loaderr'; d.textContent = 'Could not load the data files (' + e + '). Open the single-file version in the dist folder, or try again.'; document.body.insertBefore(d, document.body.firstChild); }
-  Promise.all([fetch('data/orcsd_years.json?v=8645664330'), fetch('data/sources.json?v=8645664330')]).then(function (rs) {
+  Promise.all([fetch('data/orcsd_years.json?v=76e78d11bb'), fetch('data/sources.json?v=76e78d11bb')]).then(function (rs) {
     rs.forEach(function (r) { if (!r.ok) throw new Error(r.status + ' ' + r.url); });
     return Promise.all(rs.map(function (r) { return r.json(); }));
   }).then(function (j) {
     window.__DATA = j[0]; window.__SRC = j[1];
-    var s = document.createElement('script'); s.src = 'app.js?v=8645664330'; s.onerror = function () { fail('app.js'); };
+    var s = document.createElement('script'); s.src = 'app.js?v=76e78d11bb'; s.onerror = function () { fail('app.js'); };
     document.body.appendChild(s);
   }).catch(fail);
 })();

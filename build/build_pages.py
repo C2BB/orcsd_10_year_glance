@@ -49,7 +49,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);padding-block:32p
 (root/'data').mkdir(exist_ok=True)
 (root/'data'/'orcsd_years.json').write_text(dump(data))
 (root/'data'/'sources.json').write_text(dump(sources))
-ver = hashlib.sha1((dump(data) + dump(sources) + js + shim).encode()).hexdigest()[:10]
+ver = hashlib.sha1((dump(data) + dump(sources) + html + css + js + shim).encode()).hexdigest()[:10]
 
 # --- app.js: shim + page script (needs window.__DATA and window.__SRC) ---
 (root/'app.js').write_text(shim + js)

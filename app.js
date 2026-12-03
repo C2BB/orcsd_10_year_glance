@@ -426,7 +426,7 @@ dash.calc('headline', {
           ['Federal aid', moneyM(r.rev_fed, 1) + ' · ' + r.fed_share.toFixed(1) + '%'],
           ['Tuition, food, other local', moneyM(r.rev_oth_local, 1) + ' · ' + r.other_share.toFixed(1) + '%']
         ];
-        if (r.rev_tuit != null) L.push(['Tuition received (other NH districts & individuals)', moneyM(r.rev_tuit, 2) + (r.rev_tuit_lea ? ' (other districts ' + moneyM(r.rev_tuit_lea, 2) + ')' : '')]);
+        if (r.rev_tuit != null) L.push(['Of which: tuition received', moneyM(r.rev_tuit, 2)]);
         L.push(r.nh_local_sh != null ? ['New Hampshire: local · state · federal', pct1(r.nh_local_sh) + ' · ' + pct1(r.nh_state_sh) + ' · ' + pct1(r.nh_fed_sh)] : ['New Hampshire', 'not yet published']);
         return {
           lines: L,
@@ -550,10 +550,10 @@ dash.calc('headline', {
     },
     tip: function (r) {
       if (r.tax_dur == null) return { lines: [['Local school rate', 'not yet set']], note: 'Set by the Department of Revenue Administration in the fall.' };
-      function ln(name, loc, tot, eqr) { return [name, loc == null ? 'not yet set' : '$' + loc.toFixed(2) + ' (total $' + tot.toFixed(2) + (eqr != null ? ' · assessed at ' + eqr.toFixed(1) + '% of market' : '') + ')']; }
+      function ln(name, loc, tot, eqr) { return [name + (eqr != null ? ' (' + eqr.toFixed(1) + '% ratio)' : ''), loc == null ? 'not yet set' : '$' + loc.toFixed(2) + ' (total $' + tot.toFixed(2) + ')']; }
       return {
         lines: [ln('Durham', r.tax_dur, r.tt_dur, r.eqr_dur), ln('Lee', r.tax_lee, r.tt_lee, r.eqr_lee), ln('Madbury', r.tax_mad, r.tt_mad, r.eqr_mad)],
-        note: 'Local education rate per $1,000 of assessed value, tax year ' + (parseInt(r.fy, 10)) + '. Rates move with each town’s revaluations as well as with spending; the assessment-to-market ratio is from the NH Department of Revenue Administration equalization survey. Sources: NH DOE valuation and tax rate files (tax years 2017 to 2025), NH Department of Revenue Administration.'
+        note: 'Local education rate per $1,000 of assessed value, tax year ' + (parseInt(r.fy, 10)) + '. Rates move with each town’s revaluations as well as with spending; the assessment-to-market ratio in parentheses is from the NH Department of Revenue Administration equalization survey. Sources: NH DOE valuation and tax rate files (tax years 2017 to 2025), NH Department of Revenue Administration.'
       };
     }
   };
@@ -853,7 +853,7 @@ dash.calc('headline', {
       var tot = r.en_dur + r.en_lee + r.en_mad;
       var L = [ln('Durham', 'dur'), ln('Lee', 'lee'), ln('Madbury', 'mad'), ['Three towns together', num(tot)]];
       if (r.enrollment != null) L.push(['District enrollment (Oct 1)', num(r.enrollment)]);
-      if (r.adm_dur != null) L.push(['Resident ADM in the cost formula (' + r.adm_file + ' DOE file)', 'Durham ' + Math.round(r.adm_dur) + ' · Lee ' + Math.round(r.adm_lee) + ' · Madbury ' + Math.round(r.adm_mad)]);
+      if (r.adm_dur != null) L.push(['Resident ADM (' + r.adm_file + ' DOE file)', 'D ' + Math.round(r.adm_dur) + ' · L ' + Math.round(r.adm_lee) + ' · M ' + Math.round(r.adm_mad)]);
       return { lines: L, note: 'Public-school students (preschool to grade 12) who live in each town on October 1, wherever they attend, so the town counts differ from the district’s own enrollment, which includes tuition students and excludes residents who attend other schools. K-4 includes kindergarten; preschool and postgraduate students are in the town total only. The formula row uses average daily membership from an older DOE file. ' + (r.fy === '2026-27' ? 'The 2026-27 counts are the DOE’s preliminary run. ' : '') + 'Source: NH DOE iPlatform, Town Level Enrollment By Grade.' };
     }
   };
@@ -1205,8 +1205,8 @@ dash.calc('headline', {
       if (r.debt_total == null) return { lines: [['Long-term obligations', 'not yet posted']], note: 'The audit for this year has not been posted. The district’s audits are on orcsd.org under Business Office.' };
       var L = [['Bonds and loans payable', money(r.debt_bonds)], ['Net pension liability', money(r.debt_pension)], ['Net retiree health (OPEB) liability', money(r.debt_opeb)], ['Total', money(r.debt_total)], ['Total net position', money(r.netpos)]];
       if (r.debt_int != null) L.push(['Interest expense for the year', money(r.debt_int)]);
-      if (r.debt_comp != null) L.push(['Accrued vacation and sick leave (new on the FY2025 statement; not in the total above)', money(r.debt_comp)]);
-      if (r.netpos_open != null) L.push(['Net position at the start of the year, as restated', money(r.netpos_open)], ['Change in net position during the year', money(r.netpos_chg)]);
+      if (r.debt_comp != null) L.push(['Accrued leave (GASB 101; not in total)', money(r.debt_comp)]);
+      if (r.netpos_open != null) L.push(['Opening net position (restated)', money(r.netpos_open)], ['Change in net position', money(r.netpos_chg)]);
       return { lines: L, note: 'From the audited statement of net position at June 30. The pension liability is the district’s share of the NH Retirement System shortfall and the retiree health liability is an actuarial estimate; both move with market and assumption changes, not only with district decisions. Net position is negative mainly because of those two liabilities (and, from FY2025, accrued leave). Source: ORCSD audited financial statements.' + (r.netpos_open != null ? ' For FY2025 the audit lowered the opening net position by ' + money(-r.netpos_restate) + ', of which ' + money(-r.netpos_gasb101) + ' is a new accounting standard (GASB 101) that puts accrued vacation and sick leave on the statement; during the year itself net position ' + (r.netpos_chg < 0 ? 'fell ' : 'rose ') + money(Math.abs(r.netpos_chg)) + '. The total above leaves out that new line so the years stay comparable.' : '') };
     }
   };
@@ -1740,10 +1740,10 @@ dash.calc('headline', {
         if (r.adq_home) L.push(['Home education aid', money(r.adq_home)]);
       }
       L.push(['Formula cost of an adequate education', money(r.adq_cost)]);
-      L.push(['School property tax the towns keep (SWEPT)', money(r.adq_swept) + ' · ' + r.adq_swept_pct.toFixed(0) + '% of grant']);
+      L.push(['SWEPT (school tax towns keep)', money(r.adq_swept) + ' (' + r.adq_swept_pct.toFixed(0) + '% of grant)']);
       L.push(['Grant paid on top of SWEPT', money(r.adq_total - r.adq_swept)]);
       L.push(['Total state grant', money(r.adq_total)]);
-      if (r.adq_extra > 1) L.push(['Above formula cost (hold-harmless and targeted grants)', money(r.adq_extra)]);
+      if (r.adq_extra > 1) L.push(['Above formula (hold-harmless/targeted)', money(r.adq_extra)]);
       var n = r.adq_est ? 'State estimate: the district has not filed this year. ' : 'Matches the adequacy aid in the district DOE-25. ';
       return { lines: L, note: n + 'Sum of Durham, Lee and Madbury. Source: NH DOE Bureau of School Finance, adequate education aid files.' };
     }
@@ -2029,7 +2029,7 @@ dash.calc('headline', {
     tip: function (r) {
       if (r.oloc_tot == null) return { lines: [['Other local revenue', 'DOE-25 not yet filed']], note: 'The DOE-25 for this year has not been published.' };
       var L = [['Earnings on investments', money(r.oloc_inv)], ['Rentals', money(r.oloc_rent)], ['Other (donations, asset sales, miscellaneous)', money(r.oloc_oth)], ['Total other local revenue', money(r.oloc_tot)]];
-      if (r.rev_tuit != null) L.push(['Tuition received (separate line, account 1300)', money(r.rev_tuit) + (r.rev_tuit_lea ? ' (other NH districts ' + money(r.rev_tuit_lea) + ')' : '')]);
+      if (r.rev_tuit != null) L.push(['Tuition received (account 1300)', money(r.rev_tuit)]);
       return { lines: L,
         note: 'DOE-25 General Fund column, accounts 1500, 1910, 1920, 1930 and 1990. Tuition received from other school districts (mainly Barrington high school students) and individuals is reported separately under account 1300 and shown in the hover for context. The miscellaneous line varies from year to year and was negative in 2023-24. Earnings of the trust funds are reported separately and are not included.' };
     }
@@ -2232,13 +2232,20 @@ dash.calc('headline', {
         p2.textContent = 'Shown in FY 2024-25 dollars, adjusted with ' + M.label + '.' + extra;
         tip.appendChild(p2);
       }
+      document.querySelectorAll('.os-tip').forEach(function (el) { if (el !== tip) el.hidden = true; });
+      tip.classList.toggle('is-compact', t.lines.length >= 8 || !!(t.note && t.note.length > 260));
       tip.hidden = false;
+      var cw = host.clientWidth || W, sc = cw / W;
       var tw = tip.offsetWidth, th = tip.offsetHeight;
-      var left = x(i) + step / 2 + 6;
-      if (left + tw > W) left = x(i) - step / 2 - 6 - tw;
-      if (left < 0) left = Math.max(0, Math.min(W - tw, x(i) - tw / 2));
-      tip.style.left = left + 'px';
-      tip.style.top = Math.max(0, Math.min(H - th, 6)) + 'px';
+      var xi = x(i) * sc, stp = step * sc;
+      var left = xi + stp / 2 + 6;
+      if (left + tw > cw) left = xi - stp / 2 - 6 - tw;
+      if (left < 0) left = Math.max(0, Math.min(cw - tw, xi - tw / 2));
+      var rowEl = host.closest('.os-row');
+      var maxB = rowEl ? Math.max(H, rowEl.offsetHeight - 22) : H;
+      var top = th <= H ? Math.max(0, Math.min(H - th, 6)) : Math.max(-12, Math.min(0, maxB - th));
+      tip.style.left = Math.round(left) + 'px';
+      tip.style.top = Math.round(top) + 'px';
     }
     D.forEach(function (r, i) {
       var hit = svgEl('rect', { x: x(i) - step / 2, y: 0, width: step, height: H, class: 'hit' }, svg);
@@ -2497,7 +2504,13 @@ dash.calc('headline', {
     if (more) {
       more.id = 'more-detail'; more.setAttribute('data-anchor', '1'); used['more-detail'] = 1;
       toc.push(['more-detail', 'More detail (64 measures)']);
-      more.addEventListener('toggle', function () { if (more.open) { try { redrawAll(); } catch (e) {} } });
+      more.addEventListener('toggle', function () {
+        document.querySelectorAll('.os-tip').forEach(function (t) { t.hidden = true; });
+        if (more.open) {
+          try { redrawAll(); } catch (e) {}
+          requestAnimationFrame(function () { try { redrawAll(); } catch (e) {} });
+        }
+      });
     }
     root.querySelectorAll('section.os-row[data-k]').forEach(function (r) {
       var id = claim(r.getAttribute('data-k')), nm = r.querySelector('.os-name');
@@ -2553,4 +2566,7 @@ dash.calc('headline', {
       document.querySelectorAll('.os-tip').forEach(function (t) { t.hidden = true; });
     }
   });
+  window.addEventListener('scroll', function () {
+    document.querySelectorAll('.os-tip').forEach(function (t) { if (!t.hidden) t.hidden = true; });
+  }, { passive: true });
 })();
