@@ -67,7 +67,7 @@ Status per source: **file** = the original file is in `raw/`; **mixed** = some y
 | `adm` | `doe25`, `nhsum` |
 | `bldg` | `doe25` |
 | `staff` | `doe25` |
-| `ben` | `doe25` |
+| `ben` | `doe25`, `nhrs68` |
 | `tstart` | `tstart` |
 | `tavg` | `tsal`, `ip` |
 | `ratio` | `ratio`, `ip` |
@@ -94,13 +94,13 @@ Status per source: **file** = the original file is in `raw/`; **mixed** = some y
 | `sgp` | `assess` |
 | `grp` | `assess` |
 | `att` | `att`, `ar` |
-| `cls` | `ar`, `ip` |
+| `cls` | `iach`, `ip`, `ar` |
 | `sat` | `ar`, `sat` |
 | `coll` | `ar`, `ip` |
-| `drop` | `ar`, `ip` |
-| `ctc` | `ar` |
+| `drop` | `iach`, `ar`, `ip` |
+| `ctc` | `ar`, `doe25`, `cte` |
 | `tdeg` | `ar`, `ip`, `tatt` |
-| `texp` | `ar` |
+| `texp` | `iach`, `ar` |
 | `attlvl` | `ar`, `ip` |
 | `proj` | `arp` |
 | `bldaid` | `bldg` |

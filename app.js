@@ -1306,19 +1306,22 @@ dash.calc('headline', {
   };
   ROWS.cls = {
     aria: 'Average class size in grades 1 to 4 at Mast Way and Moharimet compared with the New Hampshire average, by fiscal year',
-    domain: [15, 22], ticks: [16, 18, 20], axis: false,
+    domain: [14, 22], ticks: [14, 18, 22], axis: false,
     tickFmt: function (v) { return String(v); },
     series: [
-      { id: 'nh', get: function (r) { return r.cs_st; }, comp: true },
-      { id: 'orc', get: function (r) { return r.cs_d; }, main: true }
+      { id: 'nh', get: function (r) { return r.cs_doe_nh; }, comp: true },
+      { id: 'orc', get: function (r) { return r.cs_doe; }, main: true }
     ],
     label: function (r) {
-      if (r.cs_d == null) return nodata('The DOE has not published this year', 'cs_d', 'derived');
-      return { big: r.cs_d.toFixed(1), sub: 'Students per class, grades 1 to 4', delta: 'NH ' + r.cs_st.toFixed(1), tag: 'Actual', prov: false, src: 'derived', field: 'cs_d' };
+      if (r.cs_doe == null) return nodata('The DOE has not published this year', 'cs_doe', 'years');
+      return { big: r.cs_doe.toFixed(1), sub: 'Students per class, grades 1 to 4 (NH DOE)', delta: 'NH ' + r.cs_doe_nh.toFixed(1) + (r.sc_mw_cs != null ? ' · Mast Way ' + r.sc_mw_cs.toFixed(1) + ' · Moharimet ' + r.sc_mo_cs.toFixed(1) : ''), tag: 'Actual', prov: false, src: 'years', field: 'cs_doe' };
     },
     tip: function (r) {
-      if (r.cs_d == null) return { lines: [['Class size', 'not yet published']], note: 'The DOE publishes class sizes (as of October 1) the following winter; nothing is published yet for this year.' };
-      return { lines: [['Grades 1-2, Mast Way', r.cs_mw12.toFixed(1)], ['Grades 1-2, Moharimet', r.cs_mo12.toFixed(1)], ['Grades 3-4, Mast Way', r.cs_mw34.toFixed(1)], ['Grades 3-4, Moharimet', r.cs_mo34.toFixed(1)], ['NH grades 1-2 / 3-4', r.cs_st12.toFixed(1) + ' / ' + r.cs_st34.toFixed(1)]], note: 'Oyster River is the average of the four school and grade-band figures. The DOE lists no class size for the middle school. Source: NH DOE average class size, as printed in the ORCSD annual reports.' };
+      if (r.cs_doe == null) return { lines: [['Class size', 'not yet published']], note: 'The DOE publishes class sizes (as of October 1) the following winter; nothing is published yet for this year.' };
+      var L = [['Oyster River (NH DOE)', r.cs_doe.toFixed(1)], ['New Hampshire (NH DOE)', r.cs_doe_nh.toFixed(1)]];
+      if (r.sc_mw_cs != null) L.push(['Mast Way · Moharimet (NH DOE)', r.sc_mw_cs.toFixed(1) + ' · ' + r.sc_mo_cs.toFixed(1)]);
+      if (r.cs_mw12 != null) L.push(['Grades 1-2: Mast Way · Moharimet', r.cs_mw12.toFixed(1) + ' · ' + r.cs_mo12.toFixed(1)], ['Grades 3-4: Mast Way · Moharimet', r.cs_mw34.toFixed(1) + ' · ' + r.cs_mo34.toFixed(1)], ['NH grades 1-2 · 3-4 (annual report)', r.cs_st12.toFixed(1) + ' · ' + r.cs_st34.toFixed(1)]);
+      return { lines: L, note: 'District, school and state class sizes from NH DOE iExplore (Average Class Size, grades 1 to 4; the middle school is not reported). Grade-band figures are from the NH DOE iPlatform Average Class Size report and ORCSD annual reports.' };
     }
   };
   ROWS.sat = {
@@ -1426,11 +1429,15 @@ dash.calc('headline', {
     series: [{ id: 'dr', get: function (r) { return r.drop; }, main: true }],
     label: function (r) {
       if (r.drop == null) return nodata('Not yet reported', 'drop');
-      return { big: String(r.drop), sub: 'Students who dropped out', delta: r.drop_nh != null ? 'NH ' + num(r.drop_nh) + ' statewide' : 'Rate 0.00% (DOE iExplore)', tag: 'Actual', prov: false, src: 'years', field: 'drop' };
+      var rt = r.drop_rate != null ? 'Rate ' + r.drop_rate.toFixed(2) + '% (NH ' + r.drop_rate_nh.toFixed(2) + '%)' : '';
+      return { big: String(r.drop), sub: 'Students who dropped out', delta: rt + (r.drop_nh != null ? (rt ? ' · ' : '') + 'NH ' + num(r.drop_nh) + ' students' : ''), tag: 'Actual', prov: false, src: 'years', field: 'drop' };
     },
     tip: function (r) {
       if (r.drop == null) return { lines: [['Dropouts', 'not yet reported']], note: '' };
-      return { lines: [['Oyster River', String(r.drop)], ['New Hampshire (all districts)', r.drop_nh != null ? num(r.drop_nh) : 'not yet published']], note: 'Counts of students who left during the year or did not return by October 2. A count of one or two can change the line, so no trend should be read into it. Source: NH DOE, as printed in the ORCSD annual reports.' };
+      var L = [['Oyster River count', String(r.drop)]];
+      if (r.drop_rate != null) L.push(['Oyster River dropout rate (NH DOE)', r.drop_rate.toFixed(2) + '%'], ['New Hampshire dropout rate (NH DOE)', r.drop_rate_nh.toFixed(2) + '%']);
+      if (r.drop_nh != null) L.push(['New Hampshire count (all districts)', num(r.drop_nh)]);
+      return { lines: L, note: 'Annual dropout rate from NH DOE iExplore (grades 9 to 12), and counts of students who left during the year or did not return by October 2. Source: NH DOE iExplore and ORCSD annual reports.' };
     }
   };
   ROWS.ctc = {
@@ -1440,11 +1447,16 @@ dash.calc('headline', {
     series: [{ id: 'ctc', get: function (r) { return r.ctc; }, main: true }],
     label: function (r) {
       if (r.ctc == null) return nodata('Not yet reported', 'ctc');
-      return { big: String(r.ctc), sub: 'High school students in career technology', delta: '', tag: 'Actual', prov: false, src: 'years', field: 'ctc' };
+      var d = (r.tuit_voc != null && r.trans_voc != null) ? 'Vocational tuition ' + money(r.tuit_voc) + ' · transport ' + money(r.trans_voc) : '';
+      return { big: String(r.ctc), sub: 'High school students in career technology', delta: d, tag: 'Actual', prov: false, src: 'years', field: 'ctc' };
     },
     tip: function (r) {
       if (r.ctc == null) return { lines: [['Career technology', 'not yet reported']], note: '' };
-      return { lines: [['Students at Tri-City', String(r.ctc)]], note: 'Students attending the Tri-City Career Technology Centers for hands-on technical programs. Tuition and transportation for these students are paid by the district. Source: ORHS guidance office, as printed in the ORCSD annual reports.' };
+      var L = [['Students at Tri-City CTE', String(r.ctc)]];
+      if (r.tuit_voc != null) L.push(['Vocational tuition paid (DOE-25)', money(r.tuit_voc)]);
+      if (r.trans_voc != null) L.push(['Vocational transportation (DOE-25)', money(r.trans_voc)]);
+      if (r.cte_tt != null) L.push(['State CTE transportation aid (NH DOE)', money(r.cte_tt)]);
+      return { lines: L, note: 'Students attending the Tri-City Career Technology Centers (Dover, Rochester, Somersworth). Vocational tuition and transportation are from the district’s DOE-25 filing, and state transportation aid is from the NH DOE Career and Technical Education aid reports.' };
     }
   };
   ROWS.tdeg = {
@@ -1465,19 +1477,23 @@ dash.calc('headline', {
     }
   };
   ROWS.texp = {
-    aria: 'Oyster River staff with 14 or more years of experience, by fiscal year',
-    domain: [100, 170], ticks: [110, 130, 150], axis: false,
-    tickFmt: function (v) { return String(v); },
-    series: [{ id: 'tx', get: function (r) { return r.tx_tot; }, main: true }],
+    aria: 'Share of Oyster River educators counted as experienced by the NH DOE, compared with New Hampshire, by fiscal year',
+    domain: [80, 96], ticks: [82, 88, 94], axis: false,
+    tickFmt: function (v) { return v + '%'; },
+    series: [
+      { id: 'nh', get: function (r) { return r.exp_doe_nh; }, comp: true },
+      { id: 'orc', get: function (r) { return r.exp_doe; }, main: true }
+    ],
     label: function (r) {
-      if (r.tx_tot == null) return nodata('Not printed for this year', 'tx_tot', 'derived');
-      return { big: String(r.tx_tot), sub: 'Staff with 14 or more years of experience', delta: 'Mast Way ' + r.tx_mw + ' · Moharimet ' + r.tx_mo + ' · Middle ' + r.tx_ms + ' · High ' + r.tx_hs, tag: 'Actual', prov: false, src: 'derived', field: 'tx_tot' };
+      if (r.exp_doe == null) return nodata('Not yet published by the NH DOE', 'exp_doe', 'years');
+      var tx = r.tx_tot != null ? ' · ' + r.tx_tot + ' staff with 14+ years' : '';
+      return { big: p1(r.exp_doe), sub: 'Experienced educators (NH DOE)', delta: 'NH ' + p1(r.exp_doe_nh) + tx, tag: 'Actual', prov: false, src: 'years', field: 'exp_doe' };
     },
     tip: function (r) {
-      if (r.tx_tot == null) return { lines: [['Experienced staff', 'not available']], note: '' };
-      var xl = [['Mast Way', String(r.tx_mw)], ['Moharimet', String(r.tx_mo)], ['Middle school', String(r.tx_ms)], ['High school', String(r.tx_hs)], ['Total', String(r.tx_tot)]];
-      if (r.exp_doe != null) { xl.push(['DOE “experienced educators” share, Oyster River', p1(r.exp_doe)]); xl.push(['DOE “experienced educators” share, New Hampshire', r.exp_doe_nh != null ? p1(r.exp_doe_nh) : 'not reported']); }
-      return { lines: xl, note: 'Counts of professional staff with 14 or more years of experience, by school. Source: school district office, as printed in the ORCSD annual reports. The last two lines are the DOE’s own experienced-educators share from its iExplore dashboard, which uses the DOE’s definition (not stated on the dashboard) and so is not comparable to the 14-year counts.' };
+      if (r.exp_doe == null) return { lines: [['Experienced educators', 'not available']], note: '' };
+      var xl = [['Oyster River (NH DOE)', p1(r.exp_doe)], ['New Hampshire (NH DOE)', r.exp_doe_nh != null ? p1(r.exp_doe_nh) : 'not reported']].concat(schLines(r, 'exp', p1));
+      if (r.tx_tot != null) xl.push(['District count, 14+ years of experience', r.tx_tot + ' (MW ' + r.tx_mw + ' · MO ' + r.tx_mo + ' · MS ' + r.tx_ms + ' · HS ' + r.tx_hs + ')']);
+      return { lines: xl, note: 'Share of educators counted as experienced in the NH DOE iExplore dashboard (district, state and by school). The last line is the district’s own count of professional staff with 14 or more years of experience from the ORCSD annual reports.' };
     }
   };
   ROWS.attlvl = {
@@ -1643,7 +1659,7 @@ dash.calc('headline', {
   ROWS.bvx.chg = { get: function (r) { return r.bd_unspent; }, kind: 'pct', note: 'budget not spent' };
   ROWS.dflt.chg = { get: function (r) { return r.dflt; }, kind: 'pct', note: 'default budget' };
   ROWS.timp.chg = { get: function (r) { return r.ti_dur; }, kind: 'pct', note: 'Durham estimate' };
-  ROWS.cls.chg = { get: function (r) { return r.cs_d; }, kind: 'pct', note: 'average class size' };
+  ROWS.cls.chg = { get: function (r) { return r.cs_doe; }, kind: 'pct', note: 'average class size' };
   ROWS.sat.chg = { get: function (r) { return r.sat_tot; }, kind: 'pts', note: 'ORHS average' };
   ROWS.coll.chg = { get: function (r) { return r.col4; }, kind: 'pts', dec: true, note: 'four-year college' };
   ROWS.sped.chg = { get: function (r) { return r.sp_share; }, kind: 'pts', dec: true };
@@ -1651,7 +1667,7 @@ dash.calc('headline', {
   ROWS.ell.chg = { get: function (r) { return r.ell_share; }, kind: 'pts', dec: true };
   ROWS.ctc.chg = { get: function (r) { return r.ctc; }, kind: 'pct', note: 'career technology students' };
   ROWS.tdeg.chg = { get: function (r) { return r.td_adv; }, kind: 'pts', dec: true, note: 'master’s or higher' };
-  ROWS.texp.chg = { get: function (r) { return r.tx_tot; }, kind: 'pct', note: 'experienced staff' };
+  ROWS.texp.chg = { get: function (r) { return r.exp_doe; }, kind: 'pts', dec: true, note: 'experienced educators' };
   ROWS.attlvl.chg = { get: function (r) { return r.at_d; }, kind: 'pts', dec: true };
   ROWS.proj.chg = { get: function (r) { return r.enrollment; }, kind: 'pct', note: 'actual enrollment' };
 
@@ -2459,7 +2475,7 @@ dash.calc('headline', {
   };
   dash.draw('modeshort', function (el) { el.textContent = MODE_SHORT[mode]; });
   // Tag on each dollar row: whether it follows the switch, and what it is showing right now.
-  var CHIP_B = ['instr', 'local', 'ben', 'adm', 'share', 'eff', 'cred', 'efa'];
+  var CHIP_B = ['instr', 'local', 'ben', 'adm', 'share', 'eff', 'cred', 'efa', 'ctc'];
   var CHIP_C = { rks: 'Every town is compared in the same year, so the dollar figures in the hover are as recorded; inflation does not apply.', peer: 'Every district is compared in the same year, so ranks and the dollar figures in the hover are as recorded; inflation does not apply.', base: 'Property values are market prices, not spending, so they are shown as recorded.', rate: 'A tax rate per $1,000 of value is a ratio, so inflation does not apply to it.', timp: 'An estimated change in a tax rate per $1,000 of value is a ratio, so inflation does not apply to it.' };
   CHIP_B.forEach(function (k) { ROWS[k].tipMoney = true; });
   var CHIP_NAMES = Object.keys(ROWS).filter(function (k) { return ROWS[k].money; }).concat(CHIP_B, Object.keys(CHIP_C));

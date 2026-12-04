@@ -10,7 +10,7 @@ ns = {}; exec(open(E + 'iexplore-school-level.py').read(), ns)
 IND = dict(enr='Total Enrollment', ela_p='Proficiency - ELA (%)', mat_p='Proficiency - Math (%)', ela_g='Student Growth - ELA',
            mat_g='Student Growth - Math', cpp='Average Cost Per Pupil ($)', swd='Students with Disability (%)',
            cert='Educators certified in the subject (%)', exp='Experienced Educators (%)', cslr='Students/Counselors Ratio',
-           nts='Students/Non-Teacher Staff Ratio', viol='Incidents of Violence')
+           nts='Students/Non-Teacher Staff Ratio', cls='Average Class Size', viol='Incidents of Violence')
 NAME = {'HS': 'Oyster River High School', 'MS': 'Oyster River Middle School', 'MW': 'Mast Way School', 'MO': 'Moharimet School'}
 have = {}
 for x in rows:
@@ -50,3 +50,40 @@ for line in open(E + 'ireport-essa-ratings.txt'):
         if norm == want: ok += 1
         else: bad += 1; print('ESSA DIFF', sch, m, y, 'page', v, 'raw', repr(raw))
 print(f'essa ratings: {ok} match, {bad} differ')
+
+# ---- District and state iExplore series in build/rc_data.py vs the raw export ----
+import sys
+sys.path.insert(0, 'build')
+import rc_data
+D_MAP = [
+    ('grad4', 'Oyster River Coop (District)', 'Graduation Rate - 4YR (%)'),
+    ('grad5', 'Oyster River Coop (District)', 'Graduation Rate - 5YR (%)'),
+    ('psenr', 'Oyster River Coop (District)', 'Post-secondary Enrollment Rate (%)'),
+    ('cslr', 'Oyster River Coop (District)', 'Students/Counselors Ratio'),
+    ('cslr_nh', 'State of New Hampshire', 'Students/Counselors Ratio'),
+    ('cert', 'Oyster River Coop (District)', 'Educators certified in the subject (%)'),
+    ('cert_nh', 'State of New Hampshire', 'Educators certified in the subject (%)'),
+    ('swd', 'Oyster River Coop (District)', 'Students with Disability (%)'),
+    ('swd_nh', 'State of New Hampshire', 'Students with Disability (%)'),
+    ('exp_doe', 'Oyster River Coop (District)', 'Experienced Educators (%)'),
+    ('exp_doe_nh', 'State of New Hampshire', 'Experienced Educators (%)'),
+    ('cs_doe', 'Oyster River Coop (District)', 'Average Class Size'),
+    ('cs_doe_nh', 'State of New Hampshire', 'Average Class Size'),
+    ('drop_rate', 'Oyster River Coop (District)', 'Dropout Rate (%)'),
+    ('drop_rate_nh', 'State of New Hampshire', 'Dropout Rate (%)'),
+    ('nts', 'Oyster River Coop (District)', 'Students/Non-Teacher Staff Ratio'),
+    ('nts_nh', 'State of New Hampshire', 'Students/Non-Teacher Staff Ratio'),
+    ('tts', 'Oyster River Coop (District)', 'Teachers/Total Staff Ratio'),
+    ('tts_nh', 'State of New Hampshire', 'Teachers/Total Staff Ratio'),
+]
+ok = bad = 0
+for fld, ent, ind in D_MAP:
+    d = rc_data.RC[fld]
+    for y in range(2018, 2027):
+        v = d.get(y)
+        raw = have.get((ent, ind, y))
+        try: rv = float(raw.replace('%','').replace('$','').replace(',','').strip()) if raw else None
+        except ValueError: rv = None
+        if (v is None and rv is None) or (v is not None and rv is not None and abs(v - rv) < 0.01): ok += 1
+        else: bad += 1; print('DIST DIFF', fld, y, 'page', v, 'raw', raw)
+print(f'district iExplore: {ok} match, {bad} differ')
