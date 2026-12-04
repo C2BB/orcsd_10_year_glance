@@ -26,6 +26,7 @@ function derive(years) {
     const instr = hasFn ? r.fn_reg + r.fn_spec + r.fn_voc + r.fn_oi : null;
     const supp = hasFn ? r.fn_ss + r.fn_isup : null;
     const adm = hasFn ? r.fn_gab + r.fn_sadm + r.fn_bus : null;
+    const ops = hasFn ? r.fn_plant + r.fn_trans + r.fn_bint + r.fn_food : null;
     const hasRev = r.rev_tot != null;
     const stateAid = hasRev ? r.rev_adeq + r.rev_ostate : null;
     var av = function (a) { var v = a.filter(function (x) { return x != null; }); return v.length === a.length ? v.reduce(function (p, c) { return p + c; }, 0) / v.length : null; };
@@ -47,9 +48,11 @@ function derive(years) {
       instr_amt: instr,
       supp_amt: supp,
       adm_amt: adm,
+      ops_amt: ops,
       instr_share: hasFn ? instr / rec * 100 : null,
       supp_share: hasFn ? supp / rec * 100 : null,
       adm_share: hasFn ? adm / rec * 100 : null,
+      ops_share: hasFn ? ops / rec * 100 : null,
       plant_share: hasFn ? r.fn_plant / rec * 100 : null,
       trans_share: hasFn ? r.fn_trans / rec * 100 : null,
       debt_share: hasFn ? r.fn_bint / rec * 100 : null,
@@ -157,8 +160,8 @@ dash.calc('headline', {
   var sel = 9;
   var mode = 'nom';
   var MODES = { nom: { label: 'Nominal dollars', f: null }, cpi: { label: 'Northeast CPI-U', f: 'f_cpi', idx: 'cpi_ne', n: 'cpi_ne_months', nn: 12 }, eci: { label: 'education labor costs (ECI)', f: 'f_eci', idx: 'eci_edu', n: 'eci_quarters', nn: 4 } };
-  var MONEY = ['rev_tuit', 'rev_tuit_lea', 'food_sales', 'food_fed', 'food_state', 'food_oth', 'food_tot', 'fin_bonds', 'fin_res', 'oloc_inv', 'oloc_rent', 'oloc_oth', 'oloc_tot', 'fp_idea', 'fp_lunch', 'fp_title', 'fp_med', 'fp_relief', 'fp_oth', 'fp_tot', 'tuit_priv', 'tuit_spub', 'tuit_voc', 'tuit_reg', 'tuit_tot', 'trans_reg', 'trans_sped', 'trans_voc', 'trans_oth', 'trans_tot', 'bond_prin', 'bond_int', 'ds_prin', 'ds_int', 'ds_tot', 'bond_p1', 'bond_p2', 'bond_p3', 'bond_p4', 'bond_p5', 'ds_n1', 'ds_n2', 'ds_n3', 'ds_n4', 'ds_n5', 'gfo_sal', 'gfo_ben', 'gfo_pur', 'gfo_sup', 'gfo_prop', 'gfo_oth', 'gfo_tot', 'gfo_sb', 'gfo_np', 'sch_mw', 'sch_mo', 'sch_ps', 'sch_ms', 'sch_hs', 'sch_od', 'sch_tot', 'pers_t_sal', 'pers_a_sal', 'pers_o_sal', 'pers_t_ben', 'pers_a_ben', 'pers_o_ben', 'pers_ao_sal', 'fe_gen_rev', 'fe_gen_exp', 'fe_gen_net', 'fe_gen_beg', 'fe_gen_end', 'fe_food_rev', 'fe_food_exp', 'fe_food_net', 'fe_food_beg', 'fe_food_end', 'fe_spr_rev', 'fe_spr_exp', 'fe_spr_net', 'fe_spr_beg', 'fe_spr_end', 'rsd_ins', 'rsd_rel', 'rsd_adm', 'rsd_leg', 'rsd_trn', 'rsd_tui', 'rsd_sub', 'rsd_tot', 'rsd_aid', 'rsd_idea', 'rsd_med', 'rsd_rev', 'rsd_net', 'fb_prep', 'fb_vote', 'fb_enc', 'fb_ret', 'fb_una', 'fb_trust', 'bd_unspent', 'bd_appr', 'bd_exp', 'dflt_gap', 'dflt', 'f10', 'f21', 'f22', 'f23', 'nhrs_npl', 'nhrs_do', 'nhrs_di', 'nhrs_exp', 'nhrs_con', 'nhrs_onl', 'nhrs_oexp', 'nhrs_ocon', 'debt_total', 'debt_bonds', 'debt_pension', 'debt_opeb', 'netpos', 'debt_int', 'instr_sal', 'instr_ben', 'actual_recurring', 'actual_total', 'construction', 'budget', 'budget_per_student', 'nhed_cpp', 'cpp_el', 'cpp_ms', 'cpp_hs', 'spend_value', 'instr_amt', 'supp_amt', 'adm_amt', 'state_aid_amt', 'fn_reg', 'fn_spec', 'fn_voc', 'fn_oi', 'fn_ss', 'fn_isup', 'fn_gab', 'fn_sadm', 'fn_bus', 'fn_plant', 'fn_trans', 'fn_bint', 'fn_food', 'rev_local', 'rev_oth_local', 'rev_adeq', 'rev_ostate', 'rev_fed', 'rev_tot', 'spec_pps', 'plant_pps', 'trans_pps', 'debt_pps', 'local_pps', 'state_pps', 'adq_cost', 'adq_swept', 'adq_total', 'adq_extra', 'adq_base', 'adq_fr', 'adq_sped', 'adq_ell', 'adq_home', 'cpp_state_avg', 'cpp_k12_med', 'pps_dur', 'pps_lee', 'pps_mad', 'bld_aid', 'sp_ent', 'sp_paid', 'sp_cost', 'cte_tt', 'efa_po', 't_start', 't_start_state', 't_avg', 't_avg_state', 'ts_ma_max', 'ts_ma_max_nh', 'ts_ba_max', 'ts_ba_max_nh', 'co_sup', 'co_sup_med', 'co_asst', 'co_asst_med', 'co_ba', 'co_ba_med', 'levy_tot', 'levy_dur', 'levy_lee', 'levy_mad', 'cr_dur', 'cr_lee', 'cr_mad', 'efa_aid'];
-  var NAMES = ['gfo', 'sps', 'pers', 'fres', 'nhrs', 'rsa', 'spend', 'students', 'budget', 'ela', 'cpp', 'instr', 'local', 'math', 'sci', 'ben', 'fed', 'rate', 'sgp', 'grp', 'att', 'lvl', 'spec', 'adm', 'bldg', 'pay', 'aid', 'cmp', 'staff', 'share', 'base', 'tstart', 'tavg', 'tmax', 'cpay', 'ratio', 'lvlenr', 'fb', 'debt', 'bvx', 'dflt', 'timp', 'cls', 'sat', 'coll', 'sped', 'frl', 'ell', 'efa', 'drop', 'ctc', 'tdeg', 'texp', 'attlvl', 'proj', 'app', 'eff', 'sch', 'cred', 'pps3', 'vote', 'bldaid', 'spedaid', 'trunt', 'susp', 'bully', 'viol', 'restr', 'grad', 'part', 'cslr', 'cert', 'swd', 'town', 'essa', 'incl', 'nts', 'peer', 'peeradj', 'tuit', 'trans', 'bonds', 'dsvc', 'twprof', 'rks', 'food', 'fedprog', 'othloc', 'fin'];
+  var MONEY = ['rev_tuit', 'rev_tuit_lea', 'food_sales', 'food_fed', 'food_state', 'food_oth', 'food_tot', 'fin_bonds', 'fin_res', 'oloc_inv', 'oloc_rent', 'oloc_oth', 'oloc_tot', 'fp_idea', 'fp_lunch', 'fp_title', 'fp_med', 'fp_relief', 'fp_oth', 'fp_tot', 'tuit_priv', 'tuit_spub', 'tuit_voc', 'tuit_reg', 'tuit_tot', 'trans_reg', 'trans_sped', 'trans_voc', 'trans_oth', 'trans_tot', 'bond_prin', 'bond_int', 'ds_prin', 'ds_int', 'ds_tot', 'bond_p1', 'bond_p2', 'bond_p3', 'bond_p4', 'bond_p5', 'ds_n1', 'ds_n2', 'ds_n3', 'ds_n4', 'ds_n5', 'gfo_sal', 'gfo_ben', 'gfo_pur', 'gfo_sup', 'gfo_prop', 'gfo_oth', 'gfo_tot', 'gfo_sb', 'gfo_np', 'sch_mw', 'sch_mo', 'sch_ps', 'sch_ms', 'sch_hs', 'sch_od', 'sch_tot', 'pers_t_sal', 'pers_a_sal', 'pers_o_sal', 'pers_t_ben', 'pers_a_ben', 'pers_o_ben', 'pers_ao_sal', 'fe_gen_rev', 'fe_gen_exp', 'fe_gen_net', 'fe_gen_beg', 'fe_gen_end', 'fe_food_rev', 'fe_food_exp', 'fe_food_net', 'fe_food_beg', 'fe_food_end', 'fe_spr_rev', 'fe_spr_exp', 'fe_spr_net', 'fe_spr_beg', 'fe_spr_end', 'rsd_ins', 'rsd_rel', 'rsd_adm', 'rsd_leg', 'rsd_trn', 'rsd_tui', 'rsd_sub', 'rsd_tot', 'rsd_aid', 'rsd_idea', 'rsd_med', 'rsd_rev', 'rsd_net', 'fb_prep', 'fb_vote', 'fb_enc', 'fb_ret', 'fb_una', 'fb_trust', 'bd_unspent', 'bd_appr', 'bd_exp', 'dflt_gap', 'dflt', 'f10', 'f21', 'f22', 'f23', 'nhrs_npl', 'nhrs_do', 'nhrs_di', 'nhrs_exp', 'nhrs_con', 'nhrs_onl', 'nhrs_oexp', 'nhrs_ocon', 'debt_total', 'debt_bonds', 'debt_pension', 'debt_opeb', 'netpos', 'debt_int', 'instr_sal', 'instr_ben', 'actual_recurring', 'actual_total', 'construction', 'budget', 'budget_per_student', 'nhed_cpp', 'cpp_el', 'cpp_ms', 'cpp_hs', 'spend_value', 'instr_amt', 'supp_amt', 'adm_amt', 'ops_amt', 'state_aid_amt', 'fn_reg', 'fn_spec', 'fn_voc', 'fn_oi', 'fn_ss', 'fn_isup', 'fn_gab', 'fn_sadm', 'fn_bus', 'fn_plant', 'fn_trans', 'fn_bint', 'fn_food', 'rev_local', 'rev_oth_local', 'rev_adeq', 'rev_ostate', 'rev_fed', 'rev_tot', 'spec_pps', 'plant_pps', 'trans_pps', 'debt_pps', 'local_pps', 'state_pps', 'adq_cost', 'adq_swept', 'adq_total', 'adq_extra', 'adq_base', 'adq_fr', 'adq_sped', 'adq_ell', 'adq_home', 'cpp_state_avg', 'cpp_k12_med', 'pps_dur', 'pps_lee', 'pps_mad', 'bld_aid', 'sp_ent', 'sp_paid', 'sp_cost', 'cte_tt', 'efa_po', 't_start', 't_start_state', 't_avg', 't_avg_state', 'ts_ma_max', 'ts_ma_max_nh', 'ts_ba_max', 'ts_ba_max_nh', 'co_sup', 'co_sup_med', 'co_asst', 'co_asst_med', 'co_ba', 'co_ba_med', 'levy_tot', 'levy_dur', 'levy_lee', 'levy_mad', 'cr_dur', 'cr_lee', 'cr_mad', 'efa_aid'];
+  var NAMES = ['fnmix', 'gfo', 'sps', 'pers', 'fres', 'nhrs', 'rsa', 'spend', 'students', 'budget', 'ela', 'cpp', 'instr', 'local', 'math', 'sci', 'ben', 'fed', 'rate', 'sgp', 'grp', 'att', 'lvl', 'spec', 'adm', 'bldg', 'pay', 'aid', 'cmp', 'staff', 'share', 'base', 'tstart', 'tavg', 'tmax', 'cpay', 'ratio', 'lvlenr', 'fb', 'debt', 'bvx', 'dflt', 'timp', 'cls', 'sat', 'coll', 'sped', 'frl', 'ell', 'efa', 'drop', 'ctc', 'tdeg', 'texp', 'attlvl', 'proj', 'app', 'eff', 'sch', 'cred', 'pps3', 'vote', 'bldaid', 'spedaid', 'trunt', 'susp', 'bully', 'viol', 'restr', 'grad', 'part', 'cslr', 'cert', 'swd', 'town', 'essa', 'incl', 'nts', 'peer', 'peeradj', 'tuit', 'trans', 'bonds', 'dsvc', 'twprof', 'rks', 'food', 'fedprog', 'othloc', 'fin'];
 
   var SCH = [['High school', 'hs'], ['Middle school', 'ms'], ['Mast Way', 'mw'], ['Moharimet', 'mo']];
   function schLines(r, fld, fmt) {
@@ -1563,10 +1566,49 @@ dash.calc('headline', {
       if (r.rsd_tot == null) return { lines: [['Special education', 'DOE-25 not yet filed']], note: 'The DOE-25 for this year has not been published.' };
       var L = [['Instruction', money(r.rsd_ins)], ['Related services', money(r.rsd_rel)], ['Administration', money(r.rsd_adm)], ['Legal', money(r.rsd_leg)], ['Transportation', money(r.rsd_trn)], ['Tuition to other schools', money(r.rsd_tui)], ['Total expenditures', money(r.rsd_tot)],
                ['State special education aid', money(r.rsd_aid)], ['Disabilities programs (IDEA, federal)', money(r.rsd_idea)], ['Medicaid distributions', money(r.rsd_med)], ['Total revenues', money(r.rsd_rev)], ['Net cost to the district', money(r.rsd_net)]];
+      if (r.spec_pps != null) L.push(['Classroom special programs (1200) per pupil · share', money(r.spec_pps) + ' · ' + pct1(r.spec_share) + (r.nh_spec_sh != null ? ' (NH ' + pct1(r.nh_spec_sh) + ')' : '')]);
       if (r.swd != null) L.push(['Students with IEPs (ORCSD · NH)', p1(r.swd) + ' · ' + p1(r.swd_nh)]);
       return { lines: L, note: 'NH DOE DOE-25: the detailed special education expenditure page (page 21: instruction, related services, administration, legal, transportation, for handicapped and disabled students only), special-program tuition from page 22, and revenue accounts 3230, 4570 and 4580. The district’s own RSA 32:11-a table in its annual reports uses the same revenue and the same related services and transportation lines but a different instruction figure (see CONFLICTS.md).' };
     }
   };
+  ROWS.fnmix = {
+    money: true,
+    aria: 'Operating spending by major category: instruction, buildings and buses, administration and business, and student and staff support, by fiscal year',
+    domain: [0, 35000000], ticks: [0, 10000000, 20000000, 30000000], axis: false,
+    tickFmt: function (v) { return v === 0 ? '$0' : '$' + (v / 1e6) + 'M'; },
+    series: [
+      { id: 'supp', get: function (r) { return r.supp_amt; }, sym: 'tri' },
+      { id: 'adm', get: function (r) { return r.adm_amt; }, comp: true },
+      { id: 'ops', get: function (r) { return r.ops_amt; }, alt: 'square' },
+      { id: 'instr', get: function (r) { return r.instr_amt; }, main: true }
+    ],
+    label: function (r) {
+      if (r.instr_amt == null) return nodata('DOE-25 for this year not yet filed', 'instr_amt', 'derived', 'Pending');
+      return {
+        big: moneyM(r.instr_amt, 1),
+        sub: 'Instruction (' + pct1(r.instr_share) + ' of ' + moneyM(r.actual_recurring, 1) + ' operating spending)',
+        delta: 'Buildings, buses & debt int. ' + moneyM(r.ops_amt, 1) + ' (' + pct1(r.ops_share) + ') · Admin ' + moneyM(r.adm_amt, 1) + ' (' + pct1(r.adm_share) + ') · Support ' + moneyM(r.supp_amt, 1) + ' (' + pct1(r.supp_share) + ')',
+        tag: 'Actual', prov: false, src: 'derived', field: 'instr_amt'
+      };
+    },
+    tip: function (r) {
+      if (r.instr_amt == null) return { lines: [['Spending by category', 'not yet filed']], note: 'Appears after the district files its DOE-25.' };
+      function ln(name, amt, sh) { return [name, moneyM(amt, 2) + ' · ' + sh.toFixed(1) + '%']; }
+      return {
+        lines: [
+          ln('Instruction (regular, special, vocational, other)', r.instr_amt, r.instr_share),
+          ['  Regular · special programs (1100 · 1200)', moneyM(r.fn_reg, 2) + ' · ' + moneyM(r.fn_spec, 2)],
+          ln('Buildings, buses, debt interest & food', r.ops_amt, r.ops_share),
+          ['  Plant · buses · debt int. · food', moneyM(r.fn_plant, 2) + ' · ' + moneyM(r.fn_trans, 2) + ' · ' + moneyM(r.fn_bint, 2) + ' · ' + moneyM(r.fn_food, 2)],
+          ln('Administration & business (2300–2500, 2800)', r.adm_amt, r.adm_share),
+          ln('Student & staff support (guidance, health, library)', r.supp_amt, r.supp_share),
+          ['Total operating spending', moneyM(r.actual_recurring, 2) + ' · 100.0%']
+        ],
+        note: 'All recurring operating expenditures from the DOE-25 District Profile, grouped into the four standard functional areas (excludes construction and bond principal). Source: NH DOE DOE-25 filings.'
+      };
+    }
+  };
+  ROWS.fnmix.chg = { get: function (r) { return r.instr_amt; }, kind: 'pct', note: 'instruction spending' };
   ROWS.rsa.chg = { get: function (r) { return r.rsd_tot; }, kind: 'pct', note: 'special education spending' };
   ROWS.gfo = {
     money: true,
@@ -2221,7 +2263,7 @@ dash.calc('headline', {
         var v = s.get(r);
         if (v != null) pts.push({ i: i, v: v, r: r });
       });
-      var color = s.comp ? 'var(--color-fg-muted)' : 'var(--rc)';
+      var color = (s.comp || s.sym === 'tri') ? 'var(--color-fg-muted)' : 'var(--rc)';
       var j;
       for (j = 1; j < pts.length; j++) {
         var a = pts[j - 1], b = pts[j];
@@ -2229,16 +2271,19 @@ dash.calc('headline', {
         var dotted = s.main && s.prov && (s.prov(a.r) || s.prov(b.r));
         svgEl('line', {
           x1: x(a.i), y1: y(a.v), x2: x(b.i), y2: y(b.v),
-          stroke: color, 'stroke-width': s.comp ? 1.5 : (s.alt ? 1.8 : 2.4), 'stroke-linecap': 'round',
-          'stroke-dasharray': s.comp ? '5 4' : (s.alt ? '7 3 1 3' : (dotted ? '1.5 5' : 'none'))
+          stroke: color, 'stroke-width': (s.comp || s.sym === 'tri') ? 1.5 : (s.alt ? 1.8 : 2.4), 'stroke-linecap': 'round',
+          'stroke-dasharray': s.sym === 'tri' ? '2 3' : (s.comp ? '5 4' : (s.alt ? '7 3 1 3' : (dotted ? '1.5 5' : 'none')))
         }, svg);
       }
       pts.forEach(function (p) {
         var on = p.i === es;
-        var hollow = s.comp || (s.prov && s.prov(p.r));
+        var hollow = s.comp || s.sym === 'tri' || (s.prov && s.prov(p.r));
         var fill = hollow ? 'var(--color-panel)' : color;
         var cx = x(p.i), cy = y(p.v);
-        if (s.comp) {
+        if (s.sym === 'tri') {
+          var qt = on ? 6 : 4.5;
+          svgEl('polygon', { points: cx + ',' + (cy - qt) + ' ' + (cx + qt) + ',' + (cy + qt * 0.85) + ' ' + (cx - qt) + ',' + (cy + qt * 0.85), fill: fill, stroke: color, 'stroke-width': 1.5 }, svg);
+        } else if (s.comp) {
           var q = on ? 6 : 4.5;
           svgEl('polygon', { points: cx + ',' + (cy - q) + ' ' + (cx + q) + ',' + cy + ' ' + cx + ',' + (cy + q) + ' ' + (cx - q) + ',' + cy, fill: fill, stroke: color, 'stroke-width': 1.6 }, svg);
         } else if (s.alt) {
@@ -2284,7 +2329,7 @@ dash.calc('headline', {
         tip.appendChild(p2);
       }
       document.querySelectorAll('.os-tip').forEach(function (el) { if (el !== tip) el.hidden = true; });
-      tip.classList.toggle('is-compact', t.lines.length >= 8 || !!(t.note && t.note.length > 260));
+      tip.classList.toggle('is-compact', t.lines.length >= 7 || !!(t.note && t.note.length > 260));
       tip.hidden = false;
       var cw = host.clientWidth || W, sc = cw / W;
       var tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -2554,7 +2599,7 @@ dash.calc('headline', {
     var more = root.querySelector('details.os-more');
     if (more) {
       more.id = 'more-detail'; more.setAttribute('data-anchor', '1'); used['more-detail'] = 1;
-      toc.push(['more-detail', 'More detail (64 measures)']);
+      toc.push(['more-detail', 'More detail (65 measures)']);
       more.addEventListener('toggle', function () {
         document.querySelectorAll('.os-tip').forEach(function (t) { t.hidden = true; });
         if (more.open) {

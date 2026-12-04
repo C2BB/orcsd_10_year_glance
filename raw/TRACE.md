@@ -62,6 +62,7 @@ Status per source: **file** = the original file is in `raw/`; **mixed** = some y
 | `cpp` | `doe25`, `cpp` |
 | `cmp` | `cpp`, `cppst` |
 | `lvl` | `cpp`, `doe25` |
+| `fnmix` | `doe25` |
 | `instr` | `doe25`, `nhsum` |
 | `spec` | `doe25`, `nhsum` |
 | `adm` | `doe25`, `nhsum` |
