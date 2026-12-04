@@ -321,7 +321,7 @@ font-size:var(--cds-font-size-body,15px); line-height:1.5;
 <div class="os-card">
 <section class="os-row" data-k="fnmix" style="--rc:var(--os-c3)" aria-labelledby="os-n-fnmix">
 <div class="os-label">
-<div class="os-name" id="os-n-fnmix"><i class="os-dot"></i>Operating spending by category</div>
+<div class="os-name" id="os-n-fnmix"><i class="os-dot"></i>Share of spending by category</div>
 <div class="os-chip-row" data-draw="chip-fnmix"></div>
 <div data-draw="label-fnmix">—</div>
 <div class="os-src" data-draw="src-fnmix">Data: <a href="https://my.doe.nh.gov/iPlatform/DOE25/DOE25Reports" target="_blank" rel="noopener">DOE-25 reports (NH DOE)</a></div>
@@ -2678,28 +2678,27 @@ return { lines: L, note: 'NH DOE DOE-25: the detailed special education expendit
 }
 };
 ROWS.fnmix = {
-money: true,
-aria: 'Operating spending by major category: instruction, buildings and buses, administration and business, and student and staff support, by fiscal year',
-domain: [0, 35000000], ticks: [0, 10000000, 20000000, 30000000], axis: false,
-tickFmt: function (v) { return v === 0 ? '$0' : '$' + (v / 1e6) + 'M'; },
+aria: 'Share of operating spending by major category: instruction, buildings and buses, administration and business, and student and staff support, by fiscal year',
+split: [8, 22, 54, 66], ticks: [10, 20, 55, 65], axis: false,
+tickFmt: function (v) { return v + '%'; },
 series: [
-{ id: 'supp', get: function (r) { return r.supp_amt; }, sym: 'tri' },
-{ id: 'adm', get: function (r) { return r.adm_amt; }, comp: true },
-{ id: 'ops', get: function (r) { return r.ops_amt; }, alt: 'square' },
-{ id: 'instr', get: function (r) { return r.instr_amt; }, main: true }
+{ id: 'supp', get: function (r) { return r.supp_share; }, sym: 'tri' },
+{ id: 'adm', get: function (r) { return r.adm_share; }, comp: true },
+{ id: 'ops', get: function (r) { return r.ops_share; }, alt: 'square' },
+{ id: 'instr', get: function (r) { return r.instr_share; }, main: true }
 ],
 label: function (r) {
-if (r.instr_amt == null) return nodata('DOE-25 for this year not yet filed', 'instr_amt', 'derived', 'Pending');
+if (r.instr_share == null) return nodata('DOE-25 for this year not yet filed', 'instr_share', 'derived', 'Pending');
 return {
-big: moneyM(r.instr_amt, 1),
-sub: 'Instruction (' + pct1(r.instr_share) + ' of ' + moneyM(r.actual_recurring, 1) + ' operating spending)',
-delta: 'Buildings, buses & debt int. ' + moneyM(r.ops_amt, 1) + ' (' + pct1(r.ops_share) + ') · Admin ' + moneyM(r.adm_amt, 1) + ' (' + pct1(r.adm_share) + ') · Support ' + moneyM(r.supp_amt, 1) + ' (' + pct1(r.supp_share) + ')',
-tag: 'Actual', prov: false, src: 'derived', field: 'instr_amt'
+big: pct1(r.instr_share),
+sub: 'Instruction (' + moneyM(r.instr_amt, 1) + ' of ' + moneyM(r.actual_recurring, 1) + ' operating spending)',
+delta: 'Buildings, buses & debt int. ' + pct1(r.ops_share) + ' (' + moneyM(r.ops_amt, 1) + ') · Admin ' + pct1(r.adm_share) + ' (' + moneyM(r.adm_amt, 1) + ') · Support ' + pct1(r.supp_share) + ' (' + moneyM(r.supp_amt, 1) + ')',
+tag: 'Actual', prov: false, src: 'derived', field: 'instr_share'
 };
 },
 tip: function (r) {
-if (r.instr_amt == null) return { lines: [['Spending by category', 'not yet filed']], note: 'Appears after the district files its DOE-25.' };
-function ln(name, amt, sh) { return [name, moneyM(amt, 2) + ' · ' + sh.toFixed(1) + '%']; }
+if (r.instr_share == null) return { lines: [['Spending by category', 'not yet filed']], note: 'Appears after the district files its DOE-25.' };
+function ln(name, amt, sh) { return [name, sh.toFixed(1) + '% · ' + moneyM(amt, 2)]; }
 return {
 lines: [
 ln('Instruction (regular, special, vocational, other)', r.instr_amt, r.instr_share),
@@ -2708,13 +2707,13 @@ ln('Buildings, buses, debt interest & food', r.ops_amt, r.ops_share),
 ['  Plant · buses · debt int. · food', moneyM(r.fn_plant, 2) + ' · ' + moneyM(r.fn_trans, 2) + ' · ' + moneyM(r.fn_bint, 2) + ' · ' + moneyM(r.fn_food, 2)],
 ln('Administration & business (2300–2500, 2800)', r.adm_amt, r.adm_share),
 ln('Student & staff support (guidance, health, library)', r.supp_amt, r.supp_share),
-['Total operating spending', moneyM(r.actual_recurring, 2) + ' · 100.0%']
+['Total operating spending', '100.0% · ' + moneyM(r.actual_recurring, 2)]
 ],
-note: 'All recurring operating expenditures from the DOE-25 District Profile, grouped into the four standard functional areas (excludes construction and bond principal). Source: NH DOE DOE-25 filings.'
+note: 'Share of recurring operating expenditures from the DOE-25 District Profile, grouped into the four standard functional areas (excludes construction and bond principal). Dollar amounts adjust with the inflation switch. Source: NH DOE DOE-25 filings.'
 };
 }
 };
-ROWS.fnmix.chg = { get: function (r) { return r.instr_amt; }, kind: 'pct', note: 'instruction spending' };
+ROWS.fnmix.chg = { get: function (r) { return r.instr_share; }, kind: 'pts', dec: true, note: 'instruction share' };
 ROWS.rsa.chg = { get: function (r) { return r.rsd_tot; }, kind: 'pct', note: 'special education spending' };
 ROWS.gfo = {
 money: true,
@@ -3319,9 +3318,13 @@ var n = D.length;
 var pad = 16;
 var step = (W - m.l - m.r - pad * 2) / (n - 1);
 var x = function (i) { return m.l + pad + i * step; };
-var dm = (mode !== 'nom' && spec.money) ? autoDom(spec, D) : { domain: spec.domain, ticks: spec.ticks };
+var dm = (mode !== 'nom' && spec.money && !spec.split) ? autoDom(spec, D) : { domain: spec.domain || [0, 100], ticks: spec.ticks };
 var d0 = dm.domain[0], d1 = dm.domain[1];
-var y = function (v) { return m.t + (H - m.t - m.b) * (1 - (v - d0) / (d1 - d0)); };
+var y = spec.split ? function (v) {
+var sp = spec.split, ph = H - m.t - m.b;
+if (v >= sp[2]) return m.t + ph * 0.36 * (1 - (v - sp[2]) / (sp[3] - sp[2]));
+return m.t + ph * (0.46 + 0.54 * (1 - (v - sp[0]) / (sp[1] - sp[0])));
+} : function (v) { return m.t + (H - m.t - m.b) * (1 - (v - d0) / (d1 - d0)); };
 var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', height: H, role: 'img', 'aria-label': spec.aria });
 host.appendChild(svg);
 // selected band
@@ -3335,6 +3338,11 @@ svgEl('line', { x1: m.l, x2: W - m.r, y1: yy, y2: yy, class: j === 0 ? 'bl' : 'g
 var tx = svgEl('text', { x: m.l - 8, y: yy + 4, 'text-anchor': 'end', class: 'ax' }, svg);
 tx.textContent = spec.tickFmt(t);
 });
+if (spec.split) {
+var by = m.t + (H - m.t - m.b) * 0.41;
+svgEl('line', { x1: m.l - 5, x2: m.l + 5, y1: by + 1, y2: by - 3, stroke: 'var(--color-fg-muted)', 'stroke-width': 1.2 }, svg);
+svgEl('line', { x1: m.l - 5, x2: m.l + 5, y1: by + 5, y2: by + 1, stroke: 'var(--color-fg-muted)', 'stroke-width': 1.2 }, svg);
+}
 // x labels
 if (showX) {
 D.forEach(function (r, i) {
@@ -3605,7 +3613,7 @@ eci: 'Showing everything in FY 2024-25 dollars (education labor costs, ECI).'
 };
 dash.draw('modeshort', function (el) { el.textContent = MODE_SHORT[mode]; });
 // Tag on each dollar row: whether it follows the switch, and what it is showing right now.
-var CHIP_B = ['instr', 'local', 'ben', 'adm', 'share', 'eff', 'cred', 'efa', 'ctc'];
+var CHIP_B = ['fnmix', 'instr', 'local', 'ben', 'adm', 'share', 'eff', 'cred', 'efa', 'ctc'];
 var CHIP_C = { rks: 'Every town is compared in the same year, so the dollar figures in the hover are as recorded; inflation does not apply.', peer: 'Every district is compared in the same year, so ranks and the dollar figures in the hover are as recorded; inflation does not apply.', base: 'Property values are market prices, not spending, so they are shown as recorded.', rate: 'A tax rate per $1,000 of value is a ratio, so inflation does not apply to it.', timp: 'An estimated change in a tax rate per $1,000 of value is a ratio, so inflation does not apply to it.' };
 CHIP_B.forEach(function (k) { ROWS[k].tipMoney = true; });
 var CHIP_NAMES = Object.keys(ROWS).filter(function (k) { return ROWS[k].money; }).concat(CHIP_B, Object.keys(CHIP_C));
